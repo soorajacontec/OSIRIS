@@ -1,0 +1,152 @@
+# ═══════════════════════════════════════════════════════════════
+#  FFC IT Management Platform
+#  Docker Compose — App + PostgreSQL 16 (+ optional pgAdmin)
+#  Tuned for a 1GB RAM AWS instance (t3.micro / t2.micro class)
+#
+#  Memory budget (approx, host has 1024MB total):
+#    OS + Docker daemon   ~150-250MB
+#    postgres              350MB limit / 160MB reserved
+#    app (node)            300MB limit / 120MB reserved
+#    pgadmin (optional)    not started by default — see "tools" profile
+#
+#  A swap file is strongly recommended on a 1GB instance to absorb
+#  bursts without the OOM killer stepping in — see setup-swap.sh.
+# ═══════════════════════════════════════════════════════════════
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: osiris-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       osiris
+      POSTGRES_USER:     osiris_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    # Trim Postgres's own memory usage — defaults assume a much larger host.
+    command: >
+      postgres
+      -c shared_buffers=128MB
+      -c effective_cache_size=256MB
+      -c maintenance_work_mem=32MB
+      -c work_mem=4MB
+      -c wal_buffers=4MB
+      -c max_connections=20
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:z
+    ports:
+      # DB doesn't need to face the internet — the app reaches it over
+      # the internal compose network. Bind to localhost for admin/psql access only.
+      - "127.0.0.1:5432:5432"
+    mem_limit: 350m
+    mem_reservation: 160m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U osiris_user -d osiris"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: osiris-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST:     postgres
+      DB_PORT:     5432
+      DB_NAME:     osiris
+      DB_USER:     osiris_user
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_POOL_MAX: 5
+      PORT:        3000
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      PUBLIC_PORT: 8338
+      BACKUP_DIR:  /data/backups
+    volumes:
+      - auto_backups:/data/backups
+    ports:
+      - "8338:3000"
+    mem_limit: 300m
+    mem_reservation: 120m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Nightly database backup -> ./backups (14 days kept). Restore with:
+  #   pg_restore --clean --if-exists -h localhost -U osiris_user -d osiris backups/<file>.dump
+  backup:
+    image: postgres:16-alpine
+    container_name: osiris-backup
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - ./backups:/backups
+    mem_limit: 64m
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          pg_dump -h postgres -U osiris_user -d osiris -Fc -f /backups/osiris-$$(date +%F).dump && echo "backup ok $$(date)"
+          find /backups -name 'osiris-*.dump' -mtime +14 -delete
+          sleep 86400
+        done
+
+  # Optional HTTPS front (self-signed cert via Caddy):  docker compose --profile https up -d
+  # Then browse to https://<host>:8339 . For a real domain, edit Caddyfile.
+  https:
+    image: caddy:2-alpine
+    container_name: osiris-https
+    restart: unless-stopped
+    profiles: ["https"]
+    depends_on: [app]
+    environment:
+      OSIRIS_HOST: ${OSIRIS_HOST:-localhost}
+    ports:
+      - "8339:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    mem_limit: 64m
+
+  # Optional — pgAdmin costs ~250-300MB RAM at idle, which is too much
+  # to keep running permanently on a 1GB host. Start it only when needed:
+  #   docker compose --profile tools up -d pgadmin
+  # and stop it again when done:
+  #   docker compose stop pgadmin
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: osiris-pgadmin
+    restart: unless-stopped
+    profiles: ["tools"]
+    depends_on:
+      - postgres
+    environment:
+      PGADMIN_DEFAULT_EMAIL:    admin@ffcit.com
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?Set PGADMIN_PASSWORD in .env}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+    ports:
+      - "127.0.0.1:5050:80"
+    mem_limit: 300m
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./pgadmin-servers.json:/pgadmin4/servers.json
+
+volumes:
+  caddy_data:
+  auto_backups:
+    name: osiris_auto_backups
+  postgres_data:
+    name: osiris_postgres_data
+  pgadmin_data:
+    name: osiris_pgadmin_data

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O.S.I.R.I.S &#8212; Administration</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<script>try{if(localStorage.getItem("osiris_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+</head>
+<body>
+<div id="toasts"></div>
+<div id="app" style="display:flex">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="brand">O.S.I.R.I.S</div><div class="sub">OPERATIONS SUPPORT INCIDENT RESOLUTION INFORMATION SYSTEM</div></div>
+    <div id="nav-master-top" style="padding:8px 8px 0">
+      <div class="nav-item" id="nav-master-btn" data-p="master" data-m="master" style="background:rgba(255,255,255,.04);border-color:var(--dim);justify-content:center;gap:8px">
+        <span style="font-size:.9rem">&#127968;</span><span style="font-weight:700;font-size:.82rem">Master Dashboard</span>
+      </div>
+    </div>
+    <div id="nav-s">
+      <div class="nav-section">Osiris</div>
+      <div class="nav-item" data-p="dashboard" data-m="stock"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="inventory" data-m="stock"><span class="ico">&#128230;</span><span>Inventory</span><span class="nbadge" id="ab" style="display:none">!</span></div>
+      <div class="nav-item" data-p="movements" data-m="stock"><span class="ico">&#8597;&#65039;</span><span>Movements</span></div>
+      <div class="nav-item" data-p="requests" data-m="stock"><span class="ico">&#128203;</span><span>Requests</span><span class="nbadge" id="rb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="suppliers" data-m="stock"><span class="ico">&#127981;</span><span>Suppliers</span></div>
+      <div class="nav-item" data-p="reports" data-m="stock"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="stock"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-a" style="display:none">
+      <div class="nav-section">AssetCare</div>
+      <div class="nav-item" data-p="adash" data-m="asset"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="assets" data-m="asset"><span class="ico">&#128421;&#65039;</span><span>Assets</span></div>
+      <div class="nav-item" data-p="service" data-m="asset"><span class="ico">&#128295;</span><span>Service Records</span><span class="nbadge" id="sb" style="display:none">!</span></div>
+      <div class="nav-item" data-p="ahandover" data-m="asset"><span class="ico">&#128203;</span><span>Asset Handover</span></div>
+      <div class="nav-item" data-p="areturn" data-m="asset"><span class="ico">&#128229;</span><span>Asset Returned</span></div>
+      <div class="nav-item" data-p="areps" data-m="asset"><span class="ico">&#128200;</span><span>Asset Report</span></div>
+      <div class="nav-item" data-p="asvreps" data-m="asset"><span class="ico">&#128295;&#65039;</span><span>Service Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="asset"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-k" style="display:none">
+      <div class="nav-section">KeyVault</div>
+      <div class="nav-item" data-p="kdash" data-m="key"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="keys" data-m="key"><span class="ico">&#128273;</span><span>Software Keys</span></div>
+      <div class="nav-item" data-p="apps" data-m="key"><span class="ico">&#128230;</span><span>Software &amp; Apps</span></div>
+      <div class="nav-item" data-p="urlcred" data-m="key"><span class="ico">&#128279;</span><span>Url &amp; Cred</span></div>
+      <div class="nav-item" data-p="applicense" data-m="key"><span class="ico">&#128421;&#65039;</span><span>App License</span></div>
+      <div class="nav-item" data-p="export" data-m="key"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-q" style="display:none">
+      <div class="nav-section">Quotes</div>
+      <div class="nav-item" data-p="qdash" data-m="quote"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="quotes" data-m="quote"><span class="ico">&#128196;</span><span>All Quotes</span></div>
+      <div class="nav-item" data-p="qusers" data-m="quote"><span class="ico">&#128101;</span><span>Users</span></div>
+      <div class="nav-item" data-p="suppliers" data-m="quote"><span class="ico">&#127981;</span><span>Suppliers</span></div>
+      <div class="nav-item" data-p="export" data-m="quote"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-p" style="display:none">
+      <div class="nav-section">Purchase Requests</div>
+      <div class="nav-item" data-p="pdash" data-m="purchase"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="prlist" data-m="purchase"><span class="ico">&#128221;</span><span>All Requests</span></div>
+      <div class="nav-item" data-p="followcheck" data-m="purchase"><span class="ico">&#9989;</span><span>Follow &amp; Check</span><span class="nbadge" id="mfcb" style="display:none">0</span></div>
+      <div class="nav-section" style="color:#94a3b8;font-size:.65rem;padding:8px 12px 2px;opacity:.7">&#128179; Card Management</div>
+      <div class="nav-item" data-p="carddash" data-m="purchase"><span class="ico">&#128202;</span><span>Card Dashboard</span></div>
+      <div class="nav-item" data-p="cardpurchase" data-m="purchase"><span class="ico">&#128717;</span><span>Card Purchase</span></div>
+      <div class="nav-item" data-p="export" data-m="purchase"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-telecom" style="display:none">
+      <div class="nav-section" style="color:var(--cyan)">&#128225; Telecom</div>
+      <div class="nav-section" style="color:var(--cyan);font-size:.65rem;padding:4px 12px 2px;opacity:.7">SIM Management</div>
+      <div class="nav-item" data-p="simdash" data-m="telecom"><span class="ico">&#128202;</span><span>SIM Dashboard</span></div>
+      <div class="nav-item" data-p="simall" data-m="telecom"><span class="ico">&#128203;</span><span>All SIM Cards</span></div>
+      <div class="nav-item" data-p="simlist" data-m="telecom"><span class="ico">&#128241;</span><span>Active SIM Cards</span></div>
+      <div class="nav-item" data-p="simpark" data-m="telecom"><span class="ico">&#9208;&#65039;</span><span>Parking SIM</span></div>
+      <div class="nav-item" data-p="simterm" data-m="telecom"><span class="ico">&#10060;</span><span>Terminated SIM</span></div>
+      <div class="nav-item" data-p="simlost" data-m="telecom"><span class="ico">&#9888;&#65039;</span><span>Lost &amp; Duplicate</span></div>
+      <div class="nav-item" data-p="simassign" data-m="telecom"><span class="ico">&#128196;</span><span>SIM Assign</span></div>
+      <div class="nav-item" data-p="roaming" data-m="telecom"><span class="ico">&#127758;</span><span>Roaming Activation</span></div>
+      <div class="nav-section" style="color:#0ea5e9;font-size:.65rem;padding:8px 12px 2px;opacity:.7">Broadband Management</div>
+      <div class="nav-item" data-p="bbdash" data-m="telecom"><span class="ico">&#128202;</span><span>Broadband Dashboard</span></div>
+      <div class="nav-item" data-p="bblist" data-m="telecom"><span class="ico">&#128203;</span><span>All Connections</span></div>
+      <div class="nav-item" data-p="bbactive" data-m="telecom"><span class="ico">&#9989;</span><span>Active Connections</span></div>
+      <div class="nav-item" data-p="bbexp" data-m="telecom"><span class="ico">&#10060;</span><span>Terminated Con</span></div>
+      <div class="nav-item" data-p="bbupgrade" data-m="telecom"><span class="ico">&#11014;&#65039;</span><span>BB Upgradation</span></div>
+      <div class="nav-item" data-p="export" data-m="telecom"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-w" style="display:none">
+      <div class="nav-section" style="color:#fb923c">Work Management</div>
+      <div class="nav-item" data-p="wdash" data-m="work"><span class="ico">&#128202;</span><span>Dashboard</span><span class="nbadge" id="wb" style="display:none">!</span></div>
+      <div class="nav-item" data-p="wrunning" data-m="work"><span class="ico">&#9654;&#65039;</span><span>Running</span><span class="nbadge" id="wrunb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="wsuspend" data-m="work"><span class="ico">&#9208;&#65039;</span><span>Suspended</span></div>
+      <div class="nav-item" data-p="wclosed" data-m="work"><span class="ico">&#9989;</span><span>Closed</span></div>
+      <div class="nav-item" data-p="wpermits" data-m="work"><span class="ico">&#129434;</span><span>Work Permits</span><span class="nbadge" id="wperb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="wrep" data-m="work"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="work"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-device" style="display:none">
+      <div class="nav-section" style="color:var(--accent)">Device Management</div>
+      <div class="nav-item" data-p="devdash" data-m="device"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="devlist" data-m="device"><span class="ico">&#128187;</span><span>All Devices</span></div>
+      <div class="nav-item" data-p="devmarked" data-m="device"><span class="ico">&#128421;&#65039;</span><span>Monitor Devices</span><span class="nbadge" id="devmarkedb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="devreps" data-m="device"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="device"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-renewals" style="display:none">
+      <div class="nav-section" style="color:#f43f5e">Renewals</div>
+      <div class="nav-item" data-p="rendash" data-m="renewals"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="renpending" data-m="renewals"><span class="ico">&#9203;</span><span>Pending</span></div>
+      <div class="nav-item" data-p="rennotrenew" data-m="renewals"><span class="ico">&#128683;</span><span>Not Renewing</span></div>
+      <div class="nav-item" data-p="renall" data-m="renewals"><span class="ico">&#128203;</span><span>All Renewals</span></div>
+      <div class="nav-item" data-p="export" data-m="renewals"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-support" style="display:none">
+      <div class="nav-section" style="color:#14b8a6">Technical Support</div>
+      <div class="nav-item" data-p="supdash" data-m="support"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="suptickets" data-m="support"><span class="ico">&#127915;</span><span>Support Tickets</span><span class="nbadge" id="supb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="supreps" data-m="support"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="support"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-task" style="display:none">
+      <div class="nav-section" style="color:#8b5cf6">Task Management</div>
+      <div class="nav-item" data-p="taskdash" data-m="task"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="taskscheduler" data-m="task"><span class="ico">&#128292;&#65039;</span><span>Task Scheduler</span><span class="nbadge" id="taskschb" style="display:none">0</span></div>
+      <div class="nav-section" style="color:#8b5cf6;font-size:.6rem;padding:6px 12px 2px;opacity:.7">History (Done / Rejected)</div>
+      <div class="nav-item" data-p="taskdaily" data-m="task"><span class="ico">&#128197;</span><span>Daily Tasks</span></div>
+      <div class="nav-item" data-p="taskweekly" data-m="task"><span class="ico">&#128467;&#65039;</span><span>Weekly Tasks</span></div>
+      <div class="nav-item" data-p="taskmonthly" data-m="task"><span class="ico">&#128198;</span><span>Monthly Tasks</span></div>
+      <div class="nav-item" data-p="taskpending" data-m="task"><span class="ico">&#9203;</span><span>Pending Tasks</span><span class="nbadge" id="taskpb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="export" data-m="task"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-arch" style="display:none">
+      <div class="nav-section" style="color:#86efac">&#128452; Archive</div>
+      <div class="nav-item" data-p="archdash" data-m="archive"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="dismantling" data-m="archive"><span class="ico">&#128295;</span><span>Dismantling Items</span></div>
+      <div class="nav-item" data-p="tapedrive" data-m="archive"><span class="ico">&#128252;</span><span>Tape Drive</span></div>
+      <div class="nav-item" data-p="harddisk" data-m="archive"><span class="ico">&#128189;</span><span>Hard Disk</span></div>
+      <div class="nav-item" data-p="misclist" data-m="archive"><span class="ico">&#128194;</span><span>Misc Items</span></div>
+      <div class="nav-item" data-p="export" data-m="archive"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-project" style="display:none">
+      <div class="nav-section" style="color:#7dd3fc">&#128640; Projects</div>
+      <div class="nav-item" data-p="projdash" data-m="project"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="projkanban" data-m="project"><span class="ico">&#128203;</span><span>Kanban Board</span></div>
+      <div class="nav-item" data-p="projpaper" data-m="project"><span class="ico">&#128221;</span><span>On Paper</span></div>
+      <div class="nav-item" data-p="projongoing" data-m="project"><span class="ico">&#128260;</span><span>On Going</span></div>
+      <div class="nav-item" data-p="projcompleted" data-m="project"><span class="ico">&#9989;</span><span>Completed</span></div>
+      <div class="nav-item" data-p="export" data-m="project"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-admin" style="display:none">
+      <div class="nav-section" style="color:var(--red)">Administration</div>
+      <div class="nav-item" data-p="admin" data-m="admin"><span class="ico">&#128101;</span><span>User Management</span></div>
+      <div class="nav-item" data-p="adminbulk" data-m="admin"><span class="ico">&#11014;&#65039;</span><span>Bulk Data Upload</span></div>
+      <div class="nav-item" id="nav-adminlog-item" data-p="adminlog" data-m="admin"><span class="ico">&#128220;</span><span>Activity Log</span></div>
+      <div class="nav-item" data-p="adminui" data-m="admin"><span class="ico">&#127899;&#65039;</span><span>Dashboard UI</span></div>
+      <div class="nav-item" data-p="admincrystal" data-m="admin"><span class="ico">&#128202;</span><span>Crystal Report</span></div>
+      <div class="nav-item" data-p="admintemplate" data-m="admin"><span class="ico">&#129513;</span><span>Templates</span></div>
+      <div class="nav-item" data-p="admintweaks" data-m="admin"><span class="ico">&#127912;</span><span>Logo Man</span></div>
+      <div class="nav-item" data-p="adminbackup" data-m="admin"><span class="ico">&#9729;&#65039;</span><span>Backup &amp; Restore</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-pill" onclick="logout()">
+        <div class="uavatar" id="sba"></div>
+        <div style="flex:1;min-width:0"><div class="uname" id="sbn"></div><div class="urole" id="sbr"></div></div>
+        <div class="online-dot"></div>
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1 id="pt">Dashboard</h1>
+      <div class="module-tab icon-only">
+        <button class="module-btn stock" id="tab-s" data-label="Osiris" title="Osiris" onclick="switchModule('stock')">📦 <span class="label">Osiris</span></button>
+        <button class="module-btn asset" id="tab-a" data-label="AssetCare" title="AssetCare" onclick="switchModule('asset')">🖥️ <span class="label">AssetCare</span></button>
+        <button class="module-btn key" id="tab-k" data-label="KeyVault" title="KeyVault" onclick="switchModule('key')">🔑 <span class="label">KeyVault</span></button>
+        <button class="module-btn quote" id="tab-q" data-label="Quotes" title="Quotes" onclick="switchModule('quote')">🧾 <span class="label">Quotes</span></button>
+        <button class="module-btn purchase" id="tab-p" data-label="Purchase" title="Purchase" onclick="switchModule('purchase')">🛒 <span class="label">Purchase</span></button>
+        <button class="module-btn telecom" id="tab-telecom" data-label="Telecom" title="Telecom" onclick="switchModule('telecom')">📡 <span class="label">Telecom</span></button>
+        <button class="module-btn work" id="tab-w" data-label="Work Mgmt" title="Work Mgmt" onclick="switchModule('work')">🛠️ <span class="label">Work Mgmt</span></button>
+        <button class="module-btn device" id="tab-device" data-label="Devices" title="Devices" onclick="switchModule('device')">💻 <span class="label">Devices</span></button>
+        <button class="module-btn renewals" id="tab-renewals" data-label="Renewals" title="Renewals" onclick="switchModule('renewals')">🗓️ <span class="label">Renewals</span></button>
+        <button class="module-btn library" id="tab-library" data-label="Info Library" title="Info Library" onclick="switchModule('library')">📚 <span class="label">Info Library</span></button>
+        <button class="module-btn support" id="tab-sup" data-label="Technical Support" title="Technical Support" onclick="switchModule('support')">🎧 <span class="label">Technical Support</span></button>
+        <button class="module-btn task" id="tab-task" data-label="Task Mgmt" title="Task Mgmt" onclick="switchModule('task')">✅ <span class="label">Task Mgmt</span></button>
+        <button class="module-btn archive" id="tab-arch" data-label="Archive" title="Archive" onclick="switchModule('archive')">🗄️ <span class="label">Archive</span></button>
+        <button class="module-btn project" id="tab-project" data-label="Projects" title="Projects" onclick="switchModule('project')">🚀 <span class="label">Projects</span></button>
+      </div>
+      <div id="topbar-logo" style="display:none;flex-shrink:0;max-width:180px;height:44px;align-items:center;justify-content:center;overflow:hidden;padding:2px 6px;background:var(--surface);border-radius:6px">
+        <img id="topbar-logo-img" src="" alt="Logo" style="max-height:40px;max-width:172px;width:auto;height:auto;object-fit:contain;display:block">
+      </div>
+      
+    </div>
+    <div class="content">
+      <div class="page" id="page-admin">
+        <div class="sh"><h2>🛡️ User Management</h2><span class="tag" id="usrc">0</span><div class="ml" style="display:flex;gap:7px"><input class="local-search" placeholder="🔍 Search…" oninput="rAdmin(this.value)" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"><button class="btn bk bs" style="background:var(--red);border-color:var(--red)" onclick="openAddUser()">+ Add User</button></div></div>
+        <div class="tw"><table><thead><tr><th>User</th><th>Role</th><th>Modules</th><th>Admin</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead><tbody id="usrtb"></tbody></table></div>
+      </div>
+
+
+      <!-- ── CRYSTAL REPORT DESIGNER ── -->
+      <div class="page" id="page-admincrystal"></div>
+
+      <!-- ── TEMPLATES ── -->
+      <div class="page" id="page-admintemplate"></div>
+
+      <!-- ── TWEAKS ── -->
+      <input type="file" id="tweaks-logo-file" accept="image/*" style="display:none" onchange="onTweaksLogoUpload(this)">
+      <div class="page" id="page-admintweaks"></div>
+
+      <!-- ── DASHBOARD UI MANAGER ── -->
+      <div class="page" id="page-adminui">
+        <div class="sh"><h2>🎛️ Dashboard UI Manager</h2>
+          <div class="ml" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:7px">
+              <label style="font-size:.72rem;color:var(--muted);font-weight:600;white-space:nowrap">Configure for:</label>
+              <select id="ui-user-select" onchange="rAdminUI()" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:5px 10px;color:var(--text);font-size:.78rem;min-width:180px"></select>
+            </div>
+            <button class="btn bg bs" onclick="saveUiSettings()" style="background:var(--accent);color:#fff;border-color:var(--accent)">💾 Save Changes</button>
+            <button class="btn bg bs" onclick="resetUiSettings()">↩️ Reset to Defaults</button>
+            <button class="btn bg bs" onclick="copyUiSettingsFrom()" style="border-color:var(--teal);color:var(--teal)">📋 Copy From…</button>
+          </div>
+        </div>
+        <div id="ui-user-banner" style="display:none;background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.25);border-radius:8px;padding:9px 14px;margin-bottom:14px;font-size:.75rem;color:var(--accent)"></div>
+        <div style="font-size:.73rem;color:var(--muted);margin-bottom:16px">
+          Configure which module cards appear on the Master Dashboard and whether each tab is accessible — per individual user.
+        </div>
+        <div id="ui-mod-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px"></div>
+      </div>
+
+      <!-- ── BACKUP & RESTORE ── -->
+      <div class="page" id="page-adminbackup">
+        <div class="sh"><h2>&#128190; Backup &amp; Restore</h2></div>
+        <div style="font-size:.73rem;color:var(--muted);margin-bottom:16px">
+          Back up every module's data, users, permissions and settings into a single file with one click — or restore the entire system from a previous backup.
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px">
+            <div style="font-size:.95rem;font-weight:700;margin-bottom:6px">&#8681; Backup Now</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-bottom:16px">Downloads a complete snapshot of the whole database — every module, in one file. Keep it somewhere safe.</div>
+            <button class="btn bk bs" onclick="downloadFullBackup()">&#128190; Download Full Backup</button>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px">
+            <div style="font-size:.95rem;font-weight:700;margin-bottom:6px;color:var(--red)">&#8679; Restore from Backup</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-bottom:16px">&#9888;&#65039; This <b>replaces all current data</b> in every module with the contents of the backup file. This cannot be undone.</div>
+            <input type="file" id="restore-file" accept=".dump,.backup" style="display:none" onchange="onRestoreFileChosen(this)">
+            <button class="btn bs bg" onclick="document.getElementById('restore-file').click()">&#128193; Select Backup File</button>
+            <div id="restore-fname" style="margin-top:10px;font-size:.75rem;color:var(--muted)">No file selected.</div>
+            <button class="btn bs" style="background:var(--red);color:#fff;border:none;margin-top:14px;display:none" id="restore-btn" onclick="confirmRestore()">&#128640; Restore Now</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px">
+            <div style="font-size:.95rem;font-weight:700;margin-bottom:6px">&#9201;&#65039; Periodic Backup</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-bottom:14px">Saves a full backup on the server automatically, verifies it, and deletes the oldest ones beyond the retention count.</div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:.8rem;margin-bottom:12px;cursor:pointer"><input type="checkbox" id="pb-enabled"> Enable periodic backup</label>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+              <div><div style="font-size:.68rem;color:var(--muted);margin-bottom:3px">Run every</div>
+                <select id="pb-interval" style="background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:7px 9px;font-size:.78rem;font-family:var(--sans)"><option value="1">1 hour</option><option value="3">3 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24" selected>24 hours (daily)</option><option value="48">2 days</option><option value="168">7 days (weekly)</option></select></div>
+              <div><div style="font-size:.68rem;color:var(--muted);margin-bottom:3px">Keep last</div>
+                <input id="pb-retention" type="number" min="1" max="60" value="14" style="background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:7px 9px;font-size:.78rem;font-family:var(--sans);width:80px"> <span style="font-size:.72rem;color:var(--muted)">backups</span></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn bk bs" onclick="pbSave()">&#128190; Save Schedule</button><button class="btn bg bs" id="pb-run" onclick="pbRunNow()">&#9654; Run Backup Now</button></div>
+            <div id="pb-next" style="margin-top:12px;font-size:.74rem;color:var(--muted)"></div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px">
+            <div style="font-size:.95rem;font-weight:700;margin-bottom:6px">&#128226; Header Banner</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-bottom:14px">When enabled, this message scrolls across the top of every page for all users.</div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:.8rem;margin-bottom:10px;cursor:pointer"><input type="checkbox" id="bn-enabled"> Show banner</label>
+            <textarea id="bn-text" maxlength="500" placeholder="e.g. System maintenance tonight 11 PM – 12 AM" style="background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:7px 9px;font-size:.78rem;font-family:var(--sans);width:100%;min-height:60px;margin-bottom:10px;resize:vertical"></textarea>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px">
+              <div><div style="font-size:.68rem;color:var(--muted);margin-bottom:3px">Colour</div><input id="bn-color" type="color" value="#f59e0b" style="width:48px;height:32px;border:1px solid var(--border);border-radius:6px;background:var(--surface);padding:2px"></div>
+              <div><div style="font-size:.68rem;color:var(--muted);margin-bottom:3px">Speed</div><select id="bn-speed" style="background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:7px 9px;font-size:.78rem;font-family:var(--sans)"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select></div>
+              <button class="btn bk bs" onclick="bnSave()">&#128190; Save Banner</button>
+            </div>
+            <div id="bn-preview" style="overflow:hidden;white-space:nowrap;border-radius:6px;font-size:.78rem;font-weight:600;padding:6px 10px;color:#fff;background:#f59e0b"></div>
+          </div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-top:16px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+            <div style="font-size:.95rem;font-weight:700">&#128269; Backup Data Verification</div>
+            <button class="btn bg bs" style="margin-left:auto" onclick="pbVerifyUpload()">&#128193; Verify a backup file&hellip;</button>
+            <input type="file" id="pb-verify-file" accept=".dump,.backup" style="display:none" onchange="pbVerifyChosen(this)">
+          </div>
+          <div style="font-size:.75rem;color:var(--muted);margin-bottom:12px">Each backup is checked for: file size &amp; SHA-256 checksum, readable archive, essential tables present, and a full read of every data block. Run it on any saved backup, or on a file you downloaded before restoring it.</div>
+          <div class="tw"><table><thead><tr><th>Backup file</th><th>Created</th><th>Size</th><th>Status</th><th>Actions</th></tr></thead><tbody id="pb-files"><tr><td colspan="5" style="color:var(--muted)">Loading&hellip;</td></tr></tbody></table></div>
+          <div id="pb-result" style="margin-top:14px"></div>
+          <div style="font-size:.8rem;font-weight:600;margin:18px 0 6px">Recent backup &amp; verification log</div>
+          <div class="tw"><table><thead><tr><th>When</th><th>Type</th><th>By</th><th>File</th><th>Result</th></tr></thead><tbody id="pb-log"></tbody></table></div>
+        </div>
+        <div id="backup-status" style="margin-top:18px;font-size:.78rem;color:var(--muted)"></div>
+      </div>
+<div class="page" id="page-adminbulk">
+        <div class="sh"><h2>📤 Bulk Data Upload (CSV)</h2></div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:24px;margin-bottom:20px">
+          <div style="display:flex;gap:20px;align-items:flex-end">
+            <div class="fgrp" style="flex:1;max-width:300px;margin-bottom:0">
+              <label>Select Module Target</label>
+              <select id="bulk-module" onchange="resetBulk()">
+                <optgroup label="📦 Osiris">
+                  <option value="stock">Inventory Items</option>
+                </optgroup>
+                <optgroup label="🔧 AssetCare">
+                  <option value="asset">Assets</option>
+                </optgroup>
+                <optgroup label="🔑 KeyVault">
+                  <option value="key">Software Keys</option>
+                  <option value="key_applicense">App License</option>
+                </optgroup>
+                <optgroup label="📄 Quotes">
+                  <option value="quote">Quotations</option>
+                </optgroup>
+                <optgroup label="🛒 Purchase">
+                  <option value="purchase_pr">Purchase Requests</option>
+                  <option value="card_purchase">Card Purchases</option>
+                </optgroup>
+                <optgroup label="📱 Telecom — SIM">
+                  <option value="sim">SIM Cards</option>
+                  <option value="roaming">Roaming Activation</option>
+                </optgroup>
+                <optgroup label="🌐 Telecom — Broadband">
+                  <option value="bb">Broadband Connections</option>
+                </optgroup>
+                <optgroup label="🔨 Work Management">
+                  <option value="work">Work Orders</option>
+                </optgroup>
+                <optgroup label="💻 Devices">
+                  <option value="device">Devices</option>
+                </optgroup>
+                <optgroup label="🔄 Renewals">
+                  <option value="renewals">Renewals</option>
+                </optgroup>
+                <optgroup label="🎫 Technical Support">
+                  <option value="support">Support Tickets</option>
+                </optgroup>
+                <optgroup label="📋 Tasks">
+                  <option value="task">Tasks</option>
+                </optgroup>
+                <optgroup label="🗄️ Archive">
+                  <option value="dismantling">Dismantling Items</option>
+                  <option value="tapedrive">Tape Drives</option>
+                  <option value="harddisk">Hard Disks</option>
+                  <option value="misc">Misc Items</option>
+                </optgroup>
+                <optgroup label="🚀 Projects">
+                  <option value="project">Projects</option>
+                </optgroup>
+              </select>
+            </div>
+            <button class="btn bs" style="background:#6366f1;color:#fff;border:none;height:38px" onclick="downloadBulkTemplate()">📥 Download CSV Template</button>
+          </div>
+          <div style="margin-top:24px;border:2px dashed var(--border);padding:40px 20px;text-align:center;border-radius:8px;background:rgba(255,255,255,0.02)">
+            <input type="file" id="bulk-file" accept=".csv" style="display:none" onchange="parseBulkCSV(event)">
+            <button class="btn bs bg" onclick="document.getElementById('bulk-file').click()">📂 Select CSV File</button>
+            <div id="bulk-fname" style="margin-top:12px;font-size:.85rem;color:var(--muted)">No file selected.</div>
+          </div>
+          <div style="margin-top:24px;display:flex;justify-content:flex-end;gap:10px">
+            <button class="btn bs" style="background:var(--cyan);color:#fff;border:none;display:none" id="bulk-btn" onclick="execBulkUpload()">🚀 Upload & Process</button>
+          </div>
+        </div>
+        <div class="sh" style="display:none" id="bulk-prev-h"><h2>Data Preview</h2><span class="tag" id="bulk-rc">0 rows</span></div>
+        <div class="tw" style="display:none" id="bulk-prev-tw"><table style="font-size:.75rem"><thead id="bulk-prev-th"></thead><tbody id="bulk-prev-tb"></tbody></table></div>
+      </div>
+<div class="page" id="page-adminlog">
+        <div class="sh">
+          <h2>📋 Activity Log</h2>
+          <span class="tag" id="log-count">0</span>
+          <div class="ml" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input id="log-search" placeholder="🔍 Search message or user…" style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);font-size:.8rem;width:220px" oninput="logSearch(this.value)">
+            <select id="log-mod-filter" style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);font-size:.8rem" onchange="loadLog()">
+              <option value="all">All Modules</option>
+              <option value="stock">📦 Osiris</option>
+              <option value="asset">🔧 AssetCare</option>
+              <option value="key">🔑 KeyVault</option>
+              <option value="quote">📄 Quotes</option>
+              <option value="purchase">🛒 Purchase</option>
+              <option value="sim">📱 SIM</option>
+              <option value="admin">👤 Admin</option>
+            </select>
+            <select id="log-user-filter" style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);font-size:.8rem" onchange="loadLog()">
+              <option value="all">All Users</option>
+            </select>
+            <button class="btn bs" style="background:#22c55e;color:#fff;border:none;font-size:.78rem" onclick="exportLog()">📥 Export CSV</button>
+            <button class="btn bs bg" style="font-size:.78rem" onclick="loadLog()">🔄 Refresh</button>
+          </div>
+        </div>
+        <!-- Summary Cards -->
+        <div id="log-kpi" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px"></div>
+        <!-- Pagination info -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.75rem;color:var(--muted)">
+          <span id="log-info">Loading…</span>
+          <div style="display:flex;gap:6px">
+            <button class="btn bs bg" id="log-prev" style="font-size:.72rem;padding:4px 10px" onclick="logPage(-1)">← Prev</button>
+            <span id="log-page-lbl" style="padding:4px 8px;font-size:.72rem;color:var(--text)">Page 1</span>
+            <button class="btn bs bg" id="log-next" style="font-size:.72rem;padding:4px 10px" onclick="logPage(1)">Next →</button>
+          </div>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th style="width:150px">Time</th><th style="width:80px">Module</th><th style="width:40px"></th><th>Action</th><th style="width:130px">User</th></tr></thead>
+          <tbody id="log-tb"></tbody>
+        </table></div>
+      </div>
+      <!-- EXPORT CENTER -->
+      <div class="page" id="page-export">
+        <div class="sh"><h2>&#128228; Export Center <span id="exp-mod-name" style="color:var(--accent)">Osiris</span></h2><div class="ml" style="display:flex;gap:7px"><button class="btn bp" onclick="triggerCustomExport('csv')">&#128202; Export Excel</button><button class="btn bt" onclick="triggerCustomExport('pdf')">&#128424; Export PDF</button></div></div>
+        <div style="display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:15px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;height:fit-content">
+            <div class="sh" style="margin-bottom:15px"><h2>Configuration</h2></div>
+            <div id="exp-sub-selector"></div>
+            <div class="fgrp" style="margin-bottom:15px">
+              <label>Export Scope</label>
+              <select id="exp-scope" onchange="rExportPage()">
+                <option value="all">Export All Records</option>
+                <option value="filtered">Filtered Records Only</option>
+                <option value="selected">Selected Records (0)</option>
+              </select>
+            </div>
+            <div class="fgrp" style="margin-bottom:15px">
+              <label>Search / Filter</label>
+              <input class="local-search" placeholder="Type to filter records…" oninput="rExportPage()">
+            </div>
+            <div class="sh" style="margin-top:20px;margin-bottom:10px"><h2>Select Columns</h2></div>
+            <div id="exp-cols" style="display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto;padding-right:5px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:15px">
+            <div class="sh"><h2>Preview <span style="font-weight:400;font-size:.72rem;color:var(--muted)">(Top 50 records)</span></h2></div>
+            <div class="tw" style="max-height:600px"><table id="exp-preview-tb"></table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mo" id="m-user">
+  <div class="md lg"><div class="mh"><h3 id="uemt">Edit User</h3><button class="mc" onclick="cM('m-user')">✕</button></div>
+  <div class="mb">
+    <!-- Tabs -->
+    <div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:14px">
+      <button id="utab-profile" onclick="switchUserTab('profile')" style="padding:7px 16px;background:var(--accent);color:#fff;border:none;border-radius:6px 6px 0 0;font-family:var(--sans);font-size:.75rem;font-weight:600;cursor:pointer">👤 Profile</button>
+      <button id="utab-perms" onclick="switchUserTab('perms')" style="padding:7px 16px;background:transparent;color:var(--muted);border:none;border-radius:6px 6px 0 0;font-family:var(--sans);font-size:.75rem;font-weight:600;cursor:pointer">🔐 Permissions</button>
+    </div>
+    <!-- Profile tab -->
+    <div id="utab-profile-body"><div class="fg">
+      <div class="fgrp"><label>Name *</label><input id="ue-name"></div>
+      <div class="fgrp"><label>Role *</label><input id="ue-role"></div>
+      <div class="fgrp"><label id="ue-pw-label">New Password</label><input id="ue-pw" type="password" placeholder="Leave blank to keep current"></div>
+      <div class="fgrp"><label>Email Address</label><input id="ue-email" type="email" placeholder="email@ffc.com"></div>
+      <div class="fgrp"><label>Phone</label><input id="ue-phone" type="tel" placeholder="+974 5555 0000"></div>
+      <div class="fgrp"><label>Branch</label><input id="ue-branch" placeholder="e.g. Head Office"></div>
+      <div class="fgrp"><label>Department</label><input id="ue-dept" placeholder="e.g. IT"></div>
+      <div class="fgrp"><label>Color</label><input id="ue-color" type="color" value="#64748b" style="height:36px;padding:2px"></div>
+      <div class="fgrp"><label>Account Status</label>
+        <select id="ue-active">
+          <option value="true">✅ Active</option>
+          <option value="false">⛔ Inactive / Disabled</option>
+        </select>
+      </div>
+      <div class="fgrp fw"><label>Module Access</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-stock" value="stock"> 📦 Osiris</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-asset" value="asset"> 🔧 AssetCare</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-key" value="key"> 🔑 KeyVault</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-quote" value="quote"> 📄 Quotes</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-purchase" value="purchase"> 🛒 Purchase</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-telecom" value="telecom"> 📡 Telecom</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-renewals" value="renewals"> 🔄 Renewals</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-library" value="library"> 📚 Info Library</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-work" value="work"> 🔨 Work Mgmt</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-device" value="device"> 💻 Devices</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-support" value="support"> 🛠️ Technical Support</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-task" value="task"> 📋 Task Mgmt</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-archive" value="archive"> 🗄️ Archive</label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.76rem;cursor:pointer"><input type="checkbox" id="ue-m-project" value="project"> 🚀 Projects</label>
+        </div>
+      </div>
+    </div></div>
+    <!-- Permissions tab -->
+    <div id="utab-perms-body" style="display:none">
+      <div style="font-size:.72rem;color:var(--muted);margin-bottom:10px">Fine-grained permissions per module. Module access above must also be enabled.</div>
+      <div style="overflow-x:auto"><table style="font-size:.74rem;min-width:500px">
+        <thead><tr>
+          <th style="text-align:left;padding:6px 8px;color:var(--muted)">Module</th>
+          <th style="text-align:center;padding:6px 4px;color:var(--muted)">View</th>
+          <th style="text-align:center;padding:6px 4px;color:var(--muted)">Create</th>
+          <th style="text-align:center;padding:6px 4px;color:var(--muted)">Edit</th>
+          <th style="text-align:center;padding:6px 4px;color:var(--muted)">Delete</th>
+          <th style="text-align:center;padding:6px 4px;color:var(--muted)">Export</th>
+          <th style="text-align:center;padding:6px 4px;color:var(--muted)">Approve</th>
+        </tr></thead>
+        <tbody id="ue-perms-tb"></tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="mf"><button class="btn bs" onclick="cM('m-user')">Cancel</button><button class="btn bk bs" onclick="saveUserEdit()">Save Changes</button></div>
+  </div>
+</div>
+<div class="mo" id="m-del-user">
+  <div class="md" style="max-width:420px">
+    <div class="mh"><h3 style="color:var(--red)">⚠️ Confirm Delete</h3><button class="mc" onclick="cM('m-del-user')">✕</button></div>
+    <div class="mb" style="text-align:center;padding:20px 10px">
+      <p style="font-size:.88rem;color:var(--text)">Are you sure you want to delete user:</p>
+      <p style="font-size:1.05rem;font-weight:700;color:var(--red);margin:10px 0" id="del-user-name"></p>
+      <p style="font-size:.73rem;color:var(--muted)">This action cannot be undone.</p>
+    </div>
+    <div class="mf"><button class="btn bs" onclick="cM('m-del-user')">Cancel</button><button class="btn bd bs" onclick="confirmDelUser()" style="font-weight:600">🗑️ Delete User</button></div>
+  </div>
+</div>
+<div class="mo" id="m-restore-confirm">
+  <div class="md" style="max-width:460px">
+    <div class="mh"><h3 style="color:var(--red)">⚠️ Confirm Restore</h3><button class="mc" onclick="cM('m-restore-confirm')">✕</button></div>
+    <div class="mb" style="text-align:center;padding:20px 10px">
+      <p style="font-size:.88rem;color:var(--text)">This will <b>permanently replace all current data</b> — every module, user and setting — with the contents of the selected backup file.</p>
+      <p style="font-size:.82rem;color:var(--red);font-weight:600;margin:12px 0">This action cannot be undone.</p>
+      <p style="font-size:.73rem;color:var(--muted)">All connected users will be reloaded once the restore completes.</p>
+    </div>
+    <div class="mf"><button class="btn bs" onclick="cM('m-restore-confirm')">Cancel</button><button class="btn bd bs" onclick="execRestore()" style="font-weight:600">🚀 Yes, Restore Now</button></div>
+  </div>
+</div>
+<!-- Force Change Password Overlay -->
+<div id="pw-change-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:4000;align-items:center;justify-content:center;padding:20px">
+  <div style="width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;box-shadow:0 32px 80px rgba(0,0,0,.6)">
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:2rem;margin-bottom:8px">&#128272;</div>
+      <div style="font-size:1.1rem;font-weight:700">Set Your New Password</div>
+      <div style="font-size:.72rem;color:var(--muted);font-family:var(--mono);margin-top:4px">First login &#8212; please change your temporary password</div>
+    </div>
+    <div id="pw-change-user-info" style="display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:18px">
+      <div id="pw-change-avatar" style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;color:#fff;flex-shrink:0"></div>
+      <div><div id="pw-change-name" style="font-size:.85rem;font-weight:600"></div><div id="pw-change-role" style="font-size:.65rem;color:var(--muted);font-family:var(--mono)"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <label style="font-size:.74rem;color:var(--muted);display:block;margin-bottom:5px">New Password *</label>
+        <input type="password" id="pw-new1" placeholder="Enter new password" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.82rem;padding:9px 12px;border-radius:8px;outline:none" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#1f2940'" oninput="checkPwStrength()">
+        <div id="pw-strength-bar" style="height:3px;border-radius:2px;margin-top:5px;background:var(--border);overflow:hidden"><div id="pw-strength-fill" style="height:100%;width:0%;transition:all .3s;border-radius:2px"></div></div>
+        <div id="pw-strength-label" style="font-size:.63rem;color:var(--muted);margin-top:3px"></div>
+      </div>
+      <div>
+        <label style="font-size:.74rem;color:var(--muted);display:block;margin-bottom:5px">Confirm Password *</label>
+        <input type="password" id="pw-new2" placeholder="Confirm new password" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.82rem;padding:9px 12px;border-radius:8px;outline:none" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#1f2940'" onkeydown="if(event.key==='Enter')saveNewPassword()">
+      </div>
+      <div id="pw-change-err" style="color:var(--red);font-size:.72rem;display:none"></div>
+      <button onclick="saveNewPassword()" style="width:100%;background:var(--accent);color:#fff;border:none;padding:10px;border-radius:8px;font-family:var(--sans);font-size:.84rem;font-weight:600;cursor:pointer;margin-top:4px">Save New Password &amp; Continue &#8594;</button>
+    </div>
+  </div>
+</div>
+<script src="shared.js"></script>
+<script src="attachments.js"></script>
+<script src="banner.js"></script>
+<script src="about.js"></script>
+<script src="sidebar.js"></script>
+<script src="theme.js"></script>
+<script src="admin-extras.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initPage('admin', '', 'admin');startClock();
+  // re-wire nav items
+});
+</script>
+</body>
+</html>

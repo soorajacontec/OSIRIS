@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O.S.I.R.I.S &#8212; Quotes & Purchase</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<script>try{if(localStorage.getItem("osiris_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+</head>
+<body>
+<div id="toasts"></div>
+<div id="app" style="display:flex">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="brand">O.S.I.R.I.S</div><div class="sub">OPERATIONS SUPPORT INCIDENT RESOLUTION INFORMATION SYSTEM</div></div>
+    <div id="nav-master-top" style="padding:8px 8px 0">
+      <div class="nav-item" id="nav-master-btn" data-p="master" data-m="master" style="background:rgba(255,255,255,.04);border-color:var(--dim);justify-content:center;gap:8px">
+        <span style="font-size:.9rem">&#127968;</span><span style="font-weight:700;font-size:.82rem">Master Dashboard</span>
+      </div>
+    </div>
+    <div id="nav-s">
+      <div class="nav-section">Osiris</div>
+      <div class="nav-item" data-p="dashboard" data-m="stock"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="inventory" data-m="stock"><span class="ico">&#128230;</span><span>Inventory</span><span class="nbadge" id="ab" style="display:none">!</span></div>
+      <div class="nav-item" data-p="movements" data-m="stock"><span class="ico">&#8597;&#65039;</span><span>Movements</span></div>
+      <div class="nav-item" data-p="requests" data-m="stock"><span class="ico">&#128203;</span><span>Requests</span><span class="nbadge" id="rb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="suppliers" data-m="stock"><span class="ico">&#127981;</span><span>Suppliers</span></div>
+      <div class="nav-item" data-p="reports" data-m="stock"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="stock"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-a" style="display:none">
+      <div class="nav-section">AssetCare</div>
+      <div class="nav-item" data-p="adash" data-m="asset"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="assets" data-m="asset"><span class="ico">&#128421;&#65039;</span><span>Assets</span></div>
+      <div class="nav-item" data-p="service" data-m="asset"><span class="ico">&#128295;</span><span>Service Records</span><span class="nbadge" id="sb" style="display:none">!</span></div>
+      <div class="nav-item" data-p="ahandover" data-m="asset"><span class="ico">&#128203;</span><span>Asset Handover</span></div>
+      <div class="nav-item" data-p="areturn" data-m="asset"><span class="ico">&#128229;</span><span>Asset Returned</span></div>
+      <div class="nav-item" data-p="areps" data-m="asset"><span class="ico">&#128200;</span><span>Asset Report</span></div>
+      <div class="nav-item" data-p="asvreps" data-m="asset"><span class="ico">&#128295;&#65039;</span><span>Service Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="asset"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-k" style="display:none">
+      <div class="nav-section">KeyVault</div>
+      <div class="nav-item" data-p="kdash" data-m="key"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="keys" data-m="key"><span class="ico">&#128273;</span><span>Software Keys</span></div>
+      <div class="nav-item" data-p="apps" data-m="key"><span class="ico">&#128230;</span><span>Software &amp; Apps</span></div>
+      <div class="nav-item" data-p="urlcred" data-m="key"><span class="ico">&#128279;</span><span>Url &amp; Cred</span></div>
+      <div class="nav-item" data-p="applicense" data-m="key"><span class="ico">&#128421;&#65039;</span><span>App License</span></div>
+      <div class="nav-item" data-p="export" data-m="key"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-q" style="display:none">
+      <div class="nav-section">Quotes</div>
+      <div class="nav-item" data-p="qdash" data-m="quote"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="quotes" data-m="quote"><span class="ico">&#128196;</span><span>All Quotes</span></div>
+      <div class="nav-item" data-p="qusers" data-m="quote"><span class="ico">&#128101;</span><span>Users</span></div>
+      <div class="nav-item" data-p="suppliers" data-m="quote"><span class="ico">&#127981;</span><span>Suppliers</span></div>
+      <div class="nav-item" data-p="export" data-m="quote"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-p" style="display:none">
+      <div class="nav-section">Purchase Requests</div>
+      <div class="nav-item" data-p="pdash" data-m="purchase"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="prlist" data-m="purchase"><span class="ico">&#128221;</span><span>All Requests</span></div>
+      <div class="nav-item" data-p="followcheck" data-m="purchase"><span class="ico">&#9989;</span><span>Follow &amp; Check</span><span class="nbadge" id="mfcb" style="display:none">0</span></div>
+      <div class="nav-section" style="color:#94a3b8;font-size:.65rem;padding:8px 12px 2px;opacity:.7">&#128179; Card Management</div>
+      <div class="nav-item" data-p="carddash" data-m="purchase"><span class="ico">&#128202;</span><span>Card Dashboard</span></div>
+      <div class="nav-item" data-p="cardpurchase" data-m="purchase"><span class="ico">&#128717;</span><span>Card Purchase</span></div>
+      <div class="nav-item" data-p="export" data-m="purchase"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-telecom" style="display:none">
+      <div class="nav-section" style="color:var(--cyan)">&#128225; Telecom</div>
+      <div class="nav-section" style="color:var(--cyan);font-size:.65rem;padding:4px 12px 2px;opacity:.7">SIM Management</div>
+      <div class="nav-item" data-p="simdash" data-m="telecom"><span class="ico">&#128202;</span><span>SIM Dashboard</span></div>
+      <div class="nav-item" data-p="simall" data-m="telecom"><span class="ico">&#128203;</span><span>All SIM Cards</span></div>
+      <div class="nav-item" data-p="simlist" data-m="telecom"><span class="ico">&#128241;</span><span>Active SIM Cards</span></div>
+      <div class="nav-item" data-p="simpark" data-m="telecom"><span class="ico">&#9208;&#65039;</span><span>Parking SIM</span></div>
+      <div class="nav-item" data-p="simterm" data-m="telecom"><span class="ico">&#10060;</span><span>Terminated SIM</span></div>
+      <div class="nav-item" data-p="simlost" data-m="telecom"><span class="ico">&#9888;&#65039;</span><span>Lost &amp; Duplicate</span></div>
+      <div class="nav-item" data-p="simassign" data-m="telecom"><span class="ico">&#128196;</span><span>SIM Assign</span></div>
+      <div class="nav-item" data-p="roaming" data-m="telecom"><span class="ico">&#127758;</span><span>Roaming Activation</span></div>
+      <div class="nav-section" style="color:#0ea5e9;font-size:.65rem;padding:8px 12px 2px;opacity:.7">Broadband Management</div>
+      <div class="nav-item" data-p="bbdash" data-m="telecom"><span class="ico">&#128202;</span><span>Broadband Dashboard</span></div>
+      <div class="nav-item" data-p="bblist" data-m="telecom"><span class="ico">&#128203;</span><span>All Connections</span></div>
+      <div class="nav-item" data-p="bbactive" data-m="telecom"><span class="ico">&#9989;</span><span>Active Connections</span></div>
+      <div class="nav-item" data-p="bbexp" data-m="telecom"><span class="ico">&#10060;</span><span>Terminated Con</span></div>
+      <div class="nav-item" data-p="bbupgrade" data-m="telecom"><span class="ico">&#11014;&#65039;</span><span>BB Upgradation</span></div>
+      <div class="nav-item" data-p="export" data-m="telecom"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-w" style="display:none">
+      <div class="nav-section" style="color:#fb923c">Work Management</div>
+      <div class="nav-item" data-p="wdash" data-m="work"><span class="ico">&#128202;</span><span>Dashboard</span><span class="nbadge" id="wb" style="display:none">!</span></div>
+      <div class="nav-item" data-p="wrunning" data-m="work"><span class="ico">&#9654;&#65039;</span><span>Running</span><span class="nbadge" id="wrunb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="wsuspend" data-m="work"><span class="ico">&#9208;&#65039;</span><span>Suspended</span></div>
+      <div class="nav-item" data-p="wclosed" data-m="work"><span class="ico">&#9989;</span><span>Closed</span></div>
+      <div class="nav-item" data-p="wpermits" data-m="work"><span class="ico">&#129434;</span><span>Work Permits</span><span class="nbadge" id="wperb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="wrep" data-m="work"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="work"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-device" style="display:none">
+      <div class="nav-section" style="color:var(--accent)">Device Management</div>
+      <div class="nav-item" data-p="devdash" data-m="device"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="devlist" data-m="device"><span class="ico">&#128187;</span><span>All Devices</span></div>
+      <div class="nav-item" data-p="devmarked" data-m="device"><span class="ico">&#128421;&#65039;</span><span>Monitor Devices</span><span class="nbadge" id="devmarkedb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="devreps" data-m="device"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="device"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-renewals" style="display:none">
+      <div class="nav-section" style="color:#f43f5e">Renewals</div>
+      <div class="nav-item" data-p="rendash" data-m="renewals"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="renpending" data-m="renewals"><span class="ico">&#9203;</span><span>Pending</span></div>
+      <div class="nav-item" data-p="rennotrenew" data-m="renewals"><span class="ico">&#128683;</span><span>Not Renewing</span></div>
+      <div class="nav-item" data-p="renall" data-m="renewals"><span class="ico">&#128203;</span><span>All Renewals</span></div>
+      <div class="nav-item" data-p="export" data-m="renewals"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-support" style="display:none">
+      <div class="nav-section" style="color:#14b8a6">Technical Support</div>
+      <div class="nav-item" data-p="supdash" data-m="support"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="suptickets" data-m="support"><span class="ico">&#127915;</span><span>Support Tickets</span><span class="nbadge" id="supb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="supreps" data-m="support"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="support"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-task" style="display:none">
+      <div class="nav-section" style="color:#8b5cf6">Task Management</div>
+      <div class="nav-item" data-p="taskdash" data-m="task"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="taskscheduler" data-m="task"><span class="ico">&#128292;&#65039;</span><span>Task Scheduler</span><span class="nbadge" id="taskschb" style="display:none">0</span></div>
+      <div class="nav-section" style="color:#8b5cf6;font-size:.6rem;padding:6px 12px 2px;opacity:.7">History (Done / Rejected)</div>
+      <div class="nav-item" data-p="taskdaily" data-m="task"><span class="ico">&#128197;</span><span>Daily Tasks</span></div>
+      <div class="nav-item" data-p="taskweekly" data-m="task"><span class="ico">&#128467;&#65039;</span><span>Weekly Tasks</span></div>
+      <div class="nav-item" data-p="taskmonthly" data-m="task"><span class="ico">&#128198;</span><span>Monthly Tasks</span></div>
+      <div class="nav-item" data-p="taskpending" data-m="task"><span class="ico">&#9203;</span><span>Pending Tasks</span><span class="nbadge" id="taskpb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="export" data-m="task"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-arch" style="display:none">
+      <div class="nav-section" style="color:#86efac">&#128452; Archive</div>
+      <div class="nav-item" data-p="archdash" data-m="archive"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="dismantling" data-m="archive"><span class="ico">&#128295;</span><span>Dismantling Items</span></div>
+      <div class="nav-item" data-p="tapedrive" data-m="archive"><span class="ico">&#128252;</span><span>Tape Drive</span></div>
+      <div class="nav-item" data-p="harddisk" data-m="archive"><span class="ico">&#128189;</span><span>Hard Disk</span></div>
+      <div class="nav-item" data-p="misclist" data-m="archive"><span class="ico">&#128194;</span><span>Misc Items</span></div>
+      <div class="nav-item" data-p="export" data-m="archive"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-project" style="display:none">
+      <div class="nav-section" style="color:#7dd3fc">&#128640; Projects</div>
+      <div class="nav-item" data-p="projdash" data-m="project"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="projkanban" data-m="project"><span class="ico">&#128203;</span><span>Kanban Board</span></div>
+      <div class="nav-item" data-p="projpaper" data-m="project"><span class="ico">&#128221;</span><span>On Paper</span></div>
+      <div class="nav-item" data-p="projongoing" data-m="project"><span class="ico">&#128260;</span><span>On Going</span></div>
+      <div class="nav-item" data-p="projcompleted" data-m="project"><span class="ico">&#9989;</span><span>Completed</span></div>
+      <div class="nav-item" data-p="export" data-m="project"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-admin" style="display:none">
+      <div class="nav-section" style="color:var(--red)">Administration</div>
+      <div class="nav-item" data-p="admin" data-m="admin"><span class="ico">&#128101;</span><span>User Management</span></div>
+      <div class="nav-item" data-p="adminbulk" data-m="admin"><span class="ico">&#11014;&#65039;</span><span>Bulk Data Upload</span></div>
+      <div class="nav-item" id="nav-adminlog-item" data-p="adminlog" data-m="admin"><span class="ico">&#128220;</span><span>Activity Log</span></div>
+      <div class="nav-item" data-p="adminui" data-m="admin"><span class="ico">&#127899;&#65039;</span><span>Dashboard UI</span></div>
+      <div class="nav-item" data-p="admincrystal" data-m="admin"><span class="ico">&#128202;</span><span>Crystal Report</span></div>
+      <div class="nav-item" data-p="admintemplate" data-m="admin"><span class="ico">&#129513;</span><span>Templates</span></div>
+      <div class="nav-item" data-p="admintweaks" data-m="admin"><span class="ico">&#127912;</span><span>Logo Man</span></div>
+      <div class="nav-item" data-p="adminbackup" data-m="admin"><span class="ico">&#9729;&#65039;</span><span>Backup &amp; Restore</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-pill" onclick="logout()">
+        <div class="uavatar" id="sba"></div>
+        <div style="flex:1;min-width:0"><div class="uname" id="sbn"></div><div class="urole" id="sbr"></div></div>
+        <div class="online-dot"></div>
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1 id="pt">Dashboard</h1>
+      <div class="module-tab icon-only">
+        <button class="module-btn stock" id="tab-s" data-label="Osiris" title="Osiris" onclick="switchModule('stock')">📦 <span class="label">Osiris</span></button>
+        <button class="module-btn asset" id="tab-a" data-label="AssetCare" title="AssetCare" onclick="switchModule('asset')">🖥️ <span class="label">AssetCare</span></button>
+        <button class="module-btn key" id="tab-k" data-label="KeyVault" title="KeyVault" onclick="switchModule('key')">🔑 <span class="label">KeyVault</span></button>
+        <button class="module-btn quote" id="tab-q" data-label="Quotes" title="Quotes" onclick="switchModule('quote')">🧾 <span class="label">Quotes</span></button>
+        <button class="module-btn purchase" id="tab-p" data-label="Purchase" title="Purchase" onclick="switchModule('purchase')">🛒 <span class="label">Purchase</span></button>
+        <button class="module-btn telecom" id="tab-telecom" data-label="Telecom" title="Telecom" onclick="switchModule('telecom')">📡 <span class="label">Telecom</span></button>
+        <button class="module-btn work" id="tab-w" data-label="Work Mgmt" title="Work Mgmt" onclick="switchModule('work')">🛠️ <span class="label">Work Mgmt</span></button>
+        <button class="module-btn device" id="tab-device" data-label="Devices" title="Devices" onclick="switchModule('device')">💻 <span class="label">Devices</span></button>
+        <button class="module-btn renewals" id="tab-renewals" data-label="Renewals" title="Renewals" onclick="switchModule('renewals')">🗓️ <span class="label">Renewals</span></button>
+        <button class="module-btn library" id="tab-library" data-label="Info Library" title="Info Library" onclick="switchModule('library')">📚 <span class="label">Info Library</span></button>
+        <button class="module-btn support" id="tab-sup" data-label="Technical Support" title="Technical Support" onclick="switchModule('support')">🎧 <span class="label">Technical Support</span></button>
+        <button class="module-btn task" id="tab-task" data-label="Task Mgmt" title="Task Mgmt" onclick="switchModule('task')">✅ <span class="label">Task Mgmt</span></button>
+        <button class="module-btn archive" id="tab-arch" data-label="Archive" title="Archive" onclick="switchModule('archive')">🗄️ <span class="label">Archive</span></button>
+        <button class="module-btn project" id="tab-project" data-label="Projects" title="Projects" onclick="switchModule('project')">🚀 <span class="label">Projects</span></button>
+      </div>
+      <div id="topbar-logo" style="display:none;flex-shrink:0;max-width:180px;height:44px;align-items:center;justify-content:center;overflow:hidden;padding:2px 6px;background:var(--surface);border-radius:6px">
+        <img id="topbar-logo-img" src="" alt="Logo" style="max-height:40px;max-width:172px;width:auto;height:auto;object-fit:contain;display:block">
+      </div>
+      
+    </div>
+    <div class="content">
+      <div class="page" id="page-qdash">
+        <div class="kpi-grid" id="qkg"></div>
+        <div id="q-overdue-wrap" style="display:none;margin-bottom:18px">
+          <div class="sh"><h2 style="color:var(--red)">⚠️ Overdue PO Pending <span style="font-weight:400;font-size:.72rem;color:var(--muted)">(more than 3 days)</span></h2><span class="tag" id="q-odc" style="background:rgba(239,68,68,.2);color:var(--red)">0</span></div>
+          <div class="tw" style="border-color:rgba(239,68,68,.3)"><table><thead><tr><th>Quote #</th><th>Supplier</th><th>PO Date</th><th>PO Date Pending</th><th>Pending From</th></tr></thead><tbody id="q-odtb"></tbody></table></div>
+        </div>
+        <div class="dg">
+          <div>
+            <div class="sh"><h2>Pending Approvals</h2><span class="tag" id="qec">0</span><div class="ml" style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button class="btn bg bs" onclick="navTo('quotes','quote')">View All →</button><button class="btn bg bs" style="background:var(--yellow);color:#fff;border:none" onclick="openAddQuote()">+ New Entry</button></div></div>
+            <div class="tw"><table><thead><tr><th>Quote #</th><th>Supplier</th><th>Date</th><th>PO Status</th><th>Finance Status</th></tr></thead><tbody id="qdtb"></tbody></table></div>
+          </div>
+          <div><div class="sh"><h2>Recent Events</h2><button class="btn bg bs ml" style="font-size:.65rem" onclick="navTo('adminlog','admin')">View All →</button></div><div class="tw"><div class="feed" id="qrf"></div></div></div>
+        </div>
+      </div>
+
+      <!-- ── QUOTATIONS ── -->
+      <div class="page" id="page-quotes-all">
+        <div class="fr" id="qcf"><span class="chip" data-qc="all">All</span></div>
+        <div class="sh"><h2>All Quotations</h2><span class="tag" id="qsc">0</span><div class="ml" style="display:flex;gap:7px"><input class="local-search" placeholder="🔍 Search…" oninput="rQuotes(this.value)" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"><button class="btn bg bs" onclick="printRep('quote')">🖨️ Print / PDF</button><button class="btn bg bs" style="background:var(--yellow);color:#fff;border:none" onclick="openAddQuote()">+ New Entry</button></div></div>
+        <div class="tw"><table><thead><tr><th>Quote #</th><th>Supplier</th><th>Subject</th><th>PO Number</th><th>PO Status</th><th>Supplier Status</th><th>Approval From</th><th>Finance Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="qlist"></tbody></table></div>
+      </div>
+
+      <!-- ── QUOTE USERS ── -->
+      <div class="page" id="page-qusers">
+        <div class="sh"><h2>Identification Users (Approvers)</h2><span class="tag" id="qusc">0</span><button class="btn bg bs ml" style="background:var(--yellow);color:#fff;border:none" onclick="openAddApprover()">+ New User</button></div>
+        <div class="tw"><table><thead><tr><th>User Name</th><th>Position</th><th>Email</th><th>Branch</th><th>Department</th><th>Actions</th></tr></thead><tbody id="qulist"></tbody></table></div>
+      </div>
+
+      <!-- ── SUPPLIERS (shared with Osiris) ── -->
+      <div class="page" id="page-suppliers">
+        <div class="sh"><h2>Suppliers</h2><div class="ml" style="display:flex;gap:7px"><input class="local-search" placeholder="🔍 Search…" oninput="rSups(this.value)" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"><button class="btn bp bs" onclick="openAddSup()">+ Add Supplier</button></div></div>
+        <div class="tw"><table><thead><tr><th>Name</th><th>Contact</th><th>Email</th><th>Phone</th><th>Category</th><th>Actions</th></tr></thead><tbody id="stb"></tbody></table></div>
+      </div>
+<div class="page" id="page-pdash">
+        <div class="sh">
+          <h2>🛒 Purchase Request Overview</h2>
+          <div class="ml" style="display:flex;gap:7px">
+            <button class="btn bg bs" onclick="navTo('prlist','purchase')">📋 All Requests</button>
+            <button class="btn bpr bs" onclick="openAddPR()">+ New Request</button>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="kpi-grid" id="prkg"></div>
+
+        <!-- Overdue Alert — full width, prominent -->
+        <div id="pr-overdue-wrap" style="display:none;margin-bottom:14px">
+          <div class="sh"><h2 style="color:var(--red)">⚠️ Overdue <span style="font-weight:400;font-size:.72rem;color:var(--muted)">&gt;2 days old</span></h2><span class="tag" id="pr-odc" style="background:rgba(239,68,68,.2);color:var(--red)">0</span></div>
+          <div class="tw" style="border-color:rgba(239,68,68,.3)"><table><thead><tr><th>PR #</th><th>Item</th><th>Days Ago</th><th>Priority</th><th>Status</th></tr></thead><tbody id="pr-odtb"></tbody></table></div>
+        </div>
+
+        <!-- Two-column layout: By Status | Active Requests -->
+        <div style="display:grid;grid-template-columns:280px 1fr;gap:14px;margin-bottom:18px;align-items:start">
+          <!-- Status breakdown -->
+          <div>
+            <div class="sh"><h2>By Status</h2></div>
+            <div class="tw"><table><thead><tr><th>Status</th><th>Count</th><th>Est. Cost</th></tr></thead><tbody id="pr-stat-tb"></tbody></table></div>
+          </div>
+          <!-- Active Requests -->
+          <div>
+            <div class="sh"><h2>Active Requests</h2><span class="tag" id="pr-pending-count">0</span></div>
+            <div class="tw"><table><thead><tr><th>PR #</th><th>Item Description</th><th>Dept</th><th>Requested By</th><th>Priority</th><th>Status</th><th>Est. Cost</th><th>Date</th><th>Actions</th></tr></thead><tbody id="prptb"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PURCHASE LIST ── -->
+      <div class="page" id="page-prlist">
+        <div class="fr" id="prcf"></div>
+        <div class="sh"><h2>All Purchase Requests</h2><span class="tag" id="prtc">0</span><div class="ml" style="display:flex;gap:7px"><input class="local-search" placeholder="🔍 Search…" oninput="rPRList(this.value)" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"><button class="btn bg bs" onclick="printRep('purchase')">🖨️ Print / PDF</button><button class="btn bpr bs" onclick="openAddPR()">+ New Purchase Init</button></div></div>
+        <div class="tw"><table><thead><tr><th>PR #</th><th>Item Description</th><th>Category</th><th>Qty</th><th>Est. Cost</th><th>Supplier</th><th>Priority</th><th>Status</th><th>Requested By</th><th>Date</th><th>Actions</th></tr></thead><tbody id="prltb"></tbody></table></div>
+      </div>
+      <!-- FOLLOW & CHECK -->
+      <div class="page" id="page-followcheck">
+        <div class="kpi-grid" id="mfc-kg" style="margin-bottom:18px"></div>
+        <div class="sh">
+          <h2>&#9989; Follow &amp; Check</h2><span class="tag" id="mfc-count" style="background:rgba(148,163,184,.2);color:#94a3b8">0</span>
+          <div class="ml" style="display:flex;gap:7px">
+            <input class="local-search" id="mfc-search" placeholder="&#128269; Search&#8230;" oninput="rFollowCheck()" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px">
+            <select id="mfc-stat-filter" onchange="rFollowCheck()" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none">
+              <option value="all">All Status</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <button class="btn bs" style="background:#64748b;color:#fff;border:none" onclick="openAddFollowCheck()">+ New Entry</button>
+          </div>
+        </div>
+        <div class="tw"><table><thead><tr><th>Ref #</th><th>Title</th><th>Assigned To</th><th>Follow Up Date</th><th>Due Date</th><th>Priority</th><th>Status</th><th>Added By</th><th>Actions</th></tr></thead><tbody id="mfc-tb"></tbody></table></div>
+      </div>
+      <!-- CARD DASHBOARD -->
+      <div class="page" id="page-carddash">
+        <div style="margin:0 0 8px;display:flex;align-items:center;gap:12px">
+          <span style="font-weight:600;font-size:.85rem;color:var(--muted)">&#128176; Purchase Balance</span>
+          <div class="kpi-grid" id="card-bal-kg" style="margin:0;flex:1"></div>
+          <div id="cp-opening-wrap" style="display:flex;align-items:center;gap:6px">
+            <label style="font-size:.75rem;color:var(--muted)">Opening Balance (QAR):</label>
+            <input id="cp-opening-input" type="number" min="0" style="width:130px;background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:5px 8px;color:var(--text);font-size:.78rem;outline:none" onchange="saveOpeningBalance()">
+          </div>
+        </div>
+        <div class="dg" style="margin-top:20px">
+          <div>
+            <div class="sh">
+              <h2>&#128179; Recent Cards</h2>
+              <button class="btn bs" style="background:#22c55e;color:#fff;border:none" onclick="openAddCard()">+ Add Card</button>
+            </div>
+            <div class="tw"><table><thead><tr><th>Card Holder</th><th>Type</th><th>Bank</th><th>Last 4</th><th>Expiry</th><th>Limit</th><th>Status</th><th style="width:85px">Actions</th></tr></thead><tbody id="card-recent-tb"></tbody></table></div>
+          </div>
+          <div>
+            <div class="sh"><h2>By Card Type</h2></div>
+            <div class="tw"><table><thead><tr><th>Type</th><th>Count</th></tr></thead><tbody id="card-type-tb"></tbody></table></div>
+            <div style="margin-top:15px">
+              <div class="sh"><h2>Expiring Within 3 Months</h2></div>
+              <div class="tw"><table><thead><tr><th>Card Holder</th><th>Bank</th><th>Expiry</th></tr></thead><tbody id="card-exp-tb"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD PURCHASE -->
+      <div class="page" id="page-cardpurchase">
+        <div class="sh">
+          <h2>&#128717; Card Purchase</h2>
+          <span class="tag" id="cp-count">0</span>
+          <div class="ml" style="display:flex;gap:7px">
+            <input class="local-search" id="cp-search" placeholder="&#128269; Search&#8230;" oninput="rCardPurchase()" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px">
+            <button class="btn bs" style="background:#3b82f6;color:#fff;border:none" onclick="openAddCardPurchase()">+ Add Purchase</button>
+          </div>
+        </div>
+        <div class="tw"><table><thead><tr><th>SL No</th><th>Vendor</th><th>Dept</th><th>Division</th><th>Invoice Date</th><th>Invoice No</th><th>Adding Date</th><th>Currency</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="cp-tb"></tbody></table></div>
+      </div>
+
+      <!-- EXPORT CENTER -->
+      <div class="page" id="page-export">
+        <div class="sh"><h2>&#128228; Export Center <span id="exp-mod-name" style="color:var(--accent)">Osiris</span></h2><div class="ml" style="display:flex;gap:7px"><button class="btn bp" onclick="triggerCustomExport('csv')">&#128202; Export Excel</button><button class="btn bt" onclick="triggerCustomExport('pdf')">&#128424; Export PDF</button></div></div>
+        <div style="display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:15px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;height:fit-content">
+            <div class="sh" style="margin-bottom:15px"><h2>Configuration</h2></div>
+            <div id="exp-sub-selector"></div>
+            <div class="fgrp" style="margin-bottom:15px">
+              <label>Export Scope</label>
+              <select id="exp-scope" onchange="rExportPage()">
+                <option value="all">Export All Records</option>
+                <option value="filtered">Filtered Records Only</option>
+                <option value="selected">Selected Records (0)</option>
+              </select>
+            </div>
+            <div class="fgrp" style="margin-bottom:15px">
+              <label>Search / Filter</label>
+              <input class="local-search" placeholder="Type to filter records…" oninput="rExportPage()">
+            </div>
+            <div class="sh" style="margin-top:20px;margin-bottom:10px"><h2>Select Columns</h2></div>
+            <div id="exp-cols" style="display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto;padding-right:5px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:15px">
+            <div class="sh"><h2>Preview <span style="font-weight:400;font-size:.72rem;color:var(--muted)">(Top 50 records)</span></h2></div>
+            <div class="tw" style="max-height:600px"><table id="exp-preview-tb"></table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mo" id="m-quote">
+  <div class="md lg"><div class="mh"><h3 id="qmt">Add Quotation</h3><button class="mc" onclick="cM('m-quote')">✕</button></div>
+  <div class="mb"><div class="fg">
+    <div class="fgrp"><label>Quote Number *</label><input id="q-num" placeholder="QT-2026-001"></div>
+    <div class="fgrp"><label>Supplier *</label><input id="q-sup" list="q-sup-list" placeholder="Type or select supplier…" autocomplete="off"><datalist id="q-sup-list"></datalist></div>
+    <div class="fgrp"><label>Quote Date</label><input id="q-qdate" type="date"></div>
+    <div class="fgrp"><label>Subject</label><input id="q-subj" placeholder="e.g. 10x Laptops"></div>
+    <div class="fgrp"><label>Location</label><input id="q-loc" placeholder="Delivery Location"></div>
+    <div class="fgrp fw" style="position:relative">
+      <label>Approval Pending From</label>
+      <input id="q-appr" placeholder="&#9660; Click to select approvers..." readonly onclick="toggleUserPicker()" style="cursor:pointer">
+      <div id="q-user-picker" class="user-picker-grid"></div>
+    </div>
+    <div class="fgrp"><label>Approval Position</label><input id="q-appr-pos" placeholder="Manager Position"></div>
+    <div class="fgrp"><label>Approval Branch</label><input id="q-appr-br" placeholder="Branch Name"></div>
+    <div class="fgrp"><label>Approval Department</label><input id="q-appr-dept" placeholder="Department"></div>
+    <div class="fgrp"><label>PO Number</label><input id="q-ponum" placeholder="PO-2026-001"></div>
+    <div class="fgrp"><label>PO Created Date</label><input id="q-podate" type="date"></div>
+    <div class="fgrp"><label>PO Status</label><select id="q-postat" onchange="uQL()"><option value="Pending">⏳ Pending</option><option value="Approved">✅ Approved</option><option value="Issued">📨 Issued</option><option value="Delivered">📦 Delivered</option><option value="Cancelled">❌ Cancelled</option></select></div>
+    <div class="fgrp"><label>Supplier Status</label><select id="q-sup-stat" onchange="uQL()"><option value="Waiting">⏳ Waiting</option><option value="Not Send">📤 Not Send</option><option value="Send">📧 Send</option><option value="Rejected">❌ Rejected</option><option value="Hold">🛑 Hold</option></select></div>
+    <div class="fgrp"><label>Finance Doc Status</label><select id="q-fdoc"><option value="Pending">⏳ Pending</option><option value="Submitted">📤 Submitted</option><option value="Processed">✅ Processed</option><option value="Rejected">❌ Rejected</option></select></div>
+  </div><div class="fgrp" style="margin-top:10px"><label>Notes</label><textarea id="q-notes" placeholder="Additional notes…"></textarea></div>
+  </div><div class="mf"><button class="btn bg" onclick="cM('m-quote')">Cancel</button><button class="btn bg" style="background:var(--yellow);color:#fff;border:none" onclick="saveQuote()">Save Quotation</button></div></div>
+</div>
+<div class="mo" id="m-approver">
+  <div class="md lg"><div class="mh"><h3 id="approver-modal-title">Add Identification User</h3><button class="mc" onclick="cM('m-approver')">✕</button></div>
+  <div class="mb"><div class="fg">
+    <div class="fgrp"><label>Name *</label><input id="qa-name" placeholder="Full Name"></div>
+    <div class="fgrp"><label>Position / Role</label><input id="qa-pos" placeholder="e.g. Finance Director"></div>
+    <div class="fgrp"><label>Email</label><input id="qa-email" type="email" placeholder="email@ffc.com"></div>
+    <div class="fgrp"><label>Branch</label><input id="qa-branch" placeholder="Head Office"></div>
+    <div class="fgrp"><label>Department</label><input id="qa-dept" placeholder="Finance"></div>
+  </div></div>
+  <div class="mf"><button class="btn bs" onclick="cM('m-approver')">Cancel</button><button class="btn bk bs" onclick="saveApprover()">Save Approver</button></div>
+  </div>
+</div>
+<div class="mo" id="m-pr">
+  <div class="md lg"><div class="mh"><h3 id="prmt">New Purchase Request</h3><button class="mc" onclick="cM('m-pr')">✕</button></div>
+  <div class="mb"><div class="fg">
+    <div class="fgrp"><label>PR Number *</label><input id="pr-num" placeholder="PR-0001"></div>
+    <div class="fgrp"><label>Request Date</label><input id="pr-date" type="date"></div>
+    <div class="fgrp"><label>Requested By</label><input id="pr-rby"></div>
+    <div class="fgrp"><label>Department</label><input id="pr-dept" placeholder="IT / Admin / HR"></div>
+    <div class="fgrp fw"><label>Item Description *</label><input id="pr-desc" placeholder="e.g. Dell Latitude 5540 Laptop"></div>
+    <div class="fgrp"><label>Category</label><select id="pr-cat"><option value="">- Select -</option><option>Hardware</option><option>Software</option><option>Networking</option><option>Peripherals</option><option>Consumables</option><option>Services</option><option>Other</option></select></div>
+    <div class="fgrp"><label>Quantity</label><input id="pr-qty" type="number" min="1" value="1"></div>
+    <div class="fgrp"><label>Estimated Cost (QAR)</label><input id="pr-cost" type="number" min="0" step="0.01" placeholder="0.00"></div>
+    <div class="fgrp"><label>Supplier</label><input id="pr-sup" placeholder="Supplier name"></div>
+    <div class="fgrp"><label>Priority</label><select id="pr-pri"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div>
+    <div class="fgrp"><label>Status</label><select id="pr-stat"><option>Mail Req</option><option>Reminder</option><option>No Response</option><option>Response</option><option>Closed</option><option>Completed</option></select></div>
+    <div class="fgrp"><label>Approved By</label><input id="pr-apby" placeholder="Manager name"></div>
+    <div class="fgrp"><label>Request Date</label><input id="pr-apdate" type="date"></div>
+    <div class="fgrp"><label>Ticket Reference</label><input id="pr-po" placeholder="TKT-XXXX"></div>
+    <div class="fgrp"><label>Expected Delivery</label><input id="pr-edel" type="date"></div>
+    <div class="fgrp"><label>Received Date</label><input id="pr-rdel" type="date"></div>
+  </div><div class="fgrp" style="margin-top:10px"><label>Notes</label><textarea id="pr-notes" placeholder="Additional notes..."></textarea></div>
+  </div><div class="mf"><button class="btn bs" onclick="cM('m-pr')">Cancel</button><button class="btn bpr bs" onclick="savePR()">Save Request</button></div>
+  </div>
+</div>
+<div class="mo" id="m-sup">
+  <div class="md"><div class="mh"><h3 id="smt">Add Supplier</h3><button class="mc" onclick="cM('m-sup')">✕</button></div>
+  <div class="mb"><div class="fg">
+    <div class="fgrp"><label>Company Name *</label><input id="s-name" placeholder="TechSupply Co."></div>
+    <div class="fgrp"><label>Contact Person</label><input id="s-con" placeholder="John Smith"></div>
+    <div class="fgrp"><label>Email</label><input id="s-email" type="email" placeholder="orders@company.com"></div>
+    <div class="fgrp"><label>Phone</label><input id="s-phone" placeholder="+974 5555 0000"></div>
+    <div class="fgrp"><label>Category</label><select id="s-cat"><option value="">— All —</option><option>Cables &amp; Adapters</option><option>Toners &amp; Ink</option><option>Storage &amp; Memory</option><option>Power &amp; Batteries</option><option>Peripherals</option><option>Networking</option></select></div>
+    <div class="fgrp"><label>Lead Time (days)</label><input id="s-lead" type="number" min="1" placeholder="7"></div>
+  </div></div><div class="mf"><button class="btn bg" onclick="cM('m-sup')">Cancel</button><button class="btn bp" onclick="saveSup()">Save</button></div></div>
+</div>
+<!-- FOLLOW & CHECK MODAL -->
+<div id="m-followcheck" class="mo">
+  <div class="md lg">
+    <div class="mh"><h3 id="mfc-modal-title">New Follow &amp; Check</h3><button class="mc" onclick="cM('m-followcheck')">&#10005;</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fgrp" style="grid-column:1/-1"><label>Title *</label><input id="mfc-title" placeholder="What to follow up or check" maxlength="200"></div>
+        <div class="fgrp"><label>Assigned To</label><input id="mfc-asgn" placeholder="Person responsible" maxlength="200"></div>
+        <div class="fgrp"><label>Priority</label>
+          <select id="mfc-pri">
+            <option value="high">&#128308; High</option>
+            <option value="normal" selected>&#128992; Normal</option>
+            <option value="low">&#128994; Low</option>
+          </select>
+        </div>
+        <div class="fgrp"><label>Follow Up Date</label><input id="mfc-fudate" type="date"></div>
+        <div class="fgrp"><label>Due Date</label><input id="mfc-due" type="date"></div>
+        <div class="fgrp"><label>Status</label>
+          <select id="mfc-status">
+            <option value="Pending">&#9203; Pending</option>
+            <option value="In Progress">&#9654;&#65039; In Progress</option>
+            <option value="Done">&#9989; Done</option>
+            <option value="Cancelled">&#10060; Cancelled</option>
+          </select>
+        </div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Description</label><textarea id="mfc-desc" rows="2" placeholder="Details about what needs to be followed up or checked"></textarea></div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Notes</label><textarea id="mfc-notes" rows="2" placeholder="Additional notes or remarks"></textarea></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn bg" onclick="cM('m-followcheck')">Cancel</button><button class="btn bt" onclick="saveFollowCheck()">Save</button></div>
+  </div>
+</div>
+<!-- Force Change Password Overlay -->
+<div id="pw-change-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:4000;align-items:center;justify-content:center;padding:20px">
+  <div style="width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;box-shadow:0 32px 80px rgba(0,0,0,.6)">
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:2rem;margin-bottom:8px">&#128272;</div>
+      <div style="font-size:1.1rem;font-weight:700">Set Your New Password</div>
+      <div style="font-size:.72rem;color:var(--muted);font-family:var(--mono);margin-top:4px">First login &#8212; please change your temporary password</div>
+    </div>
+    <div id="pw-change-user-info" style="display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:18px">
+      <div id="pw-change-avatar" style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;color:#fff;flex-shrink:0"></div>
+      <div><div id="pw-change-name" style="font-size:.85rem;font-weight:600"></div><div id="pw-change-role" style="font-size:.65rem;color:var(--muted);font-family:var(--mono)"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <label style="font-size:.74rem;color:var(--muted);display:block;margin-bottom:5px">New Password *</label>
+        <input type="password" id="pw-new1" placeholder="Enter new password" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.82rem;padding:9px 12px;border-radius:8px;outline:none" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#1f2940'" oninput="checkPwStrength()">
+        <div id="pw-strength-bar" style="height:3px;border-radius:2px;margin-top:5px;background:var(--border);overflow:hidden"><div id="pw-strength-fill" style="height:100%;width:0%;transition:all .3s;border-radius:2px"></div></div>
+        <div id="pw-strength-label" style="font-size:.63rem;color:var(--muted);margin-top:3px"></div>
+      </div>
+      <div>
+        <label style="font-size:.74rem;color:var(--muted);display:block;margin-bottom:5px">Confirm Password *</label>
+        <input type="password" id="pw-new2" placeholder="Confirm new password" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.82rem;padding:9px 12px;border-radius:8px;outline:none" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#1f2940'" onkeydown="if(event.key==='Enter')saveNewPassword()">
+      </div>
+      <div id="pw-change-err" style="color:var(--red);font-size:.72rem;display:none"></div>
+      <button onclick="saveNewPassword()" style="width:100%;background:var(--accent);color:#fff;border:none;padding:10px;border-radius:8px;font-family:var(--sans);font-size:.84rem;font-weight:600;cursor:pointer;margin-top:4px">Save New Password &amp; Continue &#8594;</button>
+    </div>
+  </div>
+</div>
+<!-- ADD / EDIT CARD PURCHASE MODAL -->
+<div id="m-cardpurchase" class="mo">
+  <div class="md lg">
+    <div class="mh"><h3 id="cp-modal-title">Add Card Purchase</h3><button class="mc" onclick="cM('m-cardpurchase')">&#10005;</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fgrp"><label>Vendor *</label><input id="cp-vendor" placeholder="Vendor / Supplier name" maxlength="200"></div>
+        <div class="fgrp"><label>Invoice No</label><input id="cp-invno" placeholder="INV-0001" maxlength="100"></div>
+        <div class="fgrp"><label>Department</label><input id="cp-dept" placeholder="Department" maxlength="100"></div>
+        <div class="fgrp"><label>Division</label><input id="cp-div" placeholder="Division" maxlength="100"></div>
+        <div class="fgrp"><label>Invoice Date</label><input id="cp-invdate" type="date"></div>
+        <div class="fgrp"><label>Adding Date</label><input id="cp-adddate" type="date" disabled style="opacity:.6;cursor:not-allowed"></div>
+      </div>
+      <div class="fg c3" style="margin-top:10px">
+        <div class="fgrp"><label>Currency</label><select id="cp-currency" onchange="onCpCurrencyChange()"><option value="QAR">QAR</option><option value="USD">USD</option></select></div>
+        <div class="fgrp"><label>QAR Amount</label><input id="cp-qar" type="number" min="0" step="0.01" placeholder="0.00"></div>
+        <div class="fgrp"><label>USD Amount</label><input id="cp-usd" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      </div>
+      <div class="fgrp" style="margin-top:10px"><label>Notes</label><textarea id="cp-notes" placeholder="Optional notes"></textarea></div>
+    </div>
+    <div class="mf"><button class="btn bg" onclick="cM('m-cardpurchase')">Cancel</button><button class="btn bt" onclick="saveCardPurchase()">Save Purchase</button></div>
+  </div>
+</div>
+
+<!-- ADD / EDIT CARD MODAL -->
+<div id="m-card" class="mo">
+  <div class="md lg">
+    <div class="mh"><h3 id="card-modal-title">Add Credit Card</h3><button class="mc" onclick="cM('m-card')">&#10005;</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fgrp"><label>Card Holder Name *</label><input id="card-holder" placeholder="Name on card" maxlength="200"></div>
+        <div class="fgrp"><label>Card Type</label><select id="card-type-sel"><option value="Visa">Visa</option><option value="Mastercard">Mastercard</option><option value="Amex">Amex</option><option value="Discover">Discover</option><option value="Other">Other</option></select></div>
+        <div class="fgrp"><label>Bank Name</label><input id="card-bank" placeholder="e.g. QNB, CBQ, HSBC" maxlength="100"></div>
+        <div class="fgrp"><label>Last 4 Digits</label><input id="card-last4" placeholder="1234" maxlength="4"></div>
+        <div class="fgrp"><label>Credit Limit (QAR)</label><input id="card-limit" type="number" min="0" step="0.01" placeholder="0.00"></div>
+        <div class="fgrp"><label>Status</label><select id="card-status-sel"><option value="active">Active</option><option value="expired">Expired</option><option value="blocked">Blocked</option><option value="cancelled">Cancelled</option></select></div>
+        <div class="fgrp"><label>Expiry Month (MM)</label><input id="card-exp-month" type="number" min="1" max="12" placeholder="MM"></div>
+        <div class="fgrp"><label>Expiry Year (YYYY)</label><input id="card-exp-year" type="number" placeholder="YYYY"></div>
+        <div class="fgrp"><label>Department</label><input id="card-dept" placeholder="Department" maxlength="100"></div>
+        <div class="fgrp"><label>Assigned To</label><input id="card-asgn" placeholder="Employee Name" maxlength="200"></div>
+      </div>
+      <div class="fgrp" style="margin-top:10px"><label>Notes</label><textarea id="card-notes" placeholder="Optional notes"></textarea></div>
+    </div>
+    <div class="mf"><button class="btn bg" onclick="cM('m-card')">Cancel</button><button class="btn bt" onclick="saveCard()">Save Card</button></div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="attachments.js"></script>
+<script src="banner.js"></script>
+<script src="about.js"></script>
+<script src="sidebar.js"></script>
+<script src="theme.js"></script>
+<script>
+let eMfcId = null;
+let eCpId = null;
+let eCardId = null;
+
+function mfcPriTag(p) {
+  return p === 'high' ? '<span class="badge bout">&#128308; High</span>'
+    : p === 'low' ? '<span class="badge bdim">&#128994; Low</span>'
+    : '<span class="badge binfo">&#128992; Normal</span>';
+}
+function mfcStatTag(s) {
+  return s === 'Pending' ? '<span class="badge blow">&#9203; Pending</span>'
+    : s === 'In Progress' ? '<span class="badge binfo">&#9654;&#65039; In Progress</span>'
+    : s === 'Done' ? '<span class="badge bok">&#9989; Done</span>'
+    : '<span class="badge bout">&#10060; Cancelled</span>';
+}
+
+function rFollowCheck() {
+  let items = db.miscFollowCheck || [];
+  const q = (document.getElementById('mfc-search')?.value || '').toLowerCase();
+  const statF = document.getElementById('mfc-stat-filter')?.value || 'all';
+  if (statF !== 'all') items = items.filter(f => f.status === statF);
+  if (q) items = items.filter(f => f.title.toLowerCase().includes(q) || (f.asgn || '').toLowerCase().includes(q) || (f.fcno || '').toLowerCase().includes(q));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const pending = items.filter(f => f.status === 'Pending').length;
+  const inprog  = items.filter(f => f.status === 'In Progress').length;
+  const done    = items.filter(f => f.status === 'Done').length;
+  const overdue = items.filter(f => f.status !== 'Done' && f.status !== 'Cancelled' && f.due && new Date(f.due) < today).length;
+  const kg = document.getElementById('mfc-kg');
+  if (kg) kg.innerHTML = [
+    { val: items.length, lbl: 'Total',       color: '#94a3b8', ico: '&#128203;' },
+    { val: pending,      lbl: 'Pending',      color: '#f59e0b', ico: '&#9203;' },
+    { val: inprog,       lbl: 'In Progress',  color: '#3b82f6', ico: '&#9654;&#65039;' },
+    { val: done,         lbl: 'Done',         color: '#22c55e', ico: '&#9989;' },
+    { val: overdue,      lbl: 'Overdue',      color: '#ef4444', ico: '&#9888;&#65039;' },
+  ].map(k => `<div class="kc"><div class="kico">${k.ico}</div><div class="kv" style="color:${k.color}">${k.val}</div><div class="kl">${k.lbl}</div></div>`).join('');
+  const cnt = document.getElementById('mfc-count');
+  if (cnt) cnt.textContent = items.length;
+  const tb = document.getElementById('mfc-tb');
+  if (!tb) return;
+  tb.innerHTML = items.length ? [...items].sort((a, b) => b.ca - a.ca).map(f => {
+    const od = f.due && new Date(f.due) < today && f.status !== 'Done' && f.status !== 'Cancelled';
+    return `<tr onclick="viewFollowCheck('${f.id}')" style="cursor:pointer">
+      <td style="font-family:var(--mono);font-size:.68rem;color:var(--muted)">${esc(f.fcno) || '&#8212;'}</td>
+      <td style="max-width:200px"><strong style="font-size:.8rem">${esc(f.title)}</strong>${f.desc ? `<div style="font-size:.65rem;color:var(--muted);margin-top:2px">${esc(f.desc).slice(0, 60)}</div>` : ''}</td>
+      <td style="font-size:.75rem">${esc(f.asgn) || '&#8212;'}</td>
+      <td style="font-family:var(--mono);font-size:.68rem;color:var(--muted)">${f.fudate || '&#8212;'}</td>
+      <td style="font-family:var(--mono);font-size:.68rem;${od ? 'color:var(--red);font-weight:700' : ''}">${f.due || '&#8212;'}${od ? ' &#9888;&#65039;' : ''}</td>
+      <td>${mfcPriTag(f.pri)}</td>
+      <td>${mfcStatTag(f.status)}</td>
+      <td style="font-size:.72rem;color:var(--muted)">${esc(f.by) || '&#8212;'}</td>
+      <td><div style="display:flex;gap:3px" onclick="event.stopPropagation()">
+        <button class="btn bg bs bi" onclick="editFollowCheck('${f.id}')">&#9998;</button>
+        <button class="btn bd bs bi" onclick="delFollowCheck('${f.id}')">&#128465;</button>
+      </div></td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="9" style="text-align:center;padding:26px;color:var(--muted)">No entries yet</td></tr>';
+}
+
+function openAddFollowCheck() {
+  eMfcId = null;
+  document.getElementById('mfc-modal-title').textContent = 'New Follow & Check';
+  ['mfc-title', 'mfc-asgn', 'mfc-fudate', 'mfc-due', 'mfc-desc', 'mfc-notes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('mfc-pri').value = 'normal';
+  document.getElementById('mfc-status').value = 'Pending';
+  oM('m-followcheck');
+}
+
+function editFollowCheck(id) {
+  const f = (db.miscFollowCheck || []).find(x => x.id === id);
+  if (!f) return;
+  eMfcId = id;
+  document.getElementById('mfc-modal-title').textContent = 'Edit Follow & Check';
+  document.getElementById('mfc-title').value  = f.title || '';
+  document.getElementById('mfc-asgn').value   = f.asgn  || '';
+  document.getElementById('mfc-fudate').value = f.fudate || '';
+  document.getElementById('mfc-due').value    = f.due   || '';
+  document.getElementById('mfc-pri').value    = f.pri   || 'normal';
+  document.getElementById('mfc-status').value = f.status || 'Pending';
+  document.getElementById('mfc-desc').value   = f.desc  || '';
+  document.getElementById('mfc-notes').value  = f.notes || '';
+  oM('m-followcheck');
+}
+
+async function saveFollowCheck() {
+  const title = document.getElementById('mfc-title').value.trim();
+  if (!title) { toast('Title required', 'error'); return; }
+  const p = {
+    title,
+    description:   document.getElementById('mfc-desc').value.trim(),
+    assigned_to:   document.getElementById('mfc-asgn').value.trim(),
+    followup_date: document.getElementById('mfc-fudate').value || null,
+    due_date:      document.getElementById('mfc-due').value || null,
+    priority:      document.getElementById('mfc-pri').value,
+    status:        document.getElementById('mfc-status').value,
+    notes:         document.getElementById('mfc-notes').value.trim(),
+    user_name:     cu.name
+  };
+  try {
+    if (eMfcId) await api('PUT', `/api/misc-followcheck/${eMfcId}`, p);
+    else await api('POST', '/api/misc-followcheck', p);
+    await loadAll();
+    cM('m-followcheck');
+    toast(eMfcId ? 'Entry updated' : 'Entry added', 'success');
+    render();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function delFollowCheck(id) {
+  if (!confirm('Delete this entry?')) return;
+  try {
+    await api('DELETE', `/api/misc-followcheck/${id}`, { user_name: cu.name });
+    await loadAll();
+    toast('Deleted', 'success');
+    render();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+// ── CARD MANAGEMENT ───────────────────────────────────────────
+
+function cardExpiryStr(c) {
+  if (!c.expM || !c.expY) return '—';
+  return String(c.expM).padStart(2,'0') + '/' + String(c.expY);
+}
+
+function cardExpiryStatus(c) {
+  if (!c.expM || !c.expY) return null;
+  const today = new Date();
+  const exp = new Date(c.expY, c.expM - 1, 1);
+  const diffDays = (exp - today) / (1000 * 60 * 60 * 24);
+  if (diffDays < 0) return 'expired';
+  if (diffDays <= 90) return 'expiring';
+  return 'ok';
+}
+
+function cardStatTag(c) {
+  const s = c.status;
+  const expS = cardExpiryStatus(c);
+  if (s === 'cancelled') return '<span class="badge" style="background:rgba(100,116,139,.2);color:#94a3b8">&#10060; Cancelled</span>';
+  if (s === 'blocked')   return '<span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">&#128274; Blocked</span>';
+  if (s === 'expired' || expS === 'expired') return '<span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">&#128683; Expired</span>';
+  if (expS === 'expiring') return '<span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">&#9203; Expiring Soon</span>';
+  return '<span class="badge bsucc">&#9989; Active</span>';
+}
+
+function cardTypeTag(t) {
+  const colors = { Visa:'#1a56db', Mastercard:'#ef4444', Amex:'#047857', Discover:'#d97706', Other:'#6b7280' };
+  const color = colors[t] || '#6b7280';
+  return `<span style="font-size:.7rem;font-weight:700;color:${color};background:${color}22;padding:2px 7px;border-radius:4px">&#128179; ${esc(t)}</span>`;
+}
+
+function rCardDash() {
+  const cards = db.cards || [];
+  const active = cards.filter(c => c.status === 'active').length;
+  const expired = cards.filter(c => c.status === 'expired' || cardExpiryStatus(c) === 'expired').length;
+  const expiring = cards.filter(c => c.status === 'active' && cardExpiryStatus(c) === 'expiring').length;
+  const totalLimit = cards.filter(c => c.status === 'active').reduce((s, c) => s + c.limit, 0);
+
+  const purchases = db.cardPurchases || [];
+  const cfg = db.cardBalanceConfig || {};
+  const opening = +cfg.opening_balance || 0;
+  const totalQar = purchases.filter(p => p.cur === 'QAR').reduce((s, p) => s + p.amtQar, 0);
+  const totalUsd = purchases.filter(p => p.cur === 'USD').reduce((s, p) => s + p.amtUsd, 0);
+  const closing = opening - totalQar;
+  const bkg = document.getElementById('card-bal-kg');
+  if (bkg) bkg.innerHTML = [
+    { val: 'QAR ' + opening.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), lbl: 'Opening Balance', color: '#22c55e', ico: '&#128200;' },
+    { val: 'QAR ' + totalQar.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), lbl: 'Total Purchases (QAR)', color: '#ef4444', ico: '&#128717;' },
+    { val: 'USD ' + totalUsd.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), lbl: 'Total Purchases (USD)', color: '#f59e0b', ico: '&#128717;' },
+    { val: 'QAR ' + closing.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), lbl: 'Closing Balance', color: closing < 0 ? '#ef4444' : '#8b5cf6', ico: '&#128181;' },
+  ].map(k => `<div class="kc"><div class="kico">${k.ico}</div><div class="kv" style="color:${k.color};font-size:1rem">${k.val}</div><div class="kl">${k.lbl}</div></div>`).join('');
+  const isSuperAdmin = cu && cu.admin && (cu.superAdmin || cu.id === 'u0');
+  const owrap = document.getElementById('cp-opening-wrap');
+  if (owrap) owrap.style.display = isSuperAdmin ? 'flex' : 'none';
+  const oi = document.getElementById('cp-opening-input');
+  if (oi && document.activeElement !== oi) oi.value = opening;
+
+  const rtb = document.getElementById('card-recent-tb');
+  if (rtb) rtb.innerHTML = cards.length
+    ? [...cards].sort((a,b) => b.ca - a.ca).slice(0,8).map(c => `<tr onclick="viewCard('${c.id}')" style="cursor:pointer">
+        <td style="font-weight:500">${esc(c.holder)}</td>
+        <td>${cardTypeTag(c.ctype)}</td>
+        <td>${esc(c.bank)}</td>
+        <td style="font-family:var(--mono);letter-spacing:2px">&#9679;&#9679;&#9679;&#9679; ${esc(c.last4||'????')}</td>
+        <td style="font-family:var(--mono)">${cardExpiryStr(c)}</td>
+        <td style="font-family:var(--mono)">QAR ${c.limit.toLocaleString()}</td>
+        <td>${cardStatTag(c)}</td>
+        <td onclick="event.stopPropagation()">
+          <button class="btn bg bs" style="font-size:.68rem;padding:3px 8px" onclick="editCard('${c.id}')">&#9998;</button>
+          <button class="btn bg bs" style="font-size:.68rem;padding:3px 8px;color:var(--red)" onclick="delCard('${c.id}')">&#128465;</button>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--muted)">No cards yet</td></tr>';
+
+  const types = {};
+  cards.forEach(c => { types[c.ctype] = (types[c.ctype] || 0) + 1; });
+  const ttb = document.getElementById('card-type-tb');
+  if (ttb) ttb.innerHTML = Object.entries(types).sort((a,b) => b[1]-a[1])
+    .map(([t,n]) => `<tr><td>${cardTypeTag(t)}</td><td><span class="badge binfo">${n}</span></td></tr>`).join('')
+    || '<tr><td colspan="2" style="text-align:center;color:var(--muted)">—</td></tr>';
+
+  const soonCards = cards.filter(c => c.status === 'active' && cardExpiryStatus(c) === 'expiring')
+    .sort((a,b) => new Date(a.expY, a.expM-1) - new Date(b.expY, b.expM-1));
+  const etb = document.getElementById('card-exp-tb');
+  if (etb) etb.innerHTML = soonCards.length
+    ? soonCards.map(c => `<tr onclick="viewCard('${c.id}')" style="cursor:pointer">
+        <td style="font-weight:500">${esc(c.holder)}</td>
+        <td>${esc(c.bank)}</td>
+        <td style="font-family:var(--mono);color:#f59e0b;font-weight:700">${cardExpiryStr(c)}</td>
+      </tr>`).join('')
+    : '<tr><td colspan="3" style="text-align:center;color:var(--muted)">None expiring soon &#10003;</td></tr>';
+}
+
+function openAddCardPurchase() {
+  eCpId = null;
+  document.getElementById('cp-modal-title').textContent = 'Add Card Purchase';
+  document.getElementById('cp-vendor').value = '';
+  document.getElementById('cp-invno').value = '';
+  document.getElementById('cp-dept').value = '';
+  document.getElementById('cp-div').value = '';
+  document.getElementById('cp-invdate').value = '';
+  document.getElementById('cp-adddate').value = new Date().toISOString().slice(0,10);
+  document.getElementById('cp-currency').value = 'QAR';
+  document.getElementById('cp-qar').value = '';
+  document.getElementById('cp-usd').value = '';
+  document.getElementById('cp-notes').value = '';
+  onCpCurrencyChange();
+  oM('m-cardpurchase');
+}
+
+function editCardPurchase(id) {
+  const p = (db.cardPurchases || []).find(x => x.id === id);
+  if (!p) return;
+  eCpId = id;
+  document.getElementById('cp-modal-title').textContent = 'Edit Card Purchase';
+  document.getElementById('cp-vendor').value = p.vendor;
+  document.getElementById('cp-invno').value = p.invNo;
+  document.getElementById('cp-dept').value = p.dept;
+  document.getElementById('cp-div').value = p.div;
+  document.getElementById('cp-invdate').value = p.invDate;
+  document.getElementById('cp-adddate').value = p.addDate;
+  document.getElementById('cp-currency').value = p.cur;
+  document.getElementById('cp-qar').value = p.amtQar || '';
+  document.getElementById('cp-usd').value = p.amtUsd || '';
+  document.getElementById('cp-notes').value = p.notes;
+  onCpCurrencyChange();
+  oM('m-cardpurchase');
+}
+
+async function saveCardPurchase() {
+  const vendor = document.getElementById('cp-vendor').value.trim();
+  if (!vendor) { toast('Vendor is required', 'error'); return; }
+  const cur = document.getElementById('cp-currency').value;
+  const body = {
+    vendor,
+    department: document.getElementById('cp-dept').value.trim(),
+    division:   document.getElementById('cp-div').value.trim(),
+    invoice_date: document.getElementById('cp-invdate').value || null,
+    invoice_no:   document.getElementById('cp-invno').value.trim(),
+    currency:   cur,
+    amount_qar: cur === 'QAR' ? parseFloat(document.getElementById('cp-qar').value) || 0 : 0,
+    amount_usd: cur === 'USD' ? parseFloat(document.getElementById('cp-usd').value) || 0 : 0,
+    notes: document.getElementById('cp-notes').value.trim(),
+    created_by: cu.name
+  };
+  try {
+    if (eCpId) await api('PUT', `/api/card-purchases/${eCpId}`, body);
+    else await api('POST', '/api/card-purchases', body);
+    await loadAll();
+    cM('m-cardpurchase');
+    toast(eCpId ? 'Purchase updated' : 'Purchase added', 'success');
+    render();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function delCardPurchase(id) {
+  if (!confirm('Delete this purchase record?')) return;
+  try {
+    await api('DELETE', `/api/card-purchases/${id}`, { user_name: cu.name });
+    await loadAll();
+    toast('Purchase deleted', 'success');
+    render();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+function rCardPurchase() {
+  const purchases = [...(db.cardPurchases || [])];
+  const q = (document.getElementById('cp-search')?.value || '').toLowerCase();
+  let rows = q ? purchases.filter(p =>
+    p.vendor.toLowerCase().includes(q) || p.dept.toLowerCase().includes(q) ||
+    p.div.toLowerCase().includes(q) || p.invNo.toLowerCase().includes(q)
+  ) : purchases;
+  rows.sort((a, b) => b.slno - a.slno);
+  const cnt = document.getElementById('cp-count');
+  if (cnt) cnt.textContent = rows.length;
+  const tb = document.getElementById('cp-tb');
+  if (!tb) return;
+  const canDel = hasPerm('purchase', 'can_delete');
+  tb.innerHTML = rows.length ? rows.map(p => `<tr onclick="viewCardPurchase('${p.id}')" style="cursor:pointer">
+    <td style="font-family:var(--mono);font-weight:600">${p.slno}</td>
+    <td style="font-weight:500">${esc(p.vendor)}</td>
+    <td>${esc(p.dept)}</td>
+    <td>${esc(p.div)}</td>
+    <td style="font-family:var(--mono)">${p.invDate || '—'}</td>
+    <td style="font-family:var(--mono)">${esc(p.invNo) || '—'}</td>
+    <td style="font-family:var(--mono)">${p.addDate || '—'}</td>
+    <td><span style="font-size:.7rem;font-weight:700;color:${p.cur==='QAR'?'#1a56db':'#047857'};background:${p.cur==='QAR'?'#1a56db22':'#04785722'};padding:2px 7px;border-radius:4px">${p.cur}</span></td>
+    <td style="font-family:var(--mono);font-weight:600">${p.cur==='QAR'?'QAR '+p.amtQar.toLocaleString(undefined,{minimumFractionDigits:2}):'USD '+p.amtUsd.toLocaleString(undefined,{minimumFractionDigits:2})}</td>
+    <td onclick="event.stopPropagation()">
+      <button class="btn bg bs" style="font-size:.68rem;padding:3px 8px" onclick="editCardPurchase('${p.id}')">&#9998;</button>
+      ${canDel ? `<button class="btn bg bs" style="font-size:.68rem;padding:3px 8px;color:var(--red)" onclick="delCardPurchase('${p.id}')">&#128465;</button>` : ''}
+    </td>
+  </tr>`).join('') : '<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--muted)">No purchases found</td></tr>';
+}
+
+async function saveOpeningBalance() {
+  if (!cu || !cu.admin || (!cu.superAdmin && cu.id !== 'u0')) {
+    toast('Only Super Admin can edit the opening balance', 'error');
+    return;
+  }
+  const val = parseFloat(document.getElementById('cp-opening-input').value) || 0;
+  try {
+    await api('PUT', '/api/card-balance-config', { opening_balance: val });
+    await loadAll();
+    rCardDash();
+    toast('Opening balance saved', 'success');
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+function onCpCurrencyChange() {
+  const cur = document.getElementById('cp-currency').value;
+  const qarInput = document.getElementById('cp-qar');
+  const usdInput = document.getElementById('cp-usd');
+  if (cur === 'QAR') {
+    qarInput.disabled = false; qarInput.style.opacity = 1; qarInput.style.cursor = 'text';
+    usdInput.disabled = true; usdInput.style.opacity = 0.5; usdInput.style.cursor = 'not-allowed'; usdInput.value = '';
+  } else {
+    usdInput.disabled = false; usdInput.style.opacity = 1; usdInput.style.cursor = 'text';
+    qarInput.disabled = true; qarInput.style.opacity = 0.5; qarInput.style.cursor = 'not-allowed'; qarInput.value = '';
+  }
+}
+
+function openAddCard() {
+  eCardId = null;
+  document.getElementById('card-modal-title').textContent = 'Add Credit Card';
+  document.getElementById('card-holder').value = '';
+  document.getElementById('card-type-sel').value = 'Visa';
+  document.getElementById('card-bank').value = '';
+  document.getElementById('card-last4').value = '';
+  document.getElementById('card-limit').value = '';
+  document.getElementById('card-exp-month').value = '';
+  document.getElementById('card-exp-year').value = '';
+  document.getElementById('card-dept').value = '';
+  document.getElementById('card-asgn').value = '';
+  document.getElementById('card-status-sel').value = 'active';
+  document.getElementById('card-notes').value = '';
+  oM('m-card');
+}
+
+function editCard(id) {
+  const c = (db.cards || []).find(x => x.id === id);
+  if (!c) return;
+  eCardId = id;
+  document.getElementById('card-modal-title').textContent = 'Edit Credit Card';
+  document.getElementById('card-holder').value = c.holder || '';
+  document.getElementById('card-type-sel').value = c.ctype || 'Visa';
+  document.getElementById('card-bank').value = c.bank || '';
+  document.getElementById('card-last4').value = c.last4 || '';
+  document.getElementById('card-limit').value = c.limit || '';
+  document.getElementById('card-exp-month').value = c.expM || '';
+  document.getElementById('card-exp-year').value = c.expY || '';
+  document.getElementById('card-dept').value = c.dept || '';
+  document.getElementById('card-asgn').value = c.asgn || '';
+  document.getElementById('card-status-sel').value = c.status || 'active';
+  document.getElementById('card-notes').value = c.notes || '';
+  oM('m-card');
+}
+
+async function saveCard() {
+  const holder = document.getElementById('card-holder').value.trim();
+  if (!holder) { toast('Card Holder Name is required', 'error'); return; }
+  const last4 = document.getElementById('card-last4').value.trim();
+  if (last4 && !/^\d{4}$/.test(last4)) { toast('Last 4 digits must be exactly 4 numeric characters', 'error'); return; }
+  const expM = parseInt(document.getElementById('card-exp-month').value);
+  if (expM && (expM < 1 || expM > 12)) { toast('Expiry Month must be between 1 and 12', 'error'); return; }
+  const expY = parseInt(document.getElementById('card-exp-year').value);
+  if (expY && expY < 2000) { toast('Expiry Year must be valid (e.g., 2026)', 'error'); return; }
+  const body = {
+    card_holder: holder,
+    card_type: document.getElementById('card-type-sel').value,
+    card_number_last4: last4 || null,
+    bank_name: document.getElementById('card-bank').value.trim() || null,
+    credit_limit: parseFloat(document.getElementById('card-limit').value) || 0,
+    expiry_month: expM || null,
+    expiry_year: expY || null,
+    department: document.getElementById('card-dept').value.trim() || null,
+    assigned_to: document.getElementById('card-asgn').value.trim() || null,
+    status: document.getElementById('card-status-sel').value,
+    notes: document.getElementById('card-notes').value.trim() || null,
+    created_by: cu.name
+  };
+  try {
+    if (eCardId) await api('PUT', `/api/cards/${eCardId}`, body);
+    else await api('POST', '/api/cards', body);
+    await loadAll();
+    cM('m-card');
+    toast(eCardId ? 'Card updated' : 'Card added', 'success');
+    render();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function delCard(id) {
+  if (!confirm('Delete this credit card record?')) return;
+  try {
+    await api('DELETE', `/api/cards/${id}`, { user_name: cu.name });
+    await loadAll();
+    toast('Card deleted', 'success');
+    render();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+function exportCardPurchasesCSV() {
+  const purchases = [...(db.cardPurchases || [])].sort((a, b) => a.slno - b.slno);
+  const rows = [['SL No','Vendor','Department','Division','Invoice Date','Invoice No','Adding Date','Currency','QAR Amount','USD Amount','Notes','Added By']];
+  purchases.forEach(p => rows.push([p.slno, p.vendor, p.dept, p.div, p.invDate, p.invNo, p.addDate, p.cur, p.amtQar, p.amtUsd, p.notes, p.by]));
+  const csv = rows.map(r => r.map(c => '"' + String(c || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'card_purchases_' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click();
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initPage('quote', 'q', 'qdash');startClock();
+});
+</script>
+</body>
+</html>

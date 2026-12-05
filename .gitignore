@@ -1,0 +1,19 @@
+# secrets & local config
+.env
+.env.*
+!.env.example
+
+# dependencies
+node_modules/
+
+# runtime data
+backups/
+*.dump
+*.log
+
+# stray files
+*.bak
+index.html.bak
+.DS_Store
+.claude/
+SUGGESTIONS.html

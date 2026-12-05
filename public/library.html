@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O.S.I.R.I.S &#8212; Info Library</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<script>try{if(localStorage.getItem("osiris_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+</head>
+<body>
+<div id="toasts"></div>
+<div id="app" style="display:flex">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="brand">O.S.I.R.I.S</div><div class="sub">OPERATIONS SUPPORT INCIDENT RESOLUTION INFORMATION SYSTEM</div></div>
+    <div id="nav-master-top" style="padding:8px 8px 0">
+      <div class="nav-item" id="nav-master-btn" data-p="master" data-m="master" style="background:rgba(255,255,255,.04);border-color:var(--dim);justify-content:center;gap:8px">
+        <span style="font-size:.9rem">&#127968;</span><span style="font-weight:700;font-size:.82rem">Master Dashboard</span>
+      </div>
+    </div>
+    <div id="nav-library">
+      <div class="nav-section">Info Library</div>
+      <div class="nav-item" data-p="libdash" data-m="library"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="libsimlibrary" data-m="library"><span class="ico">&#128241;</span><span>SIM Library</span></div>
+      <div class="nav-item" data-p="libcompletedworks" data-m="library"><span class="ico">&#9989;</span><span>Works Library</span></div>
+      <div class="nav-item" data-p="libprojects" data-m="library"><span class="ico">&#128640;</span><span>Project Library</span></div>
+      <div class="nav-item" data-p="export" data-m="library"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-pill" onclick="logout()">
+        <div class="uavatar" id="sba"></div>
+        <div style="flex:1;min-width:0"><div class="uname" id="sbn"></div><div class="urole" id="sbr"></div></div>
+        <div class="online-dot"></div>
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1 id="pt">Dashboard</h1>
+      <div class="module-tab icon-only">
+        <button class="module-btn stock" id="tab-s" data-label="Osiris" title="Osiris" onclick="switchModule('stock')">📦 <span class="label">Osiris</span></button>
+        <button class="module-btn asset" id="tab-a" data-label="AssetCare" title="AssetCare" onclick="switchModule('asset')">🖥️ <span class="label">AssetCare</span></button>
+        <button class="module-btn key" id="tab-k" data-label="KeyVault" title="KeyVault" onclick="switchModule('key')">🔑 <span class="label">KeyVault</span></button>
+        <button class="module-btn quote" id="tab-q" data-label="Quotes" title="Quotes" onclick="switchModule('quote')">🧾 <span class="label">Quotes</span></button>
+        <button class="module-btn purchase" id="tab-p" data-label="Purchase" title="Purchase" onclick="switchModule('purchase')">🛒 <span class="label">Purchase</span></button>
+        <button class="module-btn telecom" id="tab-telecom" data-label="Telecom" title="Telecom" onclick="switchModule('telecom')">📡 <span class="label">Telecom</span></button>
+        <button class="module-btn work" id="tab-w" data-label="Work Mgmt" title="Work Mgmt" onclick="switchModule('work')">🛠️ <span class="label">Work Mgmt</span></button>
+        <button class="module-btn device" id="tab-device" data-label="Devices" title="Devices" onclick="switchModule('device')">💻 <span class="label">Devices</span></button>
+        <button class="module-btn renewals" id="tab-renewals" data-label="Renewals" title="Renewals" onclick="switchModule('renewals')">🗓️ <span class="label">Renewals</span></button>
+        <button class="module-btn library" id="tab-library" data-label="Info Library" title="Info Library" onclick="switchModule('library')">📚 <span class="label">Info Library</span></button>
+        <button class="module-btn support" id="tab-sup" data-label="Technical Support" title="Technical Support" onclick="switchModule('support')">🎧 <span class="label">Technical Support</span></button>
+        <button class="module-btn task" id="tab-task" data-label="Task Mgmt" title="Task Mgmt" onclick="switchModule('task')">✅ <span class="label">Task Mgmt</span></button>
+        <button class="module-btn archive" id="tab-arch" data-label="Archive" title="Archive" onclick="switchModule('archive')">🗄️ <span class="label">Archive</span></button>
+        <button class="module-btn project" id="tab-project" data-label="Projects" title="Projects" onclick="switchModule('project')">🚀 <span class="label">Projects</span></button>
+      </div>
+      <div id="topbar-logo" style="display:none;flex-shrink:0;max-width:180px;height:44px;align-items:center;justify-content:center;overflow:hidden;padding:2px 6px;background:var(--surface);border-radius:6px">
+        <img id="topbar-logo-img" src="" alt="Logo" style="max-height:40px;max-width:172px;width:auto;height:auto;object-fit:contain;display:block">
+      </div>
+    </div>
+    <div class="content">
+      <!-- INFO LIBRARY DASHBOARD -->
+      <div class="page" id="page-libdash">
+        <div class="sh">
+          <h2>📚 Info Library Dashboard</h2>
+          <div class="ml" style="display:flex;gap:7px">
+            <button class="btn bg bs" onclick="navTo('libsimlibrary','library')">📱 SIM Library</button>
+            <button class="btn bs" style="background:#3b82f6;color:#fff;border-color:#3b82f6" onclick="openAddSimLibrary()">+ Add Service Number</button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px">
+            <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase">Total Items</div>
+            <div style="font-size:2rem;font-weight:700;color:var(--accent)" id="lib-total">0</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px">
+            <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase">SIM Numbers</div>
+            <div style="font-size:2rem;font-weight:700;color:#3b82f6" id="lib-sim-count">0</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px">
+            <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase">Active</div>
+            <div style="font-size:2rem;font-weight:700;color:var(--green)" id="lib-active">0</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px">
+            <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase">Expiring Soon</div>
+            <div style="font-size:2rem;font-weight:700;color:var(--red)" id="lib-expiring">0</div>
+          </div>
+        </div>
+
+        <!-- Recent Items -->
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+          <div class="sh" style="padding:12px 16px;border-bottom:1px solid var(--border)">
+            <h2 style="font-size:.84rem">📱 Recent SIM Numbers</h2>
+            <button class="btn bg bs ml" style="font-size:.65rem" onclick="navTo('libsim','library')">View All →</button>
+          </div>
+          <div class="tw" style="max-height:400px;overflow-y:auto">
+            <table><thead><tr><th>Service Number</th><th>Operator</th><th>Department</th><th>Employee</th><th>Status</th><th>Activated Date</th></tr></thead>
+            <tbody id="lib-recent-tb"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIM LIBRARY -->
+      <div class="page" id="page-libsimlibrary">
+        <div class="sh"><h2>📱 SIM Library</h2><span class="tag" id="lib-simlibrary-total">0</span>
+          <button class="btn bs ml" style="background:#3b82f6;color:#fff;border-color:#3b82f6" onclick="openAddSimLibrary()">+ Add Service Number</button>
+        </div>
+        <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <input id="lib-simlibrary-search" class="local-search gs" placeholder="🔍 Search…" oninput="loadSimLibrary(this.value)" style="max-width:260px">
+          <select id="lib-simlibrary-status" onchange="loadSimLibrary(document.getElementById('lib-simlibrary-search').value)" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 10px;color:var(--text);font-size:.75rem">
+            <option value="all">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Suspended">Suspended</option>
+          </select>
+        </div>
+        <div class="tw"><table><thead><tr><th>Service Number</th><th>Showroom</th><th>Department</th><th>Employee</th><th>EMP ID</th><th>Plan</th><th>Operator</th><th>Amount (QAR)</th><th>Last User</th><th>Change Date</th><th>Activated Date</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="lib-simlibrary-tb"></tbody></table></div>
+      </div>
+
+      <!-- COMPLETED WORKS -->
+      <div class="page" id="page-libcompletedworks">
+        <div class="sh"><h2>&#9989; Works Library</h2><span class="tag" id="lib-cw-total">0</span>
+          <button class="btn bs ml" style="background:#3b82f6;color:#fff;border-color:#3b82f6" onclick="openAddCompletedWork()">+ Add Completed Work</button>
+        </div>
+        <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <input id="lib-cw-search" class="local-search gs" placeholder="&#128269; Search…" oninput="rLibCompletedWorks(this.value)" style="max-width:260px">
+          <select id="lib-cw-status" onchange="rLibCompletedWorks(document.getElementById('lib-cw-search').value)" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 10px;color:var(--text);font-size:.75rem">
+            <option value="all">All Status</option>
+            <option value="Completed">Completed</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Pending">Pending</option>
+            <option value="On Hold">On Hold</option>
+          </select>
+        </div>
+        <div class="tw"><table><thead><tr><th>Work Details</th><th>Ticket</th><th>Quote #</th><th>PO #</th><th>Supplier</th><th>Client</th><th>Project Note</th><th>Remarks</th><th>Status</th><th>File</th><th>Actions</th></tr></thead>
+        <tbody id="lib-cw-tb"></tbody></table></div>
+      </div>
+
+      <!-- PROJECT LIBRARY -->
+      <div class="page" id="page-libprojects">
+        <div class="sh"><h2>&#128640; Project Library</h2><span class="tag" id="lib-proj-total">0</span>
+          <button class="btn bs ml" style="background:#0ea5e9;color:#fff;border-color:#0ea5e9" onclick="gotoMod('project')">&#128640; Open Projects Module</button>
+        </div>
+        <div style="font-size:.72rem;color:var(--muted);margin-bottom:10px">Live reference view of records from the Projects module. To add or edit a project, use the Projects module.</div>
+        <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <input id="lib-proj-search" class="local-search gs" placeholder="&#128269; Search…" oninput="rLibProjects(this.value)" style="max-width:260px">
+          <select id="lib-proj-status" onchange="rLibProjects(document.getElementById('lib-proj-search').value)" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 10px;color:var(--text);font-size:.75rem">
+            <option value="all">All Status</option>
+            <option value="On Paper">On Paper</option>
+            <option value="On Going">On Going</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+        <div class="tw"><table><thead><tr><th>Ref</th><th>Name</th><th>Client</th><th>Assigned To</th><th>Priority</th><th>Start Date</th><th>Due Date</th><th>Budget</th><th>Status</th></tr></thead>
+        <tbody id="lib-proj-tb"></tbody></table></div>
+      </div>
+
+      <!-- EXPORT CENTER -->
+      <div class="page" id="page-export">
+        <div class="sh"><h2>&#128228; Export Center <span id="exp-mod-name" style="color:var(--accent)">Info Library</span></h2><div class="ml" style="display:flex;gap:7px"><button class="btn bp" onclick="triggerCustomExport('csv')">&#128202; Export Excel</button><button class="btn bt" onclick="triggerCustomExport('pdf')">&#128424; Export PDF</button></div></div>
+        <div style="display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:15px">
+          <div id="exp-config-panel" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;height:fit-content">
+            <div class="sh" style="margin-bottom:15px"><h2>Configuration</h2></div>
+            <div id="exp-sub-selector"></div>
+            <div class="fgrp" style="margin-bottom:15px">
+              <label>Export Scope</label>
+              <select id="exp-scope" onchange="rExportPage()">
+                <option value="all">Export All Records</option>
+                <option value="filtered">Filtered Records Only</option>
+                <option value="selected">Selected Records (0)</option>
+              </select>
+            </div>
+            <div class="fgrp" style="margin-bottom:15px">
+              <label>Search / Filter</label>
+              <input class="local-search" placeholder="Type to filter records…" oninput="rExportPage()">
+            </div>
+            <div class="sh" style="margin-top:20px;margin-bottom:10px"><h2>Select Columns</h2></div>
+            <div id="exp-cols" style="display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto;padding-right:5px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:15px">
+            <div class="sh"><h2>Preview <span style="font-weight:400;font-size:.72rem;color:var(--muted)">(Top 50 records)</span></h2></div>
+            <div class="tw" style="max-height:600px"><table id="exp-preview-tb"></table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT LIBRARY ITEM MODAL -->
+<div class="mo" id="m-library-item">
+  <div class="md" style="max-width:700px">
+    <div class="mh"><span id="lib-modal-title">Add Info</span><button class="mc" onclick="cM('m-library-item')">✕</button></div>
+    <div class="mb">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="fgrp"><label>Item Type</label>
+          <select id="lib-type">
+            <option value="SIM">📱 SIM Number</option>
+            <option value="Device">💻 Device</option>
+            <option value="Network">🌐 Network</option>
+            <option value="Other">📋 Other</option>
+          </select>
+        </div>
+        <div class="fgrp"><label>SIM Number</label><input id="lib-sim" placeholder="e.g. 974500001"></div>
+        <div class="fgrp"><label>Provider/Connection</label><input id="lib-provider" placeholder="e.g. Vodafone, Ooredoo"></div>
+        <div class="fgrp"><label>Phone Number</label><input id="lib-phone" placeholder="+974 XXXX XXXX"></div>
+        <div class="fgrp"><label>Device Assigned</label><input id="lib-device" placeholder="e.g. ACC-1001"></div>
+        <div class="fgrp"><label>Department</label><input id="lib-dept" placeholder="IT, Finance, HR…"></div>
+        <div class="fgrp"><label>Connection Type</label><input id="lib-conn-type" placeholder="e.g. 4G, 5G, LTE"></div>
+        <div class="fgrp"><label>Plan Type</label><input id="lib-plan" placeholder="e.g. Business, Standard"></div>
+        <div class="fgrp"><label>Plan Cost (QAR)</label><input type="number" id="lib-cost" value="0" min="0"></div>
+        <div class="fgrp"><label>Data Limit</label><input id="lib-data" placeholder="e.g. 10GB, Unlimited"></div>
+        <div class="fgrp"><label>Monthly Limit</label><input id="lib-monthly" placeholder="e.g. 500 mins"></div>
+        <div class="fgrp"><label>Activation Date</label><input type="date" id="lib-activated"></div>
+        <div class="fgrp"><label>Expiry Date</label><input type="date" id="lib-expiry"></div>
+        <div class="fgrp"><label>Status</label>
+          <select id="lib-status">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Expired">Expired</option>
+            <option value="Suspended">Suspended</option>
+          </select>
+        </div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Notes</label><textarea id="lib-notes" rows="2" placeholder="Additional information…"></textarea></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button class="btn bg bs" onclick="cM('m-library-item')">Cancel</button>
+        <button class="btn bs" style="background:#3b82f6;color:#fff;border-color:#3b82f6" onclick="saveLibraryItem()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mo" id="m-simlibrary-item">
+  <div class="md" style="max-width:700px">
+    <div class="mh"><span id="siml-modal-title">Add Service Number</span><button class="mc" onclick="cM('m-simlibrary-item')">✕</button></div>
+    <div class="mb">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="fgrp"><label>Service Number *</label>
+          <select id="siml-service" required onchange="selectServiceFromDropdown(this.value)" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:.85rem;width:100%">
+            <option value="">— Select Service Number —</option>
+          </select>
+        </div>
+        <div class="fgrp"><label>Showroom</label><input id="siml-showroom" placeholder="e.g. Doha Main"></div>
+        <div class="fgrp"><label>Department</label><input id="siml-dept" placeholder="IT, Finance, HR…"></div>
+        <div class="fgrp"><label>Employee</label><input id="siml-emp" placeholder="Employee name"></div>
+        <div class="fgrp"><label>EMP ID</label><input id="siml-empid" placeholder="e.g. EMP001"></div>
+        <div class="fgrp"><label>Plan</label><input id="siml-plan" placeholder="e.g. Business, Standard"></div>
+        <div class="fgrp"><label>Operator</label><input id="siml-operator" placeholder="e.g. Vodafone, Ooredoo"></div>
+        <div class="fgrp"><label>Amount (QAR)</label><input type="number" id="siml-amount" value="0" min="0"></div>
+        <div class="fgrp"><label>Last User</label><input id="siml-lastuser" placeholder="Last used by…"></div>
+        <div class="fgrp"><label>Change Date</label><input type="date" id="siml-change"></div>
+        <div class="fgrp"><label>Activated Date</label><input type="date" id="siml-activated"></div>
+        <div class="fgrp"><label>Status</label>
+          <select id="siml-status">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Suspended">Suspended</option>
+          </select>
+        </div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Notes</label><textarea id="siml-notes" rows="2" placeholder="Additional information…"></textarea></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button class="btn bg bs" onclick="cM('m-simlibrary-item')">Cancel</button>
+        <button class="btn bs" style="background:#3b82f6;color:#fff;border-color:#3b82f6" onclick="saveSimLibrary()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mo" id="m-cw-item">
+  <div class="md" style="max-width:700px">
+    <div class="mh"><span id="cw-modal-title">Add Completed Work</span><button class="mc" onclick="cM('m-cw-item')">✕</button></div>
+    <div class="mb">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="fgrp" style="grid-column:1/-1"><label>Work Details *</label><textarea id="cw-details" rows="2" placeholder="Describe the completed work…"></textarea></div>
+        <div class="fgrp"><label>Ticket</label><input id="cw-ticket" placeholder="e.g. TCK-1024"></div>
+        <div class="fgrp"><label>Quote Number</label><input id="cw-quote" placeholder="e.g. QT-0088"></div>
+        <div class="fgrp"><label>PO Number</label><input id="cw-po" placeholder="e.g. PO-2201"></div>
+        <div class="fgrp"><label>Supplier</label><input id="cw-supplier" placeholder="Supplier name"></div>
+        <div class="fgrp"><label>Client</label><input id="cw-client" placeholder="Client name"></div>
+        <div class="fgrp"><label>Status</label>
+          <select id="cw-status">
+            <option value="Completed">Completed</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Pending">Pending</option>
+            <option value="On Hold">On Hold</option>
+          </select>
+        </div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Project Short Note</label><input id="cw-note" placeholder="Short project note…"></div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Remarks</label><textarea id="cw-remarks" rows="2" placeholder="Additional remarks…"></textarea></div>
+        <div class="fgrp" style="grid-column:1/-1">
+          <label>Attach PDF(s) <span style="font-weight:400;color:var(--muted);font-size:.68rem">(select multiple, auto-compressed &amp; saved to database, max 20MB each)</span></label>
+          <input type="file" id="cw-file" accept="application/pdf,.pdf" multiple>
+          <div id="cw-file-current" style="display:flex;flex-direction:column;gap:4px;margin-top:8px"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button class="btn bg bs" onclick="cM('m-cw-item')">Cancel</button>
+        <button class="btn bs" id="cw-save-btn" style="background:#3b82f6;color:#fff;border-color:#3b82f6" onclick="saveCompletedWork()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Force Change Password Overlay -->
+<div id="pw-change-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:4000;align-items:center;justify-content:center;padding:20px">
+  <div style="width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;box-shadow:0 32px 80px rgba(0,0,0,.6)">
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:2rem;margin-bottom:8px">&#128272;</div>
+      <div style="font-size:1.1rem;font-weight:700">Set Your New Password</div>
+      <div style="font-size:.72rem;color:var(--muted);font-family:var(--mono);margin-top:4px">First login &#8212; please change your temporary password</div>
+    </div>
+    <div id="pw-change-user-info" style="display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:18px">
+      <div id="pw-change-avatar" style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;color:#fff;flex-shrink:0"></div>
+      <div><div id="pw-change-name" style="font-size:.85rem;font-weight:600"></div><div id="pw-change-role" style="font-size:.65rem;color:var(--muted);font-family:var(--mono)"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <label style="font-size:.74rem;color:var(--muted);display:block;margin-bottom:5px">New Password *</label>
+        <input type="password" id="pw-new1" placeholder="Enter new password" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.82rem;padding:9px 12px;border-radius:8px;outline:none" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#1f2940'" oninput="checkPwStrength()">
+        <div id="pw-strength-bar" style="height:3px;border-radius:2px;margin-top:5px;background:var(--border);overflow:hidden"><div id="pw-strength-fill" style="height:100%;width:0%;transition:all .3s;border-radius:2px"></div></div>
+        <div id="pw-strength-label" style="font-size:.63rem;color:var(--muted);margin-top:3px"></div>
+      </div>
+      <div>
+        <label style="font-size:.74rem;color:var(--muted);display:block;margin-bottom:5px">Confirm Password *</label>
+        <input type="password" id="pw-new2" placeholder="Confirm new password" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.82rem;padding:9px 12px;border-radius:8px;outline:none" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#1f2940'" onkeydown="if(event.key==='Enter')saveNewPassword()">
+      </div>
+      <div id="pw-change-err" style="color:var(--red);font-size:.72rem;display:none"></div>
+      <button onclick="saveNewPassword()" style="width:100%;background:var(--accent);color:#fff;border:none;padding:10px;border-radius:8px;font-family:var(--sans);font-size:.84rem;font-weight:600;cursor:pointer;margin-top:4px">Save New Password &amp; Continue &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="attachments.js"></script>
+<script src="banner.js"></script>
+<script src="about.js"></script>
+<script src="sidebar.js"></script>
+<script src="theme.js"></script>
+<script>
+let currentLibraryItemId = null;
+
+async function rLibDash() { await loadLibrary(); }
+async function rLibSimLibrary(s) { await loadSimLibrary(s); }
+
+async function loadLibrary() {
+  if (!cu || !cu.admin) return;
+  const res = await fetch(API + '/api/sim-library');
+  const items = await res.json();
+  document.getElementById('lib-total').textContent = items.length || 0;
+  document.getElementById('lib-sim-count').textContent = items.length;
+  const active = items.filter(i => i.status === 'Active').length || 0;
+  document.getElementById('lib-active').textContent = active;
+  const soon = items.filter(i => i.activated_date && new Date(i.activated_date) - new Date() < 90*24*60*60*1000 && i.status === 'Active').length || 0;
+  document.getElementById('lib-expiring').textContent = soon;
+
+  // Load recent items (last 5)
+  const recent = items.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 5);
+  const tb = document.getElementById('lib-recent-tb');
+  if (!recent.length) {
+    tb.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--muted)">No recent items</td></tr>';
+    return;
+  }
+  tb.innerHTML = recent.map(r => `<tr>
+    <td style="font-weight:600;font-family:var(--mono);font-size:.8rem">${r.service_number || '—'}</td>
+    <td>${r.operator || '—'}</td>
+    <td>${r.department || '—'}</td>
+    <td>${r.employee || '—'}</td>
+    <td style="color:${r.status === 'Active' ? 'var(--green)' : 'var(--red)'};font-weight:500">${r.status}</td>
+    <td style="font-size:.8rem">${r.activated_date ? new Date(r.activated_date).toLocaleDateString('en-GB') : '—'}</td>
+  </tr>`).join('');
+}
+
+let currentSimLibraryItemId = null;
+let simLibCache = [];
+function viewSimLib(id) {
+  const r = simLibCache.find(x => x.id === id); if (!r) return;
+  openViewModal(r.service_number || 'SIM Library', '📱', [
+    ['Service Number', r.service_number], ['Showroom', r.showroom], ['Department', r.department],
+    ['Employee', r.employee], ['Employee ID', r.emp_id], ['Plan', r.plan], ['Operator', r.operator],
+    ['Amount (QAR)', parseFloat(r.amount || 0).toFixed(2)], ['Last User', r.last_user],
+    ['Change Date', r.change_date ? r.change_date.slice(0, 10) : ''],
+    ['Activated Date', r.activated_date ? r.activated_date.slice(0, 10) : ''],
+    ['Status', r.status], ['Notes', r.notes],
+  ]);
+}
+function viewCompletedWork(id) {
+  const r = (cwItems || []).find(x => x.id === id); if (!r) return;
+  const files = r.files || [];
+  openViewModal(r.work_details || 'Completed Work', '✅', [
+    ['Work Details', r.work_details], ['Ticket', r.ticket], ['Quote Number', r.quote_number],
+    ['PO Number', r.po_number], ['Supplier', r.supplier], ['Client', r.client],
+    ['Project Note', r.project_note], ['Remarks', r.remarks], ['Status', r.status],
+    ['Attachments', files.length ? files.map(f => f.file_name).join(', ') : '—'],
+  ]);
+}
+
+async function rLibSimLibrary(s) { await loadSimLibrary(s); }
+
+async function loadSimLibrary(s) {
+  if (!cu || !cu.admin) return;
+  const search = (s || '').toLowerCase();
+  const status = document.getElementById('lib-simlibrary-status')?.value || 'all';
+  const res = await fetch(API + '/api/sim-library');
+  let items = await res.json();
+  if (status !== 'all') items = items.filter(i => i.status === status);
+  if (search) items = items.filter(i => [i.service_number,i.showroom,i.employee,i.emp_id,i.operator].some(f => f && f.toString().toLowerCase().includes(search)));
+  simLibCache = items;
+  document.getElementById('lib-simlibrary-total').textContent = items.length;
+  const tb = document.getElementById('lib-simlibrary-tb');
+  if (!items.length) { tb.innerHTML = '<tr><td colspan="13" style="text-align:center;padding:30px;color:var(--muted)">No items found</td></tr>'; return; }
+  tb.innerHTML = items.map(r => `<tr onclick="viewSimLib('${r.id}')" style="cursor:pointer">
+    <td style="font-weight:600;font-family:var(--mono)">${r.service_number || '—'}</td>
+    <td>${r.showroom || '—'}</td>
+    <td>${r.department || '—'}</td>
+    <td>${r.employee || '—'}</td>
+    <td style="font-family:var(--mono);font-size:.8rem">${r.emp_id || '—'}</td>
+    <td style="font-size:.8rem">${r.plan || '—'}</td>
+    <td>${r.operator || '—'}</td>
+    <td style="text-align:right;font-weight:600">${parseFloat(r.amount || 0).toFixed(2)}</td>
+    <td>${r.last_user || '—'}</td>
+    <td style="font-size:.8rem">${r.change_date ? new Date(r.change_date).toLocaleDateString('en-GB') : '—'}</td>
+    <td style="font-size:.8rem">${r.activated_date ? new Date(r.activated_date).toLocaleDateString('en-GB') : '—'}</td>
+    <td style="color:${r.status === 'Active' ? 'var(--green)' : 'var(--red)'};font-weight:500">${r.status}</td>
+    <td style="text-align:center;white-space:nowrap" onclick="event.stopPropagation()"><button class="btn bs bg" style="font-size:.7rem;padding:3px 8px" onclick="editSimLibrary('${r.id}')">✎</button> <button class="btn bs bg" style="font-size:.7rem;padding:3px 8px;color:var(--red)" onclick="delSimLibrary('${r.id}')">✕</button></td>
+  </tr>`).join('');
+}
+
+async function openAddSimLibrary() {
+  currentSimLibraryItemId = null;
+  document.getElementById('siml-modal-title').textContent = 'Add Service Number';
+  ['siml-showroom','siml-dept','siml-emp','siml-empid','siml-plan','siml-operator','siml-amount','siml-lastuser','siml-change','siml-activated','siml-status','siml-notes'].forEach(id => document.getElementById(id).value = '');
+
+  // Load available service numbers
+  try {
+    const res = await fetch(API + '/api/sim-library/available-numbers');
+    const numbers = await res.json();
+    const selectEl = document.getElementById('siml-service');
+    selectEl.innerHTML = '<option value="">— Select Service Number —</option>' +
+      numbers.map(n => `<option value="${n.service_number}">${n.service_number} (${n.customer_name})</option>`).join('');
+  } catch (e) {
+    toast('Error loading service numbers', 'error');
+  }
+
+  oM('m-simlibrary-item');
+}
+
+async function editSimLibrary(id) {
+  const res = await fetch(API + '/api/sim-library/' + id);
+  const r = await res.json();
+  currentSimLibraryItemId = id;
+  document.getElementById('siml-modal-title').textContent = 'Edit Service Number';
+
+  // Set service number as disabled select (cannot change)
+  const selectEl = document.getElementById('siml-service');
+  selectEl.innerHTML = `<option value="${r.service_number}" selected>${r.service_number}</option>`;
+  selectEl.disabled = true;
+
+  document.getElementById('siml-showroom').value = r.showroom || '';
+  document.getElementById('siml-dept').value = r.department || '';
+  document.getElementById('siml-emp').value = r.employee || '';
+  document.getElementById('siml-empid').value = r.emp_id || '';
+  document.getElementById('siml-plan').value = r.plan || '';
+  document.getElementById('siml-operator').value = r.operator || '';
+  document.getElementById('siml-amount').value = r.amount || '0';
+  document.getElementById('siml-lastuser').value = r.last_user || '';
+  document.getElementById('siml-change').value = r.change_date ? r.change_date.split('T')[0] : '';
+  document.getElementById('siml-activated').value = r.activated_date ? r.activated_date.split('T')[0] : '';
+  document.getElementById('siml-status').value = r.status || 'Active';
+  document.getElementById('siml-notes').value = r.notes || '';
+  oM('m-simlibrary-item');
+}
+
+async function saveSimLibrary() {
+  const selectEl = document.getElementById('siml-service');
+  const service = selectEl.value.trim();
+
+  if (!service) return toast('Service number required', 'error');
+
+  // Re-enable select for saving (it gets disabled during edit)
+  selectEl.disabled = false;
+
+  try {
+    // Check for duplicates only when adding new (not editing)
+    if (!currentSimLibraryItemId) {
+      const existingRes = await fetch(API + '/api/sim-library');
+      const existing = await existingRes.json();
+      if (existing.some(item => item.service_number === service)) {
+        selectEl.disabled = true;
+        return toast('❌ This service number is already added to the library', 'error');
+      }
+    }
+
+    const payload = {
+      service_number: service,
+      showroom: document.getElementById('siml-showroom').value.trim(),
+      department: document.getElementById('siml-dept').value.trim(),
+      employee: document.getElementById('siml-emp').value.trim(),
+      emp_id: document.getElementById('siml-empid').value.trim(),
+      plan: document.getElementById('siml-plan').value.trim(),
+      operator: document.getElementById('siml-operator').value.trim(),
+      amount: parseFloat(document.getElementById('siml-amount').value) || 0,
+      last_user: document.getElementById('siml-lastuser').value.trim(),
+      change_date: document.getElementById('siml-change').value || null,
+      activated_date: document.getElementById('siml-activated').value || null,
+      status: document.getElementById('siml-status').value,
+      notes: document.getElementById('siml-notes').value.trim(),
+      created_by: cu.name
+    };
+    const url = currentSimLibraryItemId ? '/api/sim-library/' + currentSimLibraryItemId : '/api/sim-library';
+    const method = currentSimLibraryItemId ? 'PUT' : 'POST';
+    const res = await fetch(API + url, { method, headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    if (!res.ok) throw new Error(await res.text());
+    cM('m-simlibrary-item');
+    loadSimLibrary('');
+    toast(currentSimLibraryItemId ? '✓ Service updated' : '✓ Service added', 'success');
+  } catch (e) {
+    selectEl.disabled = currentSimLibraryItemId ? true : false;
+    toast(e.message, 'error');
+  }
+}
+
+async function delSimLibrary(id) {
+  if (!confirm('Delete this service number?')) return;
+  try {
+    const res = await fetch(API + '/api/sim-library/' + id, { method: 'DELETE' });
+    if (!res.ok) throw new Error(await res.text());
+    loadSimLibrary('');
+    toast('Service deleted', 'success');
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function selectServiceFromDropdown(serviceNumber) {
+  if (!serviceNumber || serviceNumber.trim().length === 0) {
+    clearSimLibraryFields();
+    return;
+  }
+  try {
+    const res = await fetch(API + '/api/sim-library/lookup/' + encodeURIComponent(serviceNumber.trim()));
+    const data = await res.json();
+    clearSimLibraryFields();
+    if (data.found && data.data) {
+      document.getElementById('siml-showroom').value = data.data.showroom || '';
+      document.getElementById('siml-emp').value = data.data.employee || '';
+      document.getElementById('siml-empid').value = data.data.emp_id || '';
+      document.getElementById('siml-dept').value = data.data.department || '';
+      document.getElementById('siml-plan').value = data.data.plan || '';
+    }
+  } catch (e) {
+    console.error('Lookup error:', e);
+  }
+}
+
+async function lookupSimData(serviceNumber) {
+  if (!serviceNumber || serviceNumber.trim().length === 0) {
+    clearSimLibraryFields();
+    return;
+  }
+  try {
+    const res = await fetch(API + '/api/sim-library/lookup/' + encodeURIComponent(serviceNumber.trim()));
+    const data = await res.json();
+    clearSimLibraryFields();
+    if (data.found && data.data) {
+      document.getElementById('siml-showroom').value = data.data.showroom || '';
+      document.getElementById('siml-emp').value = data.data.employee || '';
+      document.getElementById('siml-empid').value = data.data.emp_id || '';
+      document.getElementById('siml-dept').value = data.data.department || '';
+      document.getElementById('siml-plan').value = data.data.plan || '';
+    }
+  } catch (e) {
+    console.error('Lookup error:', e);
+  }
+}
+
+function clearSimLibraryFields() {
+  ['siml-showroom','siml-emp','siml-empid','siml-dept','siml-operator','siml-plan','siml-lastuser'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+}
+
+// ── Works Library ────────────────────────────────────────────────
+let cwItems = [];
+let currentCwId = null;
+
+function fmtBytes(n) {
+  if (!n && n !== 0) return '';
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' KB';
+  return (n / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+function rLibProjects(s) {
+  if (!cu) return;
+  let items = db.projects || [];
+  const status = document.getElementById('lib-proj-status')?.value || 'all';
+  if (status !== 'all') items = items.filter(p => p.status === status);
+  const search = (s || '').toLowerCase();
+  if (search) items = items.filter(p => [p.ref, p.name, p.client, p.asgn, p.dept].some(f => f && f.toString().toLowerCase().includes(search)));
+  items = [...items].sort((a, b) => b.ca - a.ca);
+  document.getElementById('lib-proj-total').textContent = items.length;
+  const tb = document.getElementById('lib-proj-tb');
+  if (!items.length) { tb.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--muted)">No projects found</td></tr>'; return; }
+  tb.innerHTML = items.map(p => `<tr onclick="viewProject('${p.id}')" style="cursor:pointer">
+    <td style="font-weight:600;font-family:var(--mono);font-size:.8rem">${esc(p.ref)}</td>
+    <td>${esc(p.name)}</td>
+    <td>${esc(p.client) || '—'}</td>
+    <td>${esc(p.asgn) || '—'}</td>
+    <td>${projPriBadge(p.pri)}</td>
+    <td style="font-size:.8rem">${p.sdate || '—'}</td>
+    <td style="font-size:.8rem">${p.due || '—'}</td>
+    <td style="text-align:right;font-weight:600">${p.budget ? p.budget.toLocaleString(undefined,{minimumFractionDigits:2}) : '—'}</td>
+    <td>${projStatusBadge(p.status)}</td>
+  </tr>`).join('');
+}
+async function rLibCompletedWorks(s) {
+  if (!cu) return;
+  const res = await fetch(API + '/api/completed-works');
+  cwItems = await res.json();
+  const search = (s || '').toLowerCase();
+  const status = document.getElementById('lib-cw-status')?.value || 'all';
+  let items = cwItems;
+  if (status !== 'all') items = items.filter(i => i.status === status);
+  if (search) items = items.filter(i => [i.work_details, i.ticket, i.quote_number, i.po_number, i.supplier, i.client, i.project_note, i.remarks]
+    .some(f => f && f.toString().toLowerCase().includes(search)));
+  document.getElementById('lib-cw-total').textContent = items.length;
+  const tb = document.getElementById('lib-cw-tb');
+  if (!items.length) { tb.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:30px;color:var(--muted)">No completed works found</td></tr>'; return; }
+  const statusColor = { Completed: 'var(--green)', 'In Progress': 'var(--accent)', Pending: 'var(--yellow)', 'On Hold': 'var(--red)' };
+  tb.innerHTML = items.map(r => {
+    const files = r.files || [];
+    const fileCell = files.length
+      ? files.map(f => `<div><a href="${withToken(API + '/api/completed-work-files/' + f.id)}" target="_blank" style="color:var(--accent);font-size:.73rem">&#128196; ${esc(f.file_name)}</a>
+         <span style="font-size:.62rem;color:var(--muted)">${fmtBytes(f.file_size)}${f.original_size && f.original_size > f.file_size ? ' (was ' + fmtBytes(f.original_size) + ')' : ''}</span></div>`).join('')
+      : '<span style="color:var(--muted)">—</span>';
+    return `<tr onclick="viewCompletedWork('${r.id}')" style="cursor:pointer">
+    <td style="font-weight:500;max-width:180px">${esc(r.work_details) || '—'}</td>
+    <td style="font-family:var(--mono);font-size:.78rem">${esc(r.ticket) || '—'}</td>
+    <td style="font-family:var(--mono);font-size:.78rem">${esc(r.quote_number) || '—'}</td>
+    <td style="font-family:var(--mono);font-size:.78rem">${esc(r.po_number) || '—'}</td>
+    <td>${esc(r.supplier) || '—'}</td>
+    <td>${esc(r.client) || '—'}</td>
+    <td style="font-size:.78rem;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(r.project_note)}">${esc(r.project_note) || '—'}</td>
+    <td style="font-size:.78rem;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(r.remarks)}">${esc(r.remarks) || '—'}</td>
+    <td style="color:${statusColor[r.status] || 'var(--muted)'};font-weight:500">${esc(r.status)}</td>
+    <td>${fileCell}</td>
+    <td style="text-align:center;white-space:nowrap" onclick="event.stopPropagation()"><button class="btn bs bg" style="font-size:.7rem;padding:3px 8px" onclick="editCompletedWork('${r.id}')" title="Edit">&#9998;</button> <button class="btn bs" style="font-size:.7rem;padding:3px 8px;background:#0ea5e9;color:#fff;border-color:#0ea5e9" onclick="printCompletedWork('${r.id}')" title="Print PDF (details + attachments)">&#128424;</button> <button class="btn bs bg" style="font-size:.7rem;padding:3px 8px;color:var(--red)" onclick="delCompletedWork('${r.id}')" title="Delete">&#10005;</button></td>
+  </tr>`;
+  }).join('');
+}
+
+function renderCwCurrentFiles(files) {
+  const box = document.getElementById('cw-file-current');
+  if (!files || !files.length) { box.innerHTML = '<span style="color:var(--muted);font-size:.72rem">No files attached yet</span>'; return; }
+  box.innerHTML = files.map(f => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:5px 9px">
+      <a href="${withToken(API + '/api/completed-work-files/' + f.id)}" target="_blank" style="color:var(--accent);font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">&#128196; ${esc(f.file_name)} <span style="color:var(--muted)">(${fmtBytes(f.file_size)})</span></a>
+      <button type="button" class="btn bs bg" style="font-size:.65rem;padding:2px 7px;color:var(--red);flex-shrink:0" onclick="delCompletedWorkFile('${f.id}')" title="Remove this file">&#10005;</button>
+    </div>`).join('');
+}
+
+function openAddCompletedWork() {
+  currentCwId = null;
+  document.getElementById('cw-modal-title').textContent = 'Add Completed Work';
+  ['cw-details','cw-ticket','cw-quote','cw-po','cw-supplier','cw-client','cw-note','cw-remarks'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('cw-status').value = 'Completed';
+  document.getElementById('cw-file').value = '';
+  renderCwCurrentFiles([]);
+  oM('m-cw-item');
+}
+
+function editCompletedWork(id) {
+  const r = cwItems.find(x => x.id === id);
+  if (!r) return;
+  currentCwId = id;
+  document.getElementById('cw-modal-title').textContent = 'Edit Completed Work';
+  document.getElementById('cw-details').value = r.work_details || '';
+  document.getElementById('cw-ticket').value = r.ticket || '';
+  document.getElementById('cw-quote').value = r.quote_number || '';
+  document.getElementById('cw-po').value = r.po_number || '';
+  document.getElementById('cw-supplier').value = r.supplier || '';
+  document.getElementById('cw-client').value = r.client || '';
+  document.getElementById('cw-note').value = r.project_note || '';
+  document.getElementById('cw-remarks').value = r.remarks || '';
+  document.getElementById('cw-status').value = r.status || 'Completed';
+  document.getElementById('cw-file').value = '';
+  renderCwCurrentFiles(r.files || []);
+  oM('m-cw-item');
+}
+
+async function saveCompletedWork() {
+  const details = document.getElementById('cw-details').value.trim();
+  if (!details) return toast('Work details required', 'error');
+  const files = Array.from(document.getElementById('cw-file').files || []);
+  if (files.some(f => f.type !== 'application/pdf')) return toast('Only PDF files are allowed', 'error');
+
+  const fd = new FormData();
+  fd.append('work_details', details);
+  fd.append('ticket', document.getElementById('cw-ticket').value.trim());
+  fd.append('quote_number', document.getElementById('cw-quote').value.trim());
+  fd.append('po_number', document.getElementById('cw-po').value.trim());
+  fd.append('supplier', document.getElementById('cw-supplier').value.trim());
+  fd.append('client', document.getElementById('cw-client').value.trim());
+  fd.append('project_note', document.getElementById('cw-note').value.trim());
+  fd.append('remarks', document.getElementById('cw-remarks').value.trim());
+  fd.append('status', document.getElementById('cw-status').value);
+  fd.append('created_by', cu.name);
+  files.forEach(f => fd.append('files', f));
+
+  const btn = document.getElementById('cw-save-btn');
+  const origLabel = btn.textContent;
+  btn.disabled = true; btn.textContent = files.length ? `Uploading & compressing ${files.length} file(s)…` : 'Saving…';
+  try {
+    const url = currentCwId ? '/api/completed-works/' + currentCwId : '/api/completed-works';
+    const method = currentCwId ? 'PUT' : 'POST';
+    const res = await fetch(API + url, { method, body: fd });
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Save failed');
+    cM('m-cw-item');
+    rLibCompletedWorks(document.getElementById('lib-cw-search')?.value || '');
+    toast(currentCwId ? '✓ Completed work updated' : '✓ Completed work added', 'success');
+  } catch (e) {
+    toast(e.message, 'error');
+  } finally {
+    btn.disabled = false; btn.textContent = origLabel;
+  }
+}
+
+async function delCompletedWorkFile(fileId) {
+  if (!confirm('Remove this attachment?')) return;
+  try {
+    const res = await fetch(API + '/api/completed-work-files/' + fileId, { method: 'DELETE' });
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Remove failed');
+    if (currentCwId) {
+      const r = cwItems.find(x => x.id === currentCwId);
+      if (r) { r.files = (r.files || []).filter(f => f.id !== fileId); renderCwCurrentFiles(r.files); }
+    }
+    rLibCompletedWorks(document.getElementById('lib-cw-search')?.value || '');
+    toast('Attachment removed', 'success');
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function delCompletedWork(id) {
+  if (!confirm('Delete this completed work record and all its attachments?')) return;
+  try {
+    const res = await fetch(API + '/api/completed-works/' + id, { method: 'DELETE' });
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Delete failed');
+    rLibCompletedWorks(document.getElementById('lib-cw-search')?.value || '');
+    toast('Completed work deleted', 'success');
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+function printCompletedWork(id) {
+  window.open(withToken(API + '/api/completed-works/' + id + '/print'), '_blank');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initPage('library', 'library', 'libdash');
+  startClock();
+  setInterval(loadLibrary, 30000);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O.S.I.R.I.S — Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("osiris_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<style>
+:root{--bg:#0b0e14;--surface:#111520;--card:#161c2a;--border:#1f2940;--text:#e2e8f0;--muted:#8392a8;--dim:#334155;--accent:#3b82f6;--sans:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'DM Mono',ui-monospace,monospace}
+html[data-theme="light"]{--bg:#eef2f7;--surface:#ffffff;--card:#ffffff;--border:#d8e0eb;--text:#0f172a;--muted:#5a6b82;--dim:#c3cddb;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;font-size:15.5px}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:50;height:60px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:0 20px}
+.top .mk{width:36px;height:36px;flex:none;filter:drop-shadow(0 0 6px rgba(96,165,250,.5))}
+.top h1{font-size:1.05rem;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.top h1 small{display:block;font-size:.62rem;font-weight:500;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase}
+.search{flex:1;max-width:480px;margin-left:auto;position:relative}
+.search input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 12px 9px 34px;font:inherit;font-size:.88rem;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:.82rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.ic{width:36px;padding:0;justify-content:center;color:var(--muted)}
+.layout{display:flex;max-width:1380px;margin:0 auto;align-items:flex-start}
+nav.toc{width:290px;flex:none;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;padding:18px 10px 40px 20px;scrollbar-width:thin;scrollbar-color:transparent transparent}
+nav.toc:hover{scrollbar-color:var(--dim) transparent}
+nav.toc ul{list-style:none}
+nav.toc .tl{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:9px;color:var(--text);text-decoration:none;font-size:.88rem;font-weight:500}
+nav.toc .tl span{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;background:var(--bg);border:1px solid rgba(var(--mc),.5);box-shadow:0 0 8px rgba(var(--mc),.3)}
+nav.toc .tl:hover{background:rgba(var(--mc),.1)}
+nav.toc li.tm>ul{display:none;margin:2px 0 6px 22px;border-left:1px solid var(--border)}
+nav.toc li.tm.open>ul{display:block}
+nav.toc li.tm>ul a{display:block;padding:3px 12px;font-size:.8rem;color:var(--muted);text-decoration:none;border-radius:6px}
+nav.toc li.tm>ul a:hover,nav.toc li.tm>ul a.on{color:var(--text);background:rgba(128,150,180,.12)}
+nav.toc li.tm.cur>.tl{background:rgba(var(--mc),.14)}
+main{flex:1;min-width:0;padding:26px 28px 80px}
+.hero{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 28px;margin-bottom:26px}
+.hero h2{font-size:1.7rem;letter-spacing:-.6px}
+.hero p{color:var(--muted);margin-top:6px;max-width:720px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero .chips a{font-size:.78rem;background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:4px 11px;color:var(--text);text-decoration:none}
+.hero .chips a:hover{border-color:var(--accent)}
+.hero .note{margin-top:14px;font-size:.78rem;color:var(--muted)}
+section.mod{margin-bottom:46px}
+.mh{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.mi{width:46px;height:46px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--bg);border:1px solid rgba(var(--mc),.6);box-shadow:0 0 14px rgba(var(--mc),.4),inset 0 0 10px rgba(var(--mc),.14)}
+.mh h2{font-size:1.5rem;letter-spacing:-.5px}
+article.sub{margin:22px 0 0;padding:4px 0 0 18px;border-left:3px solid rgba(var(--mc),.55)}
+article.sub h3{font-size:1.15rem;margin-bottom:6px}
+.body p,.sub p{margin:8px 0;color:var(--text)}
+.sub p strong:first-child{color:var(--text)}
+.sub ol,.sub ul,.body ul,.body ol{margin:8px 0 10px 22px}
+.sub li,.body li{margin:3px 0}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:1px 5px}
+blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.08);border-radius:0 8px 8px 0;color:var(--text)}
+blockquote p{margin:0}
+table{border-collapse:collapse;margin:12px 0;width:100%;font-size:.88rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:7px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface);font-weight:600}
+.shots{display:grid;gap:16px;margin:12px 0 14px}
+figure.shot{margin:0}
+figure.shot img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--border);box-shadow:0 10px 34px rgba(0,0,0,.28);cursor:zoom-in;background:var(--surface)}
+figure.shot figcaption{font-size:.76rem;color:var(--muted);margin-top:6px}
+.body>figure.shot{margin:14px 0}
+#lb{position:fixed;inset:0;background:rgba(3,6,12,.9);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;flex-direction:column;gap:10px}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:88vh;border-radius:10px}
+#lb div{color:#cbd5e1;font-size:.85rem}
+.empty{display:none;padding:40px;text-align:center;color:var(--muted)}
+mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px}
+.totop{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.menu-btn{display:none}
+@media (max-width:980px){
+  nav.toc{position:fixed;left:0;top:60px;z-index:60;background:var(--surface);border-right:1px solid var(--border);transform:translateX(-100%);transition:transform .2s;width:290px}
+  nav.toc.show{transform:none;box-shadow:0 0 40px rgba(0,0,0,.5)}
+  .menu-btn{display:inline-flex}
+  main{padding:20px 16px 80px}
+  .top h1 small{display:none}
+}
+@media print{.top,nav.toc,.totop,.search{display:none!important}main{padding:0}figure.shot img{box-shadow:none;cursor:default}section.mod{break-inside:auto}article.sub{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="btn ic menu-btn" id="menu" aria-label="Contents" title="Contents"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="mk"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><g stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"><path d="M32 2.5v4M21.5 5.5l2 3.4M42.5 5.5l-2 3.4"/></g><path d="M32 12 58 56H6Z" fill="rgba(59,130,246,.13)" stroke="#60a5fa" stroke-width="3" stroke-linejoin="round"/><path d="M19 43Q32 31 45 43Q32 55 19 43Z" fill="#0b0e14" stroke="#5eead4" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="43" r="5.6" fill="#38bdf8"/><circle cx="32" cy="43" r="2.7" fill="#0b0e14"/><circle cx="33.6" cy="41.2" r="1.2" fill="#fff"/></svg></div>
+  <h1>O.S.I.R.I.S Documentation<small>User guide for every module and setting</small></h1>
+  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search the documentation…  ( / )" aria-label="Search the documentation" autocomplete="off"></label>
+  <button class="btn ic" id="theme" aria-label="Switch theme"></button>
+  <button class="btn ic" id="print" aria-label="Print" title="Print / save as PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg></button>
+  <a class="btn" href="index.html">Open app</a>
+</header>
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="Contents"><ul><li class="tm" style="--mc:148,163,184"><a href="#s1" class="tl"><span>🏠</span>1. Getting Started</a><ul><li><a href="#s1-logging-in">Logging In</a></li><li><a href="#s1-the-master-dashboard">The Master Dashboard</a></li><li><a href="#s1-navigating-between-modules">Navigating Between Modules</a></li><li><a href="#s1-what-you-can-see-and-do">What You Can See and Do</a></li><li><a href="#s1-common-conventions-used-throughout">Common Conventions Used Throughout</a></li></ul></li><li class="tm" style="--mc:59,130,246"><a href="#s2" class="tl"><span>📦</span>2. Osiris — IT Consumables Inventory</a><ul><li><a href="#s2-dashboard">Dashboard</a></li><li><a href="#s2-inventory">Inventory</a></li><li><a href="#s2-movements">Movements</a></li><li><a href="#s2-requests">Requests</a></li><li><a href="#s2-suppliers">Suppliers</a></li><li><a href="#s2-reports">Reports</a></li></ul></li><li class="tm" style="--mc:20,184,166"><a href="#s3" class="tl"><span>🖥️</span>3. AssetCare — Asset Register &amp; Service</a><ul><li><a href="#s3-dashboard">Dashboard</a></li><li><a href="#s3-assets">Assets</a></li><li><a href="#s3-service-records">Service Records</a></li><li><a href="#s3-asset-handover">Asset Handover</a></li><li><a href="#s3-asset-report-service-reports">Asset Report / Service Reports</a></li></ul></li><li class="tm" style="--mc:168,85,247"><a href="#s4" class="tl"><span>🔑</span>4. KeyVault — Software &amp; License Keys</a><ul><li><a href="#s4-software-apps">Software &amp; Apps</a></li><li><a href="#s4-software-keys">Software Keys</a></li><li><a href="#s4-url-cred">Url &amp; Cred</a></li><li><a href="#s4-app-license">App License</a></li></ul></li><li class="tm" style="--mc:245,158,11"><a href="#s5" class="tl"><span>🧾</span>5. Quotations</a><ul><li><a href="#s5-dashboard">Dashboard</a></li><li><a href="#s5-all-quotations">All Quotations</a></li><li><a href="#s5-users-approvers">Users (Approvers)</a></li><li><a href="#s5-suppliers">Suppliers</a></li></ul></li><li class="tm" style="--mc:249,115,22"><a href="#s6" class="tl"><span>🛒</span>6. Purchase Requests</a><ul><li><a href="#s6-dashboard">Dashboard</a></li><li><a href="#s6-all-requests">All Requests</a></li><li><a href="#s6-follow-check">Follow &amp; Check</a></li><li><a href="#s6-card-dashboard">Card Dashboard</a></li><li><a href="#s6-card-purchase">Card Purchase</a></li></ul></li><li class="tm" style="--mc:6,182,212"><a href="#s7" class="tl"><span>📡</span>7. Telecom — SIM &amp; Broadband</a><ul><li><a href="#s7-sim-management">SIM Management</a></li><li><a href="#s7-broadband-management">Broadband Management</a></li></ul></li><li class="tm" style="--mc:251,146,60"><a href="#s8" class="tl"><span>🛠️</span>8. Work Management</a><ul><li><a href="#s8-work-orders">Work Orders</a></li><li><a href="#s8-work-permits">Work Permits</a></li><li><a href="#s8-work-follow-up">Work Follow Up</a></li><li><a href="#s8-reports">Reports</a></li></ul></li><li class="tm" style="--mc:99,102,241"><a href="#s9" class="tl"><span>💻</span>9. Devices</a><ul><li><a href="#s9-all-devices">All Devices</a></li><li><a href="#s9-monitor-devices">Monitor Devices</a></li><li><a href="#s9-remote-access">Remote &amp; Access</a></li><li><a href="#s9-reports">Reports</a></li></ul></li><li class="tm" style="--mc:34,197,94"><a href="#s10" class="tl"><span>🗓️</span>10. Renewals</a><ul><li><a href="#s10-dashboard">Dashboard</a></li><li><a href="#s10-pending">Pending</a></li><li><a href="#s10-not-renewing">Not Renewing</a></li><li><a href="#s10-ctraac-renewals-vehicle-gps">Ctraac Renewals (Vehicle GPS)</a></li></ul></li><li class="tm" style="--mc:236,72,153"><a href="#s11" class="tl"><span>📚</span>11. Info Library</a><ul><li><a href="#s11-sim-library">SIM Library</a></li><li><a href="#s11-works-library">Works Library</a></li></ul></li><li class="tm" style="--mc:14,165,233"><a href="#s12" class="tl"><span>🎧</span>12. Technical Support</a><ul><li><a href="#s12-support-tickets">Support Tickets</a></li><li><a href="#s12-reminders">Reminders</a></li><li><a href="#s12-reports">Reports</a></li></ul></li><li class="tm" style="--mc:132,204,22"><a href="#s13" class="tl"><span>✅</span>13. Task Management</a><ul><li><a href="#s13-task-scheduler">Task Scheduler</a></li><li><a href="#s13-daily-weekly-monthly-tasks">Daily / Weekly / Monthly Tasks</a></li><li><a href="#s13-pending-tasks">Pending Tasks</a></li></ul></li><li class="tm" style="--mc:148,163,184"><a href="#s14" class="tl"><span>🗄️</span>14. Archive</a><ul><li><a href="#s14-dismantling-items">Dismantling Items</a></li><li><a href="#s14-tape-drive">Tape Drive</a></li><li><a href="#s14-hard-disk">Hard Disk</a></li><li><a href="#s14-misc-items">Misc Items</a></li></ul></li><li class="tm" style="--mc:244,63,94"><a href="#s15" class="tl"><span>🚀</span>15. Projects</a><ul><li><a href="#s15-dashboard">Dashboard</a></li><li><a href="#s15-kanban-board">Kanban Board</a></li><li><a href="#s15-on-paper-on-going-completed">On Paper / On Going / Completed</a></li></ul></li><li class="tm" style="--mc:96,125,175"><a href="#s16" class="tl"><span>🛡️</span>16. Administration (Admin only)</a><ul><li><a href="#s16-user-management">User Management</a></li><li><a href="#s16-bulk-data-upload">Bulk Data Upload</a></li><li><a href="#s16-activity-log">Activity Log</a></li><li><a href="#s16-dashboard-ui-manager">Dashboard UI Manager</a></li><li><a href="#s16-crystal-report-designer">Crystal Report Designer</a></li><li><a href="#s16-templates">Templates</a></li><li><a href="#s16-logo-manager">Logo Manager</a></li><li><a href="#s16-backup-restore">Backup &amp; Restore</a></li><li><a href="#s16-header-banner">Header Banner</a></li></ul></li><li class="tm" style="--mc:94,234,212"><a href="#s17" class="tl"><span>✨</span>17. Platform Features (everyone)</a><ul><li><a href="#s17-photos-files">Photos &amp; Files</a></li><li><a href="#s17-qr-labels">QR Labels</a></li><li><a href="#s17-light-dark-mode">Light / Dark Mode</a></li><li><a href="#s17-collapsing-the-menu">Collapsing the Menu</a></li><li><a href="#s17-documentation">Documentation</a></li><li><a href="#s17-about-o-s-i-r-i-s">About O.S.I.R.I.S</a></li></ul></li><li class="tm" style="--mc:148,163,184"><a href="#appendix" class="tl"><span>🔁</span>Appendix: Cross-Cutting Workflows</a><ul><li><a href="#appendix-status-fields-drive-list-placement">Status Fields Drive List Placement</a></li><li><a href="#appendix-multi-signatory-documents">Multi-Signatory Documents</a></li><li><a href="#appendix-auto-calculated-fields">Auto-Calculated Fields</a></li><li><a href="#appendix-fine-grained-permissions">Fine-Grained Permissions</a></li><li><a href="#appendix-centralized-document-branding">Centralized Document Branding</a></li></ul></li></ul></nav>
+  <main id="main">
+    <div class="hero">
+      <h2>Everything O.S.I.R.I.S can do</h2>
+      <p>Step-by-step guides for every module, the settings administrators use, and the features available to everyone. Use the contents on the left or the search box above.</p>
+      <div class="chips"><a href="#s1">Getting started</a><a href="#s2">Osiris</a><a href="#s3">AssetCare</a><a href="#s7">Telecom</a><a href="#s16">Administration</a><a href="#s17">Platform features</a></div>
+      <div class="note">Screenshots show sample demo data. Click any picture to enlarge it.</div>
+    </div>
+    <section class="mod" id="s1" style="--mc:148,163,184"><header class="mh"><span class="mi">🏠</span><div><h2>1. Getting Started</h2></div></header>
+<div class="body">
+</div>
+<article class="sub" id="s1-logging-in"><h3>Logging In</h3><p>Open the application in your browser and sign in with the username and password provided by your IT Administrator. On your first login you will be required to set a new password — choose one that meets the on-screen strength requirements.</p><div class="shots"><figure class="shot"><img src="docs/img/feature-login.webp" alt="Login screen" width="1360" height="800" loading="lazy"><figcaption>Login screen</figcaption></figure></div></article>
+<article class="sub" id="s1-the-master-dashboard"><h3>The Master Dashboard</h3><p>After logging in you land on the Master Dashboard — a cross-module overview showing a card for every module you have access to, a live "Recent Events" feed (filterable by module), a System Summary panel, and a built-in AI Assistant you can ask plain-language questions about counts, reports, or records in any module.</p><div class="shots"><figure class="shot"><img src="docs/img/master-dashboard.webp" alt="Master Dashboard — one card per module you can access" width="1360" height="800" loading="lazy"><figcaption>Master Dashboard — one card per module you can access</figcaption></figure></div></article>
+<article class="sub" id="s1-navigating-between-modules"><h3>Navigating Between Modules</h3><p>Use the sidebar on the left to move between pages within a module, and the module switcher at the top to jump to a different module entirely. Only modules your account has been granted access to will appear.</p></article>
+<article class="sub" id="s1-what-you-can-see-and-do"><h3>What You Can See and Do</h3><p>Your IT Administrator controls two layers of access for your account:</p>
+<ul>
+<li><strong>Module Access</strong> — which modules appear in your navigation at all.</li>
+<li><strong>Permissions</strong> — within a module you have access to, a fine-grained set of rights: View, Create, Edit, Delete, Export, Approve.</li>
+</ul>
+<p>If a button or action described in this guide doesn't appear for you, your account most likely doesn't have that specific permission — contact your Administrator.</p></article>
+<article class="sub" id="s1-common-conventions-used-throughout"><h3>Common Conventions Used Throughout</h3><ul>
+<li>Fields marked with an asterisk (*) in this guide are required.</li>
+<li>Every list page has row-level Edit and Delete buttons.</li>
+<li>Every module has an Export Center page — pick the export scope (All / Filtered / Selected), choose which columns to include, and export to Excel (CSV) or PDF.</li>
+<li>Printable documents (letters, permits, certificates, reports) use your organization's logo/watermark/colors as configured centrally by an Administrator under Administration → Templates — you don't need to re-brand each document yourself.</li>
+</ul></article>
+</section>
+<section class="mod" id="s2" style="--mc:59,130,246"><header class="mh"><span class="mi">📦</span><div><h2>2. Osiris — IT Consumables Inventory</h2></div></header>
+<div class="body"><p>Tracks stock items (cables, toner, spare parts, etc.), records stock movements, and manages staff requisitions for items.</p>
+<figure class="shot"><img src="docs/img/stock-dashboard.webp" alt="Osiris — overview" width="1360" height="800" loading="lazy"><figcaption>Osiris — overview</figcaption></figure>
+</div>
+<article class="sub" id="s2-dashboard"><h3>Dashboard</h3><p>Shows Stock Alerts (low/out-of-stock items), an Approved Requests banner for items approved via the requisition workflow, and a Recent Events feed.</p><div class="shots"><figure class="shot"><img src="docs/img/stock-dashboard.webp" alt="Osiris dashboard" width="1360" height="800" loading="lazy"><figcaption>Osiris dashboard</figcaption></figure></div></article>
+<article class="sub" id="s2-inventory"><h3>Inventory</h3><p>The master list of stock items with quantity, minimum stock level, unit, supplier, and status. Filter by category using the chips above the table.</p><div class="shots"><figure class="shot"><img src="docs/img/stock-inventory.webp" alt="Inventory list" width="1360" height="800" loading="lazy"><figcaption>Inventory list</figcaption></figure><figure class="shot"><img src="docs/img/stock-add-item.webp" alt="Add Item window" width="1360" height="800" loading="lazy"><figcaption>Add Item window</figcaption></figure></div>
+<p><strong>Add a new item</strong>
+1. Click <strong>+ Add Item</strong>.
+2. Fill in: Item Name*, SKU, Category*, Unit, Current Qty*, Min Stock*, Unit Cost (QAR), Supplier, Notes.
+3. Click <strong>Save</strong>. The item appears immediately in the Inventory table and, if quantity falls at or below Min Stock, will surface on the Dashboard's Stock Alerts.</p></article>
+<article class="sub" id="s2-movements"><h3>Movements</h3><p>A running log of Stock In, Issue Out, and Adjustment transactions. Filter by type using the chips.</p><div class="shots"><figure class="shot"><img src="docs/img/stock-movements.webp" alt="Stock movements" width="1360" height="800" loading="lazy"><figcaption>Stock movements</figcaption></figure></div>
+<p><strong>Record a movement</strong>
+1. Click <strong>+ New Movement</strong>.
+2. Select the Item* and Type* (In / Out / Adjustment), enter Quantity*, an optional Reference number, and Notes.
+3. Save — the item's quantity in Inventory updates automatically, and the transaction is timestamped to your account.</p></article>
+<article class="sub" id="s2-requests"><h3>Requests</h3><p>Staff requisitions for stock items, with Pending / Approved / Rejected filter chips.</p><div class="shots"><figure class="shot"><img src="docs/img/stock-requests.webp" alt="Stock requests" width="1360" height="800" loading="lazy"><figcaption>Stock requests</figcaption></figure></div>
+<p><strong>Submit a request</strong>
+1. Click <strong>+ New Request</strong>.
+2. Select the Item*, Quantity*, Priority (Low/Medium/High), Required By date, and a Justification.
+3. Save. Once an authorized approver processes it, approved requests appear in the Dashboard's Approved Requests banner.</p></article>
+<article class="sub" id="s2-suppliers"><h3>Suppliers</h3><p>A shared supplier directory (also used by Quotations). Click <strong>+ Add Supplier</strong> and provide Company Name*, Contact Person, Email, Phone, Category, and Lead Time (days).</p><div class="shots"><figure class="shot"><img src="docs/img/stock-suppliers.webp" alt="Supplier directory" width="1360" height="800" loading="lazy"><figcaption>Supplier directory</figcaption></figure></div></article>
+<article class="sub" id="s2-reports"><h3>Reports</h3><p>Category Breakdown and Top Issued Items tables — printable via the Print button.</p><div class="shots"><figure class="shot"><img src="docs/img/stock-reports.webp" alt="Stock reports" width="1360" height="800" loading="lazy"><figcaption>Stock reports</figcaption></figure></div></article>
+</section>
+<section class="mod" id="s3" style="--mc:20,184,166"><header class="mh"><span class="mi">🖥️</span><div><h2>3. AssetCare — Asset Register &amp; Service</h2></div></header>
+<div class="body"><p>Tracks fixed IT assets (laptops, servers, printers…), their service/maintenance history, and formal handover of assets to staff.</p>
+<figure class="shot"><img src="docs/img/asset-dashboard.webp" alt="AssetCare — overview" width="1360" height="800" loading="lazy"><figcaption>AssetCare — overview</figcaption></figure>
+</div>
+<article class="sub" id="s3-dashboard"><h3>Dashboard</h3><p>Shows assets due/overdue for service, open service tickets, and recent activity.</p><div class="shots"><figure class="shot"><img src="docs/img/asset-dashboard.webp" alt="AssetCare dashboard" width="1360" height="800" loading="lazy"><figcaption>AssetCare dashboard</figcaption></figure></div></article>
+<article class="sub" id="s3-assets"><h3>Assets</h3><p>The asset register: tag, category, brand/model, serial, location, assigned user, warranty, next service date, and status.</p><div class="shots"><figure class="shot"><img src="docs/img/asset-assets.webp" alt="Asset register" width="1360" height="800" loading="lazy"><figcaption>Asset register</figcaption></figure><figure class="shot"><img src="docs/img/asset-add-asset.webp" alt="Add Asset window" width="1360" height="800" loading="lazy"><figcaption>Add Asset window</figcaption></figure></div>
+<p><strong>Add an asset</strong>
+1. Click <strong>+ Add Asset</strong>.
+2. Fill in: Name*, Asset Tag, Category*, Type, Brand, Model, Serial Number, Status (Active / Under Maintenance / Retired / Disposed), Location, Department, Assigned To, Purchase Cost, Purchase Date, Warranty Expiry, Next Service Date, Notes.
+3. Save.</p>
+<blockquote>
+<p><strong>Note:</strong> Deleting an asset also deletes all of its linked service records — you'll be warned before confirming.</p>
+</blockquote></article>
+<article class="sub" id="s3-service-records"><h3>Service Records</h3><p>The maintenance ticket log for assets, filterable by Open / In Progress / Completed / Cancelled.</p><div class="shots"><figure class="shot"><img src="docs/img/asset-service.webp" alt="Service records" width="1360" height="800" loading="lazy"><figcaption>Service records</figcaption></figure><figure class="shot"><img src="docs/img/asset-add-service.webp" alt="New service record" width="1360" height="800" loading="lazy"><figcaption>New service record</figcaption></figure></div>
+<p><strong>Log a service record</strong>
+1. Click <strong>+ New Record</strong>.
+2. Select the Asset* and enter a Reference/Ticket number, Service Type* (Preventive / Corrective / Inspection / Upgrade / Calibration / Repair / Other), Priority, Status, Scheduled/Started/Completed dates, Next Service Date, Technician, Reported By, Approved By, SLA Hours, Labour Cost, Parts Cost, Downtime, and a Problem Description*, Work Done, Parts Used, Notes.
+3. Save. SLA breach status is calculated automatically from the SLA Hours vs. actual downtime.</p></article>
+<article class="sub" id="s3-asset-handover"><h3>Asset Handover</h3><p>A formal, multi-signatory document used when transferring one or more assets to an employee.</p><div class="shots"><figure class="shot"><img src="docs/img/asset-handover.webp" alt="Asset handover list" width="1360" height="800" loading="lazy"><figcaption>Asset handover list</figcaption></figure></div>
+<p><strong>Create a handover</strong>
+1. Click <strong>+ New Handover</strong>.
+2. Fill in Employee Name*, Employee Code, Division, Branch, Asset Transfer No, Request Ref, Handover Date, Handover By.
+3. Add one row per asset being handed over using <strong>+ Add Row</strong> (Particular*, Asset Code/Serial, Qty, Remarks).
+4. Complete the four sign-off fields: Asset-in-Charge, Received By, Verify by Assistant Manager, Approved by IT Manager.
+5. Click <strong>Save Handover</strong>, then <strong>Preview PDF</strong> to generate the printable handover letter for signatures.</p></article>
+<article class="sub" id="s3-asset-report-service-reports"><h3>Asset Report / Service Reports</h3><p>Category breakdown, service cost by asset, and an advanced Service Reports page with filters (Service Type, Status, Priority, date range) and a customizable column set — both printable.</p><div class="shots"><figure class="shot"><img src="docs/img/asset-report.webp" alt="Asset report" width="1360" height="800" loading="lazy"><figcaption>Asset report</figcaption></figure><figure class="shot"><img src="docs/img/asset-service-reports.webp" alt="Service reports" width="1360" height="800" loading="lazy"><figcaption>Service reports</figcaption></figure></div></article>
+</section>
+<section class="mod" id="s4" style="--mc:168,85,247"><header class="mh"><span class="mi">🔑</span><div><h2>4. KeyVault — Software &amp; License Keys</h2></div></header>
+<div class="body"><p>Central register of software licenses, application catalogue, internal URL/credential vault, and enterprise app licensing.</p>
+<figure class="shot"><img src="docs/img/key-dashboard.webp" alt="KeyVault — overview" width="1360" height="800" loading="lazy"><figcaption>KeyVault — overview</figcaption></figure>
+</div>
+<article class="sub" id="s4-software-apps"><h3>Software &amp; Apps</h3><p>The catalogue of applications your organization uses. Click <strong>+ Add App</strong>: App Name*, Publisher, Category (OS/Office/Design/Development/Security/Utility/Other), Website, Notes.</p><div class="shots"><figure class="shot"><img src="docs/img/key-apps.webp" alt="Software &amp; apps" width="1360" height="800" loading="lazy"><figcaption>Software &amp; apps</figcaption></figure></div></article>
+<article class="sub" id="s4-software-keys"><h3>Software Keys</h3><p>License keys linked to a catalogue app.</p><div class="shots"><figure class="shot"><img src="docs/img/key-keys.webp" alt="Software keys" width="1360" height="800" loading="lazy"><figcaption>Software keys</figcaption></figure></div>
+<p><strong>Add a key</strong>
+1. Click <strong>+ Add Key</strong>.
+2. Select the Software Name* (from the app catalogue), Version, Category*, License Key*, Assigned Machine, Assigned User, Purchase/Expiry Date, Purchase Location, Supplier, Status (Active/Expired/Revoked), Notes.
+3. Save. Keys nearing or past expiry surface on the Dashboard.</p></article>
+<article class="sub" id="s4-url-cred"><h3>Url &amp; Cred</h3><p>An internal register of URLs and their status. Click <strong>+ Add Entry</strong>: URL*, Website, Company, Server, Link Up Date, Status (Up/Down), Remarks.</p><div class="shots"><figure class="shot"><img src="docs/img/key-urlcred.webp" alt="URLs &amp; credentials" width="1360" height="800" loading="lazy"><figcaption>URLs &amp; credentials</figcaption></figure></div></article>
+<article class="sub" id="s4-app-license"><h3>App License</h3><p>Enterprise application license tracking. Click <strong>+ Add License</strong>: App Name*, Location, Branch, Department, Base URL, Bundle ID, Key, UP Date, EXP Date.</p><div class="shots"><figure class="shot"><img src="docs/img/key-applicense.webp" alt="App licences" width="1360" height="800" loading="lazy"><figcaption>App licences</figcaption></figure></div></article>
+</section>
+<section class="mod" id="s5" style="--mc:245,158,11"><header class="mh"><span class="mi">🧾</span><div><h2>5. Quotations</h2></div></header>
+<div class="body"><p>Manages supplier quotations from request through PO issuance, approval routing, and finance processing.</p>
+<figure class="shot"><img src="docs/img/quote-dashboard.webp" alt="Quotations — overview" width="1360" height="800" loading="lazy"><figcaption>Quotations — overview</figcaption></figure>
+</div>
+<article class="sub" id="s5-dashboard"><h3>Dashboard</h3><p>Flags POs pending more than 3 days, shows pending approvals, and a recent-activity feed.</p><div class="shots"><figure class="shot"><img src="docs/img/quote-dashboard.webp" alt="Quotations dashboard" width="1360" height="800" loading="lazy"><figcaption>Quotations dashboard</figcaption></figure></div></article>
+<article class="sub" id="s5-all-quotations"><h3>All Quotations</h3><p><strong>Create a quotation entry</strong>
+1. Click <strong>+ New Entry</strong>.
+2. Enter Quote Number*, Supplier* (autocompletes against the Suppliers list), Quote Date, Subject, Location.
+3. Use the Approval Pending From picker to select one or more approvers from the Users list, and record their Position/Branch/Department.
+4. Enter PO Number and PO Created Date once available.
+5. Track progress via three independent status fields as the quote moves forward:</p><div class="shots"><figure class="shot"><img src="docs/img/quote-all.webp" alt="All quotations" width="1360" height="800" loading="lazy"><figcaption>All quotations</figcaption></figure><figure class="shot"><img src="docs/img/quote-add.webp" alt="Add Quotation window" width="1360" height="800" loading="lazy"><figcaption>Add Quotation window</figcaption></figure></div>
+<table>
+<thead>
+<tr>
+<th>Status field</th>
+<th>Values</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PO Status</td>
+<td>Pending → Approved → Issued → Delivered (or Cancelled)</td>
+<td>Internal PO approval/issuance progress</td>
+</tr>
+<tr>
+<td>Supplier Status</td>
+<td>Waiting / Not Send / Send / Rejected / Hold</td>
+<td>Where things stand with the supplier</td>
+</tr>
+<tr>
+<td>Finance Doc Status</td>
+<td>Pending / Submitted / Processed / Rejected</td>
+<td>Finance department processing</td>
+</tr>
+</tbody>
+</table>
+<p>Changing any of these updates the Dashboard counts and the quote's position in filtered views automatically.</p></article>
+<article class="sub" id="s5-users-approvers"><h3>Users (Approvers)</h3><p>The pool of people selectable in the Approval Pending From picker. Click <strong>+ New User</strong>: Name*, Position/Role, Email, Branch, Department. (This is separate from system login accounts under Administration.)</p><div class="shots"><figure class="shot"><img src="docs/img/quote-users.webp" alt="Approvers" width="1360" height="800" loading="lazy"><figcaption>Approvers</figcaption></figure></div></article>
+<article class="sub" id="s5-suppliers"><h3>Suppliers</h3><p>Shared with Osiris — see <a href="#2-osiris--it-consumables-inventory">Section 2</a>.</p></article>
+</section>
+<section class="mod" id="s6" style="--mc:249,115,22"><header class="mh"><span class="mi">🛒</span><div><h2>6. Purchase Requests</h2></div></header>
+<div class="body"><p>Tracks purchase requisitions independent of the Quotations workflow, plus company card management and card-linked spend.</p>
+<figure class="shot"><img src="docs/img/purchase-dashboard.webp" alt="Purchase Requests — overview" width="1360" height="800" loading="lazy"><figcaption>Purchase Requests — overview</figcaption></figure>
+</div>
+<article class="sub" id="s6-dashboard"><h3>Dashboard</h3><p>KPI summary, an overdue alert for requests open more than 2 days, and breakdown by status.</p><div class="shots"><figure class="shot"><img src="docs/img/purchase-dashboard.webp" alt="Purchase dashboard" width="1360" height="800" loading="lazy"><figcaption>Purchase dashboard</figcaption></figure></div></article>
+<article class="sub" id="s6-all-requests"><h3>All Requests</h3><p><strong>Submit a purchase request</strong>
+1. Click <strong>+ New Purchase Init</strong>.
+2. Enter PR Number*, Request Date, Requested By, Department, Item Description*, Category, Quantity, Estimated Cost (QAR), Supplier, Priority (Low/Medium/High/Critical).
+3. Track it through the follow-up status chain: Mail Req → Reminder → No Response / Response → Closed / Completed.
+4. Record Approved By, Ticket Reference, Expected Delivery, Received Date, Notes as the request progresses.</p><div class="shots"><figure class="shot"><img src="docs/img/purchase-list.webp" alt="Purchase requests" width="1360" height="800" loading="lazy"><figcaption>Purchase requests</figcaption></figure></div></article>
+<article class="sub" id="s6-follow-check"><h3>Follow &amp; Check</h3><p>A general-purpose follow-up tracker (not tied to a specific PR). Click <strong>+ New Entry</strong>: Title*, Assigned To, Priority, Follow Up Date, Due Date, Status (Pending/In Progress/Done/Cancelled), Description, Notes.</p><div class="shots"><figure class="shot"><img src="docs/img/purchase-follow.webp" alt="Follow &amp; Check" width="1360" height="800" loading="lazy"><figcaption>Follow &amp; Check</figcaption></figure></div></article>
+<article class="sub" id="s6-card-dashboard"><h3>Card Dashboard</h3><p>Shows the current purchase balance (with an editable Opening Balance), recent card activity, breakdown by card type, and cards expiring within 3 months.</p><div class="shots"><figure class="shot"><img src="docs/img/purchase-carddash.webp" alt="Card dashboard" width="1360" height="800" loading="lazy"><figcaption>Card dashboard</figcaption></figure></div>
+<p><strong>Add a company card</strong>
+1. Click <strong>+ Add Card</strong>.
+2. Enter Card Holder Name*, Card Type (Visa/Mastercard/Amex/Discover/Other), Bank Name, Last 4 Digits, Credit Limit (QAR), Status, Expiry Month/Year, Department, Assigned To, Notes.</p></article>
+<article class="sub" id="s6-card-purchase"><h3>Card Purchase</h3><p>The spend log against company cards.</p><div class="shots"><figure class="shot"><img src="docs/img/purchase-card.webp" alt="Card purchase" width="1360" height="800" loading="lazy"><figcaption>Card purchase</figcaption></figure></div>
+<p><strong>Log a card purchase</strong>
+1. Click <strong>+ Add Purchase</strong>.
+2. Enter Vendor*, Invoice No, Department, Division, Invoice Date (Adding Date is set automatically).
+3. Choose Currency (QAR or USD) — the matching amount field enables automatically — and enter the Amount and Notes.</p></article>
+</section>
+<section class="mod" id="s7" style="--mc:6,182,212"><header class="mh"><span class="mi">📡</span><div><h2>7. Telecom — SIM &amp; Broadband</h2></div></header>
+<div class="body"><p>Two linked areas: SIM card issuance/lifecycle, and broadband connection management.</p>
+<figure class="shot"><img src="docs/img/telecom-simdash.webp" alt="Telecom — overview" width="1360" height="800" loading="lazy"><figcaption>Telecom — overview</figcaption></figure>
+</div>
+<article class="sub" id="s7-sim-management"><h3>SIM Management</h3><p><strong>Issue a SIM</strong>
+1. From Active SIM Cards, click <strong>+ Issue SIM</strong>.
+2. Enter Customer ID*, Customer Name*, Service Number*, SIM Number, Plan, Add-on Plans, Employee Name/ID, Branch, Department, Issue Date, SR Number, QID, Account, Remarks.
+3. Set Status* — this single field determines which list the SIM appears on:</p><div class="shots"><figure class="shot"><img src="docs/img/telecom-simdash.webp" alt="SIM dashboard" width="1360" height="800" loading="lazy"><figcaption>SIM dashboard</figcaption></figure><figure class="shot"><img src="docs/img/telecom-simall.webp" alt="All SIM cards" width="1360" height="800" loading="lazy"><figcaption>All SIM cards</figcaption></figure><figure class="shot"><img src="docs/img/telecom-simassign.webp" alt="SIM assign" width="1360" height="800" loading="lazy"><figcaption>SIM assign</figcaption></figure></div>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Appears under</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active</td>
+<td>Active SIM Cards</td>
+</tr>
+<tr>
+<td>Parking</td>
+<td>Parking SIM</td>
+</tr>
+<tr>
+<td>Terminated</td>
+<td>Terminated SIM</td>
+</tr>
+<tr>
+<td>Lost / Duplicate</td>
+<td>Lost &amp; Duplicate</td>
+</tr>
+<tr>
+<td>Re issue</td>
+<td>(reissue in progress — remains visible in All SIM Cards)</td>
+</tr>
+</tbody>
+</table>
+<p>All SIM Cards shows every SIM regardless of status, with Export Excel/PDF. SIM Assign lists SIMs with a one-click <strong>Print Letter</strong> button that generates the SIM assignment letter for the employee — no separate data entry needed. Roaming Activation tracks travel roaming requests (Customer/Service No, Plan, Employee, travel dates/location, Nationality, Roaming Pack, Branch, Division, SR Number).</p></article>
+<article class="sub" id="s7-broadband-management"><h3>Broadband Management</h3><p><strong>Add a connection</strong>
+1. From All/Active Connections, click <strong>+ Add Connection</strong>.
+2. Enter Provider*, Account Number, Connection Type (Fiber/DSL/Cable/Wireless/Leased Line/Other), Plan Name, Download/Upload Speed, IP Address/Type, Location, Branch, Department, Assigned To, ISP Contact, Monthly Cost, Contract Start/End, Installation Date, Router details, Status.</p><div class="shots"><figure class="shot"><img src="docs/img/telecom-bbdash.webp" alt="Broadband dashboard" width="1360" height="800" loading="lazy"><figcaption>Broadband dashboard</figcaption></figure><figure class="shot"><img src="docs/img/telecom-bblist.webp" alt="Broadband connections" width="1360" height="800" loading="lazy"><figcaption>Broadband connections</figcaption></figure></div>
+<p>BB Upgradation tracks plan-upgrade requests separately (Current Plan, Upgrade Plan, Activation Date, Status: Pending/Active/Completed/Cancelled) so an upgrade in progress doesn't disturb the live connection record until complete.</p></article>
+</section>
+<section class="mod" id="s8" style="--mc:251,146,60"><header class="mh"><span class="mi">🛠️</span><div><h2>8. Work Management</h2></div></header>
+<div class="body"><p>Tracks field/technical work orders and formal work permits (HSE-style).</p>
+<figure class="shot"><img src="docs/img/work-dashboard.webp" alt="Work Management — overview" width="1360" height="800" loading="lazy"><figcaption>Work Management — overview</figcaption></figure>
+</div>
+<article class="sub" id="s8-work-orders"><h3>Work Orders</h3><p><strong>Create a work order</strong>
+1. From Running / Suspended / Closed, click <strong>+ New Work Order</strong>.
+2. Enter Work Description*, Assigned To*, Approvals reference, Permits reference, Quote/Cost reference, Contact Name/Number/Email, Assigned Date, Due Date, Schedule Time, Notes.
+3. Set Current Status* to Running, Suspend, or Closed — this moves the order between the three list pages.</p><div class="shots"><figure class="shot"><img src="docs/img/work-dashboard.webp" alt="Work dashboard" width="1360" height="800" loading="lazy"><figcaption>Work dashboard</figcaption></figure><figure class="shot"><img src="docs/img/work-running.webp" alt="Running work orders" width="1360" height="800" loading="lazy"><figcaption>Running work orders</figcaption></figure></div>
+<p>The Dashboard flags orders past their Due Date and lists everything scheduled for today.</p></article>
+<article class="sub" id="s8-work-permits"><h3>Work Permits</h3><p>Filter by Type (Hot Work / Cold Work / Confined Space / Electrical / Working at Height / General) and Status (Active/Expired/Cancelled) using the chips.</p><div class="shots"><figure class="shot"><img src="docs/img/work-permits.webp" alt="Work permits" width="1360" height="800" loading="lazy"><figcaption>Work permits</figcaption></figure></div>
+<p><strong>Issue a permit</strong>
+1. Click <strong>+ New Permit</strong>.
+2. Enter Permit Type*, Permit Status, Work Status (Open/In Progress/Hold/Stop/Completed), optionally link an existing Work Order, Location*, Issued To*, Department, Valid From*/To*, Approved By, Issued By, Description of Work, Safety Requirements, Notes.
+3. Use <strong>Print List</strong> to generate a printable permit list, or open an individual permit's print option for the permit document itself.</p></article>
+<article class="sub" id="s8-work-follow-up"><h3>Work Follow Up</h3><p>A dedicated follow-up tracker for open work items: Description*, linked Work Order, Assigned To, Follow Up Date, Due Date, Contact, Status (Pending/In Progress/Done/Cancelled).</p><div class="shots"><figure class="shot"><img src="docs/img/work-followup.webp" alt="Work follow-up" width="1360" height="800" loading="lazy"><figcaption>Work follow-up</figcaption></figure></div></article>
+<article class="sub" id="s8-reports"><h3>Reports</h3><p>By Assigned Person and All Work Orders tables — printable and exportable.</p><div class="shots"><figure class="shot"><img src="docs/img/work-reports.webp" alt="Work reports" width="1360" height="800" loading="lazy"><figcaption>Work reports</figcaption></figure></div></article>
+</section>
+<section class="mod" id="s9" style="--mc:99,102,241"><header class="mh"><span class="mi">💻</span><div><h2>9. Devices</h2></div></header>
+<div class="body"><p>Device inventory (separate from formal Assets), a flagged monitoring subset, and a remote-access credential vault.</p>
+<figure class="shot"><img src="docs/img/device-dashboard.webp" alt="Devices — overview" width="1360" height="800" loading="lazy"><figcaption>Devices — overview</figcaption></figure>
+</div>
+<article class="sub" id="s9-all-devices"><h3>All Devices</h3><p><strong>Add a device</strong>
+1. Click <strong>+ Add Device</strong>.
+2. Enter Device Name*, Type* (PC/Laptop/Network Device/Printer/Server/Other), Serial No., IP Address, Status (Active/Maintenance/Retired/Spare), Assigned To, Department, Location, MAC ID, Asset Code, Assigned Date, OS, Remarks, Comments, Notes.</p><div class="shots"><figure class="shot"><img src="docs/img/device-dashboard.webp" alt="Devices dashboard" width="1360" height="800" loading="lazy"><figcaption>Devices dashboard</figcaption></figure><figure class="shot"><img src="docs/img/device-list.webp" alt="All devices" width="1360" height="800" loading="lazy"><figcaption>All devices</figcaption></figure></div></article>
+<article class="sub" id="s9-monitor-devices"><h3>Monitor Devices</h3><p>A subset of devices flagged for active monitoring. Adding a device from this page tags it as monitored automatically. Use <strong>Export PDF</strong> to generate a monitoring list.</p><div class="shots"><figure class="shot"><img src="docs/img/device-monitor.webp" alt="Monitor devices" width="1360" height="800" loading="lazy"><figcaption>Monitor devices</figcaption></figure></div></article>
+<article class="sub" id="s9-remote-access"><h3>Remote &amp; Access</h3><p>A credential vault for remote-access tools.</p><div class="shots"><figure class="shot"><img src="docs/img/device-remote.webp" alt="Remote access" width="1360" height="800" loading="lazy"><figcaption>Remote access</figcaption></figure></div>
+<p><strong>Add a remote access entry</strong>
+1. Click <strong>+ New Entry</strong>.
+2. Enter Company, Location, PC Name.
+3. Choose a Remote Tool — AnyDesk, VNC, TeamViewer, or RustDesk — the matching ID field (e.g. AnyDesk ID, or VNC ID:Port) enables automatically while the others stay disabled.
+4. Enter User Name, Credentials/Password, Last Updated Date, Remarks.</p></article>
+<article class="sub" id="s9-reports"><h3>Reports</h3><p>Devices by Type / by Status, and a Recent Device Activity feed — exportable to Excel and PDF.</p><div class="shots"><figure class="shot"><img src="docs/img/device-reports.webp" alt="Device reports" width="1360" height="800" loading="lazy"><figcaption>Device reports</figcaption></figure></div></article>
+</section>
+<section class="mod" id="s10" style="--mc:34,197,94"><header class="mh"><span class="mi">🗓️</span><div><h2>10. Renewals</h2></div></header>
+<div class="body"><p>Tracks anything with a recurring renewal date: software/SaaS licenses, SSL certificates, domains, warranties, AMCs, internet contracts, cloud services, and vehicle GPS tracking (Ctraac).</p>
+<figure class="shot"><img src="docs/img/renew-dashboard.webp" alt="Renewals — overview" width="1360" height="800" loading="lazy"><figcaption>Renewals — overview</figcaption></figure>
+</div>
+<article class="sub" id="s10-dashboard"><h3>Dashboard</h3><p>Highlights everything due within 45 days, breaks down by status and type, and shows a dedicated widget for Ctraac (vehicle GPS) renewals coming due.</p><div class="shots"><figure class="shot"><img src="docs/img/renew-dashboard.webp" alt="Renewals dashboard" width="1360" height="800" loading="lazy"><figcaption>Renewals dashboard</figcaption></figure></div></article>
+<article class="sub" id="s10-pending"><h3>Pending</h3><p><strong>Add a renewal</strong>
+1. Click <strong>+ Add Renewal</strong>.
+2. Enter License/Service Name*, Type (Software/SaaS/SSL Cert/Domain/Hardware Warranty/AMC/Internet Contract/Cloud Service/Other), Vendor/Provider, Assigned To, Department, Branch, Start Date, Due Date*, Reminder (days before — default 45), Cost (QAR), Status.
+3. Filter the Pending list by due-date window: Overdue / 7 / 30 / 45 / 90 days.</p><div class="shots"><figure class="shot"><img src="docs/img/renew-pending.webp" alt="Pending renewals" width="1360" height="800" loading="lazy"><figcaption>Pending renewals</figcaption></figure></div></article>
+<article class="sub" id="s10-not-renewing"><h3>Not Renewing</h3><p>Items explicitly marked Not Renewing — these are excluded from the renewal alert banners.</p><div class="shots"><figure class="shot"><img src="docs/img/renew-notrenew.webp" alt="Not renewing" width="1360" height="800" loading="lazy"><figcaption>Not renewing</figcaption></figure></div></article>
+<article class="sub" id="s10-ctraac-renewals-vehicle-gps"><h3>Ctraac Renewals (Vehicle GPS)</h3><p>A specialized renewal type for vehicle tracking devices, reached via "View All →" from the Dashboard. Click <strong>+ Add Ctraac Renewal</strong>: Vehicle*, GPS ID, SIM Number, Connection, Department, Number, Reference, Status, Amount (QAR), Activated Date, Remaining Renewal Date*, Notes.</p><div class="shots"><figure class="shot"><img src="docs/img/renew-special.webp" alt="Special renewals" width="1360" height="800" loading="lazy"><figcaption>Special renewals</figcaption></figure></div></article>
+</section>
+<section class="mod" id="s11" style="--mc:236,72,153"><header class="mh"><span class="mi">📚</span><div><h2>11. Info Library</h2></div></header>
+<div class="body"><p>A reference library: internal SIM number records, and the Works Library archive of completed projects with attached documents.</p>
+<figure class="shot"><img src="docs/img/lib-dashboard.webp" alt="Info Library — overview" width="1360" height="800" loading="lazy"><figcaption>Info Library — overview</figcaption></figure>
+</div>
+<article class="sub" id="s11-sim-library"><h3>SIM Library</h3><p>A registry of internal service numbers, distinct from the Telecom SIM records.</p><div class="shots"><figure class="shot"><img src="docs/img/lib-sim.webp" alt="SIM library" width="1360" height="800" loading="lazy"><figcaption>SIM library</figcaption></figure></div>
+<p><strong>Add a service number</strong>
+1. Click <strong>+ Add Service Number</strong>.
+2. Choose the Service Number* from the dropdown (pulled from existing SIM records) — this auto-fills related fields where available.
+3. Complete Showroom, Department, Employee, EMP ID, Plan, Operator, Amount, Last User, Change Date, Activated Date, Status (Active/Inactive/Suspended), Notes.</p></article>
+<article class="sub" id="s11-works-library"><h3>Works Library</h3><p>An archive of completed IT projects/works, each with optional PDF attachments.</p><div class="shots"><figure class="shot"><img src="docs/img/lib-works.webp" alt="Works library" width="1360" height="800" loading="lazy"><figcaption>Works library</figcaption></figure></div>
+<p><strong>Add a completed work</strong>
+1. Click <strong>+ Add Completed Work</strong>.
+2. Enter Work Details*, Ticket, Quote Number, PO Number, Supplier, Client, Status (Completed/In Progress/Pending/On Hold), Project Short Note, Remarks.
+3. Under Attach PDF(s), select one or more PDF files — each is automatically compressed and stored, up to 20MB per file, with multiple files supported per record.
+4. Save.</p>
+<p><strong>Print a completed work record</strong>
+1. Click the <strong>Print</strong> button on any record.
+2. A PDF opens containing a formatted cover page with all the record's details, followed by every attached document merged in — ready to print or save. The look of the cover page (logo, colors, header/footer text) follows the Works Library template set under Administration → Templates.</p>
+<p><strong>Managing attachments</strong>
+When editing a record you can remove any individual attached file, or add further files — existing attachments are never replaced by new uploads, only added to.</p></article>
+</section>
+<section class="mod" id="s12" style="--mc:14,165,233"><header class="mh"><span class="mi">🎧</span><div><h2>12. Technical Support</h2></div></header>
+<div class="body"><p>Help-desk ticketing and reminders.</p>
+<figure class="shot"><img src="docs/img/support-dashboard.webp" alt="Technical Support — overview" width="1360" height="800" loading="lazy"><figcaption>Technical Support — overview</figcaption></figure>
+</div>
+<article class="sub" id="s12-support-tickets"><h3>Support Tickets</h3><p>Filter by Open / In Progress / Resolved / Closed.</p><div class="shots"><figure class="shot"><img src="docs/img/support-dashboard.webp" alt="Support dashboard" width="1360" height="800" loading="lazy"><figcaption>Support dashboard</figcaption></figure><figure class="shot"><img src="docs/img/support-tickets.webp" alt="Support tickets" width="1360" height="800" loading="lazy"><figcaption>Support tickets</figcaption></figure></div>
+<p><strong>Raise a ticket</strong>
+1. Click <strong>+ Raise Ticket</strong>.
+2. Enter Subject*, Category* (Hardware/Software/Network/Access/Email/Other), Priority* (Low/Medium/High/Critical), Description*, Requested By*, Contact Number, Requested Through (Verbal/Telecom/Mail/Com Chat/Ticket), Department, Location, Assigned To.
+3. As the ticket progresses, update Status and add Resolution Notes.</p></article>
+<article class="sub" id="s12-reminders"><h3>Reminders</h3><p>Filter by All / Pending / Overdue / Done. Click <strong>+ Add Reminder</strong>: Title*, Notes, Remind Date*, Time, Priority, Ticket Reference, Assigned To.</p><div class="shots"><figure class="shot"><img src="docs/img/support-reminder.webp" alt="Reminders" width="1360" height="800" loading="lazy"><figcaption>Reminders</figcaption></figure></div></article>
+<article class="sub" id="s12-reports"><h3>Reports</h3><p>Tickets by Category, Tickets by Technician, and Performance Metrics — exportable.</p><div class="shots"><figure class="shot"><img src="docs/img/support-reports.webp" alt="Support reports" width="1360" height="800" loading="lazy"><figcaption>Support reports</figcaption></figure></div></article>
+</section>
+<section class="mod" id="s13" style="--mc:132,204,22"><header class="mh"><span class="mi">✅</span><div><h2>13. Task Management</h2></div></header>
+<div class="body"><p>Daily/weekly/monthly recurring and one-off task scheduling.</p>
+<figure class="shot"><img src="docs/img/task-dashboard.webp" alt="Task Management — overview" width="1360" height="800" loading="lazy"><figcaption>Task Management — overview</figcaption></figure>
+</div>
+<article class="sub" id="s13-task-scheduler"><h3>Task Scheduler</h3><p><strong>Create a task</strong>
+1. Click <strong>+ Schedule Task</strong> (or <strong>+ New Task</strong> from the Dashboard).
+2. Enter Task Title*, Task Type* (Daily/Weekly/Monthly), Priority, Due Date, Assigned To, Department, Description, Remarks.
+3. Choose a Repeat setting — No Repeat, Daily, Weekly, or Monthly. Selecting a repeating cadence reveals a Repeat Days picker to fine-tune which days it recurs on.</p><div class="shots"><figure class="shot"><img src="docs/img/task-dashboard.webp" alt="Task dashboard" width="1360" height="800" loading="lazy"><figcaption>Task dashboard</figcaption></figure><figure class="shot"><img src="docs/img/task-scheduler.webp" alt="Task scheduler" width="1360" height="800" loading="lazy"><figcaption>Task scheduler</figcaption></figure></div>
+<p><strong>Completing or rejecting a task</strong>
+1. Open the task and choose <strong>Mark as Done</strong> or <strong>Reject</strong>.
+2. Optionally add Remarks explaining the outcome, then confirm — this is a separate confirmation step from editing the task's other details.</p></article>
+<article class="sub" id="s13-daily-weekly-monthly-tasks"><h3>Daily / Weekly / Monthly Tasks</h3><p>These pages are the history of Done/Rejected tasks for each cadence, filterable by Done / Rejected / All.</p><div class="shots"><figure class="shot"><img src="docs/img/task-daily.webp" alt="Daily tasks" width="1360" height="800" loading="lazy"><figcaption>Daily tasks</figcaption></figure></div></article>
+<article class="sub" id="s13-pending-tasks"><h3>Pending Tasks</h3><p>All outstanding tasks across every cadence, filterable by type.</p><div class="shots"><figure class="shot"><img src="docs/img/task-pending.webp" alt="Pending tasks" width="1360" height="800" loading="lazy"><figcaption>Pending tasks</figcaption></figure></div></article>
+</section>
+<section class="mod" id="s14" style="--mc:148,163,184"><header class="mh"><span class="mi">🗄️</span><div><h2>14. Archive</h2></div></header>
+<div class="body"><p>End-of-life IT equipment tracking: items pending dismantling, retired tape drives, retired hard disks, and miscellaneous items.</p>
+<figure class="shot"><img src="docs/img/archive-dashboard.webp" alt="Archive — overview" width="1360" height="800" loading="lazy"><figcaption>Archive — overview</figcaption></figure>
+</div>
+<article class="sub" id="s14-dismantling-items"><h3>Dismantling Items</h3><p>Filter by Pending / In Progress / Completed / Disposed.</p><div class="shots"><figure class="shot"><img src="docs/img/archive-dashboard.webp" alt="Archive dashboard" width="1360" height="800" loading="lazy"><figcaption>Archive dashboard</figcaption></figure><figure class="shot"><img src="docs/img/archive-dismantling.webp" alt="Dismantling items" width="1360" height="800" loading="lazy"><figcaption>Dismantling items</figcaption></figure></div>
+<p><strong>Add an item</strong>
+1. Click <strong>+ Add Item</strong>.
+2. Enter Item Name*, Category (Hardware/Electronics/Networking/Furniture/Equipment/Other), Condition (Good/Fair/Poor/Scrap), Location, Assigned To, Dismantle Date, Status, Barcode, Serial Number, Asset Code, Manufacturer, Description, Reason for Dismantling, Notes.</p></article>
+<article class="sub" id="s14-tape-drive"><h3>Tape Drive</h3><p>Filter by Active / In Use / Stored / Damaged / Disposed. Click <strong>+ Add Tape Drive</strong>: Label*, Tape Type (LTO/LTO-5…9/DAT/DDS/DLT/Other), Capacity, Barcode, Serial Number, Asset Code, Manufacturer, Location, Assigned To, Condition, Status, Notes.</p><div class="shots"><figure class="shot"><img src="docs/img/archive-tape.webp" alt="Tape drives" width="1360" height="800" loading="lazy"><figcaption>Tape drives</figcaption></figure></div></article>
+<article class="sub" id="s14-hard-disk"><h3>Hard Disk</h3><p>Same status filters as Tape Drive. Click <strong>+ Add Hard Disk</strong>: Label*, Disk Type (HDD/SSD/NVMe/SAS/Other), Capacity, Interface (SATA/SAS/NVMe/IDE/USB/Other), Barcode, Serial Number, Asset Code, Manufacturer, Location, Assigned To, Condition, Status, Notes.</p><div class="shots"><figure class="shot"><img src="docs/img/archive-disk.webp" alt="Hard disks" width="1360" height="800" loading="lazy"><figcaption>Hard disks</figcaption></figure></div></article>
+<article class="sub" id="s14-misc-items"><h3>Misc Items</h3><p>Filter by Active / Archived and by Priority (High/Normal/Low). Click <strong>+ Add Item</strong>: Title*, Category (free text with suggestions), Priority, Status, Description.</p><div class="shots"><figure class="shot"><img src="docs/img/archive-misc.webp" alt="Misc items" width="1360" height="800" loading="lazy"><figcaption>Misc items</figcaption></figure></div>
+<blockquote>
+<p><strong>Note:</strong> Company card management (Card Dashboard / Card Purchase) is not part of Archive — it's found under Purchase Requests (<a href="#6-purchase-requests">Section 6</a>).</p>
+</blockquote></article>
+</section>
+<section class="mod" id="s15" style="--mc:244,63,94"><header class="mh"><span class="mi">🚀</span><div><h2>15. Projects</h2></div></header>
+<div class="body"><p>Plans and tracks IT projects from the idea stage through to completion, on a Kanban board.</p>
+<figure class="shot"><img src="docs/img/project-dashboard.webp" alt="Projects — overview" width="1360" height="800" loading="lazy"><figcaption>Projects — overview</figcaption></figure>
+</div>
+<article class="sub" id="s15-dashboard"><h3>Dashboard</h3><p>Counts of projects by status, upcoming due dates and recent project activity.</p><div class="shots"><figure class="shot"><img src="docs/img/project-dashboard.webp" alt="Projects dashboard" width="1360" height="800" loading="lazy"><figcaption>Projects dashboard</figcaption></figure></div></article>
+<article class="sub" id="s15-kanban-board"><h3>Kanban Board</h3><p>Three columns — <strong>On Paper</strong> (planned), <strong>On Going</strong> (in progress) and <strong>Completed</strong>. Each card shows the project reference (generated automatically, e.g. PRJ-20261205-001), name, client, priority, due date and owner. Use <strong>+ Add Follow Up</strong> on a card to log a progress note against that project.</p><div class="shots"><figure class="shot"><img src="docs/img/project-kanban.webp" alt="Kanban board" width="1360" height="800" loading="lazy"><figcaption>Kanban board</figcaption></figure></div>
+<p><strong>Add a project</strong>
+1. Click <strong>+ Add Project</strong>.
+2. Fill in: Name*, Description, Client, Department, Branch, Assigned To, Priority, Status, Start Date, Due Date, Budget, Notes.
+3. Save. The project appears in the column that matches its Status — change the status later to move it between columns.</p></article>
+<article class="sub" id="s15-on-paper-on-going-completed"><h3>On Paper / On Going / Completed</h3><p>The same projects as list views, one page per status, with search and the usual Edit / Delete buttons. The Export Center produces Excel (CSV) or PDF.</p><div class="shots"><figure class="shot"><img src="docs/img/project-ongoing.webp" alt="Projects in progress" width="1360" height="800" loading="lazy"><figcaption>Projects in progress</figcaption></figure></div></article>
+</section>
+<section class="mod" id="s16" style="--mc:96,125,175"><header class="mh"><span class="mi">🛡️</span><div><h2>16. Administration (Admin only)</h2></div></header>
+<div class="body"><p>Visible only to Administrator accounts. Controls user access, system-wide settings, and document branding.</p>
+</div>
+<article class="sub" id="s16-user-management"><h3>User Management</h3><p><strong>Add or edit a user</strong>
+1. Click <strong>+ Add User</strong> (or the edit icon on an existing user).
+2. <strong>Profile tab:</strong> Name*, Role*, Password (leave blank on edit to keep the current one), Email, Phone, Branch, Department, avatar Color, Account Status, and the Module Access checklist — tick every module this user should see.
+3. <strong>Permissions tab:</strong> for each module the user has access to, set View / Create / Edit / Delete / Export / Approve individually.
+4. Save.</p><div class="shots"><figure class="shot"><img src="docs/img/admin-users.webp" alt="User management" width="1360" height="800" loading="lazy"><figcaption>User management</figcaption></figure></div>
+<blockquote>
+<p><strong>Note:</strong> Deleting a user requires a separate, explicit confirmation — this action cannot be undone.</p>
+</blockquote></article>
+<article class="sub" id="s16-bulk-data-upload"><h3>Bulk Data Upload</h3><div class="shots"><figure class="shot"><img src="docs/img/admin-bulk.webp" alt="Bulk data upload" width="1360" height="800" loading="lazy"><figcaption>Bulk data upload</figcaption></figure></div><ol>
+<li>Choose the target module/entity from the dropdown (Inventory Items, Assets, Software Keys, SIM Cards, Work Orders, and many more).</li>
+<li>Click <strong>Download CSV Template</strong> to get the correct column layout.</li>
+<li>Fill in the template, then <strong>Select CSV File</strong> to upload it — the parsed rows are shown in a preview.</li>
+<li>Click <strong>Upload &amp; Process</strong> to import.</li>
+</ol></article>
+<article class="sub" id="s16-activity-log"><h3>Activity Log</h3><p>A searchable, filterable audit trail of actions across the system (filter by module or user), with summary KPI cards and CSV export.</p><div class="shots"><figure class="shot"><img src="docs/img/admin-log.webp" alt="Activity log" width="1360" height="800" loading="lazy"><figcaption>Activity log</figcaption></figure></div></article>
+<article class="sub" id="s16-dashboard-ui-manager"><h3>Dashboard UI Manager</h3><p>Controls which module cards appear on a given user's Master Dashboard and whether each tab is accessible. Select a user under <em>Configure for:</em>, adjust, then <strong>Save Changes</strong> — or use <strong>Copy From…</strong> to clone another user's configuration, or <strong>Reset to Defaults</strong>.</p><div class="shots"><figure class="shot"><img src="docs/img/admin-ui.webp" alt="Dashboard UI manager" width="1360" height="800" loading="lazy"><figcaption>Dashboard UI manager</figcaption></figure></div></article>
+<article class="sub" id="s16-crystal-report-designer"><h3>Crystal Report Designer</h3><p>Configures the branding used on generated PDF reports: upload a company logo (adjustable height), optionally enable a centre watermark (reuse the logo or upload a separate watermark image, with adjustable size/opacity). Use <strong>Preview PDF</strong> to check the result before <strong>Save Settings</strong>.</p><div class="shots"><figure class="shot"><img src="docs/img/admin-crystal.webp" alt="Crystal report designer" width="1360" height="800" loading="lazy"><figcaption>Crystal report designer</figcaption></figure></div></article>
+<article class="sub" id="s16-templates"><h3>Templates</h3><p>A tabbed designer covering the branding of seven printed document types:</p><div class="shots"><figure class="shot"><img src="docs/img/admin-templates.webp" alt="Document templates" width="1360" height="800" loading="lazy"><figcaption>Document templates</figcaption></figure></div>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Controls the printed look of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work Permit Template</td>
+<td>Work Permit documents (Section 8)</td>
+</tr>
+<tr>
+<td>Work Completion Certificate</td>
+<td>Completion certificates for work orders</td>
+</tr>
+<tr>
+<td>Asset Handover</td>
+<td>Asset Handover letters (Section 3)</td>
+</tr>
+<tr>
+<td>SIM Assign</td>
+<td>SIM assignment letters (Section 7)</td>
+</tr>
+<tr>
+<td>Monitor Devices</td>
+<td>Monitor Devices export list (Section 9)</td>
+</tr>
+<tr>
+<td>Card Purchase</td>
+<td>Card purchase documents (Section 6)</td>
+</tr>
+<tr>
+<td>Works Library</td>
+<td>Completed Work print-outs (Section 11)</td>
+</tr>
+</tbody>
+</table>
+<p>Each tab offers the same set of controls — company logo, watermark, header text/colour, footer text — with a live preview, a <strong>Preview PDF</strong> button for a sample print, and <strong>Save Settings</strong> / <strong>Reset</strong>.</p></article>
+<article class="sub" id="s16-logo-manager"><h3>Logo Manager</h3><p>Sets the single application-wide logo shown in the top-right corner of every page (distinct from the per-document Templates above). Choose File, review the live preview, then <strong>Save Logo</strong> (max 2MB) or <strong>Remove Current</strong>.</p><div class="shots"><figure class="shot"><img src="docs/img/admin-logo.webp" alt="Logo manager" width="1360" height="800" loading="lazy"><figcaption>Logo manager</figcaption></figure></div></article>
+<article class="sub" id="s16-backup-restore"><h3>Backup &amp; Restore</h3><p>One page for protecting the whole system's data — every module, users, permissions and settings.</p><div class="shots"><figure class="shot"><img src="docs/img/admin-backup.webp" alt="Backup &amp; Restore: periodic backup, header banner and verification" width="1360" height="1210" loading="lazy"><figcaption>Backup &amp; Restore: periodic backup, header banner and verification</figcaption></figure></div>
+<p><strong>Download Full Backup</strong> saves a complete snapshot to your computer in one click. <strong>Restore from Backup</strong> replaces <em>all</em> current data with the contents of a backup file — it cannot be undone, so verify the file first (see below).</p>
+<p><strong>Periodic Backup</strong> makes backups automatically on the server:
+1. Tick <strong>Enable periodic backup</strong>.
+2. Choose <strong>Run every</strong> (1 hour up to 7 days) and <strong>Keep last</strong> (how many backups to retain — older ones are deleted automatically).
+3. Click <strong>Save Schedule</strong>. The page shows when the next backup will run. <strong>Run Backup Now</strong> makes one immediately.</p>
+<p><strong>Backup Data Verification</strong> proves a backup is usable <em>before</em> you need it. Every automatic backup is checked as soon as it is created, and you can check any backup at any time with <strong>Verify</strong>. The check covers: file size and SHA-256 checksum, a readable archive, the essential tables present, a full read of every data block, and a table count compared with the live database. A recent backup &amp; verification log is shown below the list. Use <strong>Verify a backup file…</strong> to test a file you downloaded earlier, for example just before restoring it. Each saved backup can also be downloaded or deleted from the list.</p>
+<blockquote>
+<p><strong>Tip:</strong> automatic backups are stored on the same server as the application. Download a copy regularly and keep it somewhere else.</p>
+</blockquote></article>
+<article class="sub" id="s16-header-banner"><h3>Header Banner</h3><p>Shows a scrolling announcement across the top of every page for all users — useful for maintenance notices.
+1. Tick <strong>Show banner</strong> and type the message (up to 500 characters).
+2. Choose a <strong>Colour</strong> and <strong>Speed</strong>; the preview shows how it will look.
+3. Click <strong>Save Banner</strong>. To remove it, untick <strong>Show banner</strong> and save again.</p><div class="shots"><figure class="shot"><img src="docs/img/feature-banner.webp" alt="A banner scrolling across the top of the page" width="1360" height="200" loading="lazy"><figcaption>A banner scrolling across the top of the page</figcaption></figure></div>
+<p>The banner pauses while the mouse is over it.</p>
+<hr /></article>
+</section>
+<section class="mod" id="s17" style="--mc:94,234,212"><header class="mh"><span class="mi">✨</span><div><h2>17. Platform Features (everyone)</h2></div></header>
+<div class="body">
+</div>
+<article class="sub" id="s17-photos-files"><h3>Photos &amp; Files</h3><p>Attach photos and documents to <strong>Assets, Inventory items, Service Records, Quotations and Stock Requests</strong>. Open the record's Add / Edit window and scroll to the <strong>Photos &amp; Files</strong> box:
+1. Pick what the file is from the drop-down (for example <em>photo</em>, <em>before</em>, <em>after</em>, <em>invoice</em>, <em>delivery note</em>).
+2. Click <strong>Take photo</strong> (on a phone this opens the camera), <strong>Add files</strong>, or drag files onto the box.
+3. On a record you are still creating, files wait in the box and are uploaded when you click Save.</p><div class="shots"><figure class="shot"><img src="docs/img/feature-photos.webp" alt="Photos &amp; Files box in an Edit window" width="1360" height="800" loading="lazy"><figcaption>Photos &amp; Files box in an Edit window</figcaption></figure><figure class="shot"><img src="docs/img/feature-thumbs.webp" alt="Thumbnails and counts in the list" width="1360" height="800" loading="lazy"><figcaption>Thumbnails and counts in the list</figcaption></figure></div>
+<p>Photos are shrunk automatically. JPEG, PNG, WebP and PDF files are accepted, up to 6 MB each and 30 per record. Click a thumbnail to enlarge it (PDFs open in a new tab) and use the ✕ on a thumbnail to delete it. The Assets and Inventory lists show a small thumbnail and a paper-clip count beside each record, and the record's view window shows its gallery.</p></article>
+<article class="sub" id="s17-qr-labels"><h3>QR Labels</h3><p>Print a scannable label for an asset or inventory item. In the Add / Edit window click <strong>QR label</strong> for one record, or use <strong>QR Labels</strong> above the Assets or Inventory list to print labels for the rows currently shown (filter the list first; up to 200 at a time). Labels are 62 × 30 mm, three across. Scanning one with a phone camera opens that record in O.S.I.R.I.S (after login if needed).</p><div class="shots"><figure class="shot"><img src="docs/img/feature-qr.webp" alt="A printable QR label" width="900" height="360" loading="lazy"><figcaption>A printable QR label</figcaption></figure></div></article>
+<article class="sub" id="s17-light-dark-mode"><h3>Light / Dark Mode</h3><p>The sun / moon button at the top right switches between dark and light themes. Your choice is remembered on this browser, and the button is also on the login screen.</p><div class="shots"><figure class="shot"><img src="docs/img/feature-light.webp" alt="Light mode" width="1360" height="800" loading="lazy"><figcaption>Light mode</figcaption></figure></div></article>
+<article class="sub" id="s17-collapsing-the-menu"><h3>Collapsing the Menu</h3><p>The button to the left of the page title shrinks the side menu to icons only, to give tables more room. Hover over an icon to see its name. Your choice is remembered on this browser.</p><div class="shots"><figure class="shot"><img src="docs/img/feature-collapsed.webp" alt="Menu collapsed to icons" width="700" height="800" loading="lazy"><figcaption>Menu collapsed to icons</figcaption></figure></div></article>
+<article class="sub" id="s17-documentation"><h3>Documentation</h3><p>The book button next to the theme switch opens this documentation in a new tab.</p></article>
+<article class="sub" id="s17-about-o-s-i-r-i-s"><h3>About O.S.I.R.I.S</h3><p>Click the <strong>O.S.I.R.I.S</strong> title or the animated eye logo (login screen or any side menu) to see who created the application and a summary of every module.</p><div class="shots"><figure class="shot"><img src="docs/img/feature-about.webp" alt="About window" width="1360" height="800" loading="lazy"><figcaption>About window</figcaption></figure></div></article>
+</section>
+<section class="mod" id="appendix" style="--mc:148,163,184"><header class="mh"><span class="mi">🔁</span><div><h2>Appendix: Cross-Cutting Workflows</h2></div></header>
+<div class="body">
+</div>
+<article class="sub" id="appendix-status-fields-drive-list-placement"><h3>Status Fields Drive List Placement</h3><p>Many modules use a status dropdown as the mechanism that moves a record between different list pages, rather than a separate "move" action. Changing the status field is enough:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Status field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quotations</td>
+<td>PO Status</td>
+<td>Pending → Approved → Issued → Delivered / Cancelled</td>
+</tr>
+<tr>
+<td>Quotations</td>
+<td>Supplier Status</td>
+<td>Waiting / Not Send / Send / Rejected / Hold</td>
+</tr>
+<tr>
+<td>Purchase Requests</td>
+<td>Status</td>
+<td>Mail Req → Reminder → No Response / Response → Closed / Completed</td>
+</tr>
+<tr>
+<td>Telecom (SIM)</td>
+<td>Status</td>
+<td>Determines which of 5 SIM list pages a record appears on</td>
+</tr>
+<tr>
+<td>Work Management</td>
+<td>Current Status</td>
+<td>Running / Suspend / Closed — routes between the three list pages</td>
+</tr>
+<tr>
+<td>Task Management</td>
+<td>Status</td>
+<td>Pending / In Progress / Done / Rejected — with a dedicated confirm-with-remarks step</td>
+</tr>
+</tbody>
+</table></article>
+<article class="sub" id="appendix-multi-signatory-documents"><h3>Multi-Signatory Documents</h3><p>Asset Handover captures four named sign-off roles in a single form (Asset-in-Charge, Received By, Verify by Assistant Manager, Approved by IT Manager) and generates one PDF for physical or digital signature — there's no separate approval-routing screen to visit.</p></article>
+<article class="sub" id="appendix-auto-calculated-fields"><h3>Auto-Calculated Fields</h3><p>Several figures are computed automatically rather than entered by hand: Renewals urgency buckets (based on Due Date), Service Record SLA breach (SLA Hours vs. actual downtime), Card Purchase currency toggling (QAR/USD), and the "overdue" banners on Purchase Requests (&gt;2 days) and Quotations (&gt;3 days).</p></article>
+<article class="sub" id="appendix-fine-grained-permissions"><h3>Fine-Grained Permissions</h3><p>The View / Create / Edit / Delete / Export / Approve permission matrix (Administration → User Management → Permissions tab) is what ultimately governs which of the actions in this guide are available to you. If something described here doesn't appear on your screen, check with your Administrator before assuming it's missing from the system.</p></article>
+<article class="sub" id="appendix-centralized-document-branding"><h3>Centralized Document Branding</h3><p>You never need to add a logo or letterhead to an individual printed document yourself. Every printable output — permits, certificates, handover letters, SIM assignment letters, monitoring lists, card purchase documents, and Works Library exports — pulls its logo, watermark, and colour scheme from the templates configured once, centrally, under Administration → Templates.</p></article>
+</section>
+    <div class="empty" id="empty">No sections match your search.</div>
+  </main>
+</div>
+<button class="totop" id="top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="lb" role="dialog" aria-label="Enlarged screenshot"><img alt=""><div></div></div>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var root=document.documentElement;
+  var SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  function paint(){var l=root.getAttribute('data-theme')==='light',b=$('#theme');b.innerHTML=l?MOON:SUN;b.title=l?'Switch to dark mode':'Switch to light mode';b.setAttribute('aria-label',b.title)}
+  $('#theme').onclick=function(){if(root.getAttribute('data-theme')==='light')root.removeAttribute('data-theme');else root.setAttribute('data-theme','light');try{localStorage.setItem('osiris_theme',root.getAttribute('data-theme')==='light'?'light':'dark')}catch(e){}paint()};
+  paint();
+  $('#print').onclick=function(){window.print()};
+  $('#menu').onclick=function(){$('#toc').classList.toggle('show')};
+  $('#toc').addEventListener('click',function(e){if(e.target.closest('a'))$('#toc').classList.remove('show')});
+  $('#top').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+  addEventListener('scroll',function(){$('#top').style.display=scrollY>600?'flex':'none'},{passive:true});
+
+  /* lightbox */
+  var lb=$('#lb');
+  document.addEventListener('click',function(e){var im=e.target.closest('figure.shot img');if(im){$('img',lb).src=im.src;$('div',lb).textContent=im.alt+'  ·  click to close';lb.classList.add('on')}else if(lb.classList.contains('on'))lb.classList.remove('on')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');if(e.key==='/'&&document.activeElement!==$('#q')&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
+
+  /* current section highlight + expand its sub-list */
+  var mods=$$('section.mod'),items=$$('#toc li.tm');
+  function setCur(id){items.forEach(function(li){var on=li.querySelector('.tl').getAttribute('href')==='#'+id;li.classList.toggle('cur',on);if(on)li.classList.add('open')})}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-80px 0px -70% 0px'});mods.forEach(function(m){io.observe(m)})}
+  items.forEach(function(li){li.querySelector('.tl').addEventListener('click',function(){items.forEach(function(x){x.classList.remove('open')});li.classList.add('open')})});
+  var first=items[0];if(first)first.classList.add('open');
+
+  /* search */
+  var blocks=$$('section.mod').map(function(m){return {el:m,body:$('.body',m),subs:$$('article.sub',m),li:$('#toc a[href="#'+m.id+'"]').parentNode}});
+  blocks.forEach(function(b){b.body.dataset.t=b.body.textContent.toLowerCase();b.subs.forEach(function(s){s.dataset.t=s.textContent.toLowerCase()})});
+  function unmark(el){$$('mark',el).forEach(function(m){m.replaceWith(document.createTextNode(m.textContent))});el.normalize()}
+  function mark(el,q){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('figcaption,mark,script,style')?NodeFilter.FILTER_REJECT:n.nodeValue.toLowerCase().indexOf(q)>-1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),n,list=[];while(n=w.nextNode())list.push(n);list.slice(0,40).forEach(function(n){var i=n.nodeValue.toLowerCase().indexOf(q),r=n.splitText(i),a=r.splitText(q.length),m=document.createElement('mark');m.textContent=r.nodeValue;r.replaceWith(m)})}
+  var timer;$('#q').addEventListener('input',function(){clearTimeout(timer);var v=this.value.trim().toLowerCase();timer=setTimeout(function(){run(v)},120)});
+  function run(q){var any=false;blocks.forEach(function(b){unmark(b.el);var hitBody=!q||b.body.dataset.t.indexOf(q)>-1,hits=0;b.subs.forEach(function(s){var h=!q||s.dataset.t.indexOf(q)>-1;s.style.display=h?'':'none';if(h)hits++;if(q&&h)mark(s,q)});if(q&&hitBody)mark(b.body,q);var show=!q||hitBody||hits>0;b.el.style.display=show?'':'none';b.body.style.display=(!q||hitBody||hits===0)?'':'none';b.li.style.display=show?'':'none';if(show)any=true});$('#empty').style.display=any?'none':'block'}
+  /* open a hash target after load */
+  if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)setTimeout(function(){t.scrollIntoView()},100)}
+})();
+</script>
+</body>
+</html>

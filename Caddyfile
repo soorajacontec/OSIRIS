@@ -1,0 +1,7 @@
+# HTTPS front for Osiris. Set OSIRIS_HOST in .env to the hostname or IP users browse to
+# (default: localhost). Caddy issues a self-signed ("internal") certificate for it.
+# For a real domain, remove "tls internal" and Caddy will get a public certificate.
+{$OSIRIS_HOST:localhost}:443 {
+	tls internal
+	reverse_proxy app:3000
+}

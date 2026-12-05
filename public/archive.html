@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O.S.I.R.I.S &#8212; Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<script>try{if(localStorage.getItem("osiris_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+</head>
+<body>
+<div id="toasts"></div>
+<div id="app" style="display:flex">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="brand">O.S.I.R.I.S</div><div class="sub">OPERATIONS SUPPORT INCIDENT RESOLUTION INFORMATION SYSTEM</div></div>
+    <div id="nav-master-top" style="padding:8px 8px 0">
+      <div class="nav-item" id="nav-master-btn" data-p="master" data-m="master" style="background:rgba(255,255,255,.04);border-color:var(--dim);justify-content:center;gap:8px">
+        <span style="font-size:.9rem">&#127968;</span><span style="font-weight:700;font-size:.82rem">Master Dashboard</span>
+      </div>
+    </div>
+    <div id="nav-s" style="display:none">
+      <div class="nav-section">Osiris</div>
+      <div class="nav-item" data-p="dashboard" data-m="stock"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="inventory" data-m="stock"><span class="ico">&#128230;</span><span>Inventory</span><span class="nbadge" id="ab" style="display:none">!</span></div>
+      <div class="nav-item" data-p="movements" data-m="stock"><span class="ico">&#8597;&#65039;</span><span>Movements</span></div>
+      <div class="nav-item" data-p="requests" data-m="stock"><span class="ico">&#128203;</span><span>Requests</span><span class="nbadge" id="rb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="suppliers" data-m="stock"><span class="ico">&#127981;</span><span>Suppliers</span></div>
+      <div class="nav-item" data-p="reports" data-m="stock"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="stock"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-a" style="display:none">
+      <div class="nav-section">AssetCare</div>
+      <div class="nav-item" data-p="adash" data-m="asset"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="assets" data-m="asset"><span class="ico">&#128421;&#65039;</span><span>Assets</span></div>
+      <div class="nav-item" data-p="service" data-m="asset"><span class="ico">&#128295;</span><span>Service Records</span><span class="nbadge" id="sb" style="display:none">!</span></div>
+      <div class="nav-item" data-p="ahandover" data-m="asset"><span class="ico">&#128203;</span><span>Asset Handover</span></div>
+      <div class="nav-item" data-p="areturn" data-m="asset"><span class="ico">&#128229;</span><span>Asset Returned</span></div>
+      <div class="nav-item" data-p="areps" data-m="asset"><span class="ico">&#128200;</span><span>Asset Report</span></div>
+      <div class="nav-item" data-p="asvreps" data-m="asset"><span class="ico">&#128295;&#65039;</span><span>Service Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="asset"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-k" style="display:none">
+      <div class="nav-section">KeyVault</div>
+      <div class="nav-item" data-p="kdash" data-m="key"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="keys" data-m="key"><span class="ico">&#128273;</span><span>Software Keys</span></div>
+      <div class="nav-item" data-p="apps" data-m="key"><span class="ico">&#128230;</span><span>Software &amp; Apps</span></div>
+      <div class="nav-item" data-p="urlcred" data-m="key"><span class="ico">&#128279;</span><span>Url &amp; Cred</span></div>
+      <div class="nav-item" data-p="applicense" data-m="key"><span class="ico">&#128421;&#65039;</span><span>App License</span></div>
+      <div class="nav-item" data-p="export" data-m="key"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-q" style="display:none">
+      <div class="nav-section">Quotes</div>
+      <div class="nav-item" data-p="qdash" data-m="quote"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="quotes" data-m="quote"><span class="ico">&#128196;</span><span>All Quotes</span></div>
+      <div class="nav-item" data-p="qusers" data-m="quote"><span class="ico">&#128101;</span><span>Users</span></div>
+      <div class="nav-item" data-p="suppliers" data-m="quote"><span class="ico">&#127981;</span><span>Suppliers</span></div>
+      <div class="nav-item" data-p="export" data-m="quote"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-p" style="display:none">
+      <div class="nav-section">Purchase Requests</div>
+      <div class="nav-item" data-p="pdash" data-m="purchase"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="prlist" data-m="purchase"><span class="ico">&#128221;</span><span>All Requests</span></div>
+      <div class="nav-item" data-p="followcheck" data-m="purchase"><span class="ico">&#9989;</span><span>Follow &amp; Check</span><span class="nbadge" id="mfcb" style="display:none">0</span></div>
+      <div class="nav-section" style="color:#94a3b8;font-size:.65rem;padding:8px 12px 2px;opacity:.7">&#128179; Card Management</div>
+      <div class="nav-item" data-p="carddash" data-m="purchase"><span class="ico">&#128202;</span><span>Card Dashboard</span></div>
+      <div class="nav-item" data-p="cardpurchase" data-m="purchase"><span class="ico">&#128717;</span><span>Card Purchase</span></div>
+      <div class="nav-item" data-p="export" data-m="purchase"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-telecom" style="display:none">
+      <div class="nav-section" style="color:var(--cyan)">&#128225; Telecom</div>
+      <div class="nav-section" style="color:var(--cyan);font-size:.65rem;padding:4px 12px 2px;opacity:.7">SIM Management</div>
+      <div class="nav-item" data-p="simdash" data-m="telecom"><span class="ico">&#128202;</span><span>SIM Dashboard</span></div>
+      <div class="nav-item" data-p="simall" data-m="telecom"><span class="ico">&#128203;</span><span>All SIM Cards</span></div>
+      <div class="nav-item" data-p="simlist" data-m="telecom"><span class="ico">&#128241;</span><span>Active SIM Cards</span></div>
+      <div class="nav-item" data-p="simpark" data-m="telecom"><span class="ico">&#9208;&#65039;</span><span>Parking SIM</span></div>
+      <div class="nav-item" data-p="simterm" data-m="telecom"><span class="ico">&#10060;</span><span>Terminated SIM</span></div>
+      <div class="nav-item" data-p="simlost" data-m="telecom"><span class="ico">&#9888;&#65039;</span><span>Lost &amp; Duplicate</span></div>
+      <div class="nav-item" data-p="simassign" data-m="telecom"><span class="ico">&#128196;</span><span>SIM Assign</span></div>
+      <div class="nav-item" data-p="roaming" data-m="telecom"><span class="ico">&#127758;</span><span>Roaming Activation</span></div>
+      <div class="nav-section" style="color:#0ea5e9;font-size:.65rem;padding:8px 12px 2px;opacity:.7">Broadband Management</div>
+      <div class="nav-item" data-p="bbdash" data-m="telecom"><span class="ico">&#128202;</span><span>Broadband Dashboard</span></div>
+      <div class="nav-item" data-p="bblist" data-m="telecom"><span class="ico">&#128203;</span><span>All Connections</span></div>
+      <div class="nav-item" data-p="bbactive" data-m="telecom"><span class="ico">&#9989;</span><span>Active Connections</span></div>
+      <div class="nav-item" data-p="bbexp" data-m="telecom"><span class="ico">&#10060;</span><span>Terminated Con</span></div>
+      <div class="nav-item" data-p="bbupgrade" data-m="telecom"><span class="ico">&#11014;&#65039;</span><span>BB Upgradation</span></div>
+      <div class="nav-item" data-p="export" data-m="telecom"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-w" style="display:none">
+      <div class="nav-section" style="color:#fb923c">Work Management</div>
+      <div class="nav-item" data-p="wdash" data-m="work"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="wrunning" data-m="work"><span class="ico">&#9654;&#65039;</span><span>Running</span></div>
+      <div class="nav-item" data-p="wsuspend" data-m="work"><span class="ico">&#9208;&#65039;</span><span>Suspended</span></div>
+      <div class="nav-item" data-p="wclosed" data-m="work"><span class="ico">&#9989;</span><span>Closed</span></div>
+      <div class="nav-item" data-p="wpermits" data-m="work"><span class="ico">&#129434;</span><span>Work Permits</span></div>
+      <div class="nav-item" data-p="wrep" data-m="work"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="work"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-device" style="display:none">
+      <div class="nav-section" style="color:var(--accent)">Device Management</div>
+      <div class="nav-item" data-p="devdash" data-m="device"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="devlist" data-m="device"><span class="ico">&#128187;</span><span>All Devices</span></div>
+      <div class="nav-item" data-p="devmarked" data-m="device"><span class="ico">&#128421;&#65039;</span><span>Monitor Devices</span></div>
+      <div class="nav-item" data-p="devreps" data-m="device"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="device"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-renewals" style="display:none">
+      <div class="nav-section" style="color:#f43f5e">Renewals</div>
+      <div class="nav-item" data-p="rendash" data-m="renewals"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="renpending" data-m="renewals"><span class="ico">&#9203;</span><span>Pending</span></div>
+      <div class="nav-item" data-p="rennotrenew" data-m="renewals"><span class="ico">&#128683;</span><span>Not Renewing</span></div>
+      <div class="nav-item" data-p="renall" data-m="renewals"><span class="ico">&#128203;</span><span>All Renewals</span></div>
+      <div class="nav-item" data-p="export" data-m="renewals"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-support" style="display:none">
+      <div class="nav-section" style="color:#14b8a6">Technical Support</div>
+      <div class="nav-item" data-p="supdash" data-m="support"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="suptickets" data-m="support"><span class="ico">&#127915;</span><span>Support Tickets</span></div>
+      <div class="nav-item" data-p="supreps" data-m="support"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="support"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-task" style="display:none">
+      <div class="nav-section" style="color:#8b5cf6">Task Management</div>
+      <div class="nav-item" data-p="taskdash" data-m="task"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="taskscheduler" data-m="task"><span class="ico">&#128292;&#65039;</span><span>Task Scheduler</span></div>
+      <div class="nav-item" data-p="taskdaily" data-m="task"><span class="ico">&#128197;</span><span>Daily Tasks</span></div>
+      <div class="nav-item" data-p="taskweekly" data-m="task"><span class="ico">&#128467;&#65039;</span><span>Weekly Tasks</span></div>
+      <div class="nav-item" data-p="taskmonthly" data-m="task"><span class="ico">&#128198;</span><span>Monthly Tasks</span></div>
+      <div class="nav-item" data-p="taskpending" data-m="task"><span class="ico">&#9203;</span><span>Pending Tasks</span></div>
+      <div class="nav-item" data-p="export" data-m="task"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-arch">
+      <div class="nav-section" style="color:#86efac">&#128452; Archive</div>
+      <div class="nav-item" data-p="archdash" data-m="archive"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="dismantling" data-m="archive"><span class="ico">&#128295;</span><span>Dismantling Items</span></div>
+      <div class="nav-item" data-p="tapedrive" data-m="archive"><span class="ico">&#128252;</span><span>Tape Drive</span></div>
+      <div class="nav-item" data-p="harddisk" data-m="archive"><span class="ico">&#128189;</span><span>Hard Disk</span></div>
+      <div class="nav-item" data-p="misclist" data-m="archive"><span class="ico">&#128194;</span><span>Misc Items</span></div>
+      <div class="nav-item" data-p="export" data-m="archive"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-project" style="display:none">
+      <div class="nav-section" style="color:#7dd3fc">&#128640; Projects</div>
+      <div class="nav-item" data-p="projdash" data-m="project"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="projkanban" data-m="project"><span class="ico">&#128203;</span><span>Kanban Board</span></div>
+      <div class="nav-item" data-p="projpaper" data-m="project"><span class="ico">&#128221;</span><span>On Paper</span></div>
+      <div class="nav-item" data-p="projongoing" data-m="project"><span class="ico">&#128260;</span><span>On Going</span></div>
+      <div class="nav-item" data-p="projcompleted" data-m="project"><span class="ico">&#9989;</span><span>Completed</span></div>
+      <div class="nav-item" data-p="export" data-m="project"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-admin" style="display:none">
+      <div class="nav-section" style="color:var(--red)">Administration</div>
+      <div class="nav-item" data-p="admin" data-m="admin"><span class="ico">&#128101;</span><span>User Management</span></div>
+      <div class="nav-item" data-p="adminbulk" data-m="admin"><span class="ico">&#11014;&#65039;</span><span>Bulk Data Upload</span></div>
+      <div class="nav-item" id="nav-adminlog-item" data-p="adminlog" data-m="admin"><span class="ico">&#128220;</span><span>Activity Log</span></div>
+      <div class="nav-item" data-p="adminui" data-m="admin"><span class="ico">&#127899;&#65039;</span><span>Dashboard UI</span></div>
+      <div class="nav-item" data-p="admincrystal" data-m="admin"><span class="ico">&#128202;</span><span>Crystal Report</span></div>
+      <div class="nav-item" data-p="admintemplate" data-m="admin"><span class="ico">&#129513;</span><span>Templates</span></div>
+      <div class="nav-item" data-p="admintweaks" data-m="admin"><span class="ico">&#127912;</span><span>Logo Man</span></div>
+      <div class="nav-item" data-p="adminbackup" data-m="admin"><span class="ico">&#9729;&#65039;</span><span>Backup &amp; Restore</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-pill" onclick="logout()">
+        <div class="uavatar" id="sba"></div>
+        <div style="flex:1;min-width:0"><div class="uname" id="sbn"></div><div class="urole" id="sbr"></div></div>
+        <div class="online-dot"></div>
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1 id="pt">Archive Dashboard</h1>
+      <div class="module-tab icon-only">
+        <button class="module-btn stock" id="tab-s" data-label="Osiris" title="Osiris" onclick="switchModule('stock')">📦 <span class="label">Osiris</span></button>
+        <button class="module-btn asset" id="tab-a" data-label="AssetCare" title="AssetCare" onclick="switchModule('asset')">🖥️ <span class="label">AssetCare</span></button>
+        <button class="module-btn key" id="tab-k" data-label="KeyVault" title="KeyVault" onclick="switchModule('key')">🔑 <span class="label">KeyVault</span></button>
+        <button class="module-btn quote" id="tab-q" data-label="Quotes" title="Quotes" onclick="switchModule('quote')">🧾 <span class="label">Quotes</span></button>
+        <button class="module-btn purchase" id="tab-p" data-label="Purchase" title="Purchase" onclick="switchModule('purchase')">🛒 <span class="label">Purchase</span></button>
+        <button class="module-btn telecom" id="tab-telecom" data-label="Telecom" title="Telecom" onclick="switchModule('telecom')">📡 <span class="label">Telecom</span></button>
+        <button class="module-btn work" id="tab-w" data-label="Work Mgmt" title="Work Mgmt" onclick="switchModule('work')">🛠️ <span class="label">Work Mgmt</span></button>
+        <button class="module-btn device" id="tab-device" data-label="Devices" title="Devices" onclick="switchModule('device')">💻 <span class="label">Devices</span></button>
+        <button class="module-btn renewals" id="tab-renewals" data-label="Renewals" title="Renewals" onclick="switchModule('renewals')">🗓️ <span class="label">Renewals</span></button>
+        <button class="module-btn library" id="tab-library" data-label="Info Library" title="Info Library" onclick="switchModule('library')">📚 <span class="label">Info Library</span></button>
+        <button class="module-btn support" id="tab-sup" data-label="Technical Support" title="Technical Support" onclick="switchModule('support')">🎧 <span class="label">Technical Support</span></button>
+        <button class="module-btn task" id="tab-task" data-label="Task Mgmt" title="Task Mgmt" onclick="switchModule('task')">✅ <span class="label">Task Mgmt</span></button>
+        <button class="module-btn archive" id="tab-arch" data-label="Archive" title="Archive" onclick="switchModule('archive')">🗄️ <span class="label">Archive</span></button>
+        <button class="module-btn project" id="tab-project" data-label="Projects" title="Projects" onclick="switchModule('project')">🚀 <span class="label">Projects</span></button>
+      </div>
+      <div id="topbar-logo" style="display:none;flex-shrink:0;max-width:180px;height:44px;align-items:center;justify-content:center;overflow:hidden;padding:2px 6px;background:var(--surface);border-radius:6px">
+        <img id="topbar-logo-img" src="" alt="Logo" style="max-height:40px;max-width:172px;width:auto;height:auto;object-fit:contain;display:block">
+      </div>
+    </div>
+    <div class="content">
+
+      <!-- ARCHIVE DASHBOARD -->
+      <div class="page active" id="page-archdash">
+        <div class="kpi-grid" id="arch-kg"></div>
+        <div class="dg" style="margin-top:20px">
+          <div>
+            <div class="sh"><h2>&#128295; Recent Dismantling Items</h2><button class="btn bs ml" style="background:#16a34a;color:#fff;border:none" onclick="navTo('dismantling','archive')">View All &#8594;</button></div>
+            <div class="tw"><table><thead><tr><th>Item Name</th><th>Category</th><th>Condition</th><th>Status</th><th>Dismantling Date</th><th>Added By</th></tr></thead><tbody id="arch-recent-tb"></tbody></table></div>
+          </div>
+          <div>
+            <div class="sh"><h2>By Status</h2></div>
+            <div id="arch-stat-tiles" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px"></div>
+            <div style="margin-top:15px">
+              <div class="sh"><h2>By Category</h2></div>
+              <div class="tw"><table><thead><tr><th>Category</th><th>Count</th></tr></thead><tbody id="arch-cat-tb"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--border)">
+          <div class="sh" style="margin-bottom:12px"><button class="btn bs ml" style="background:#64748b;color:#fff;border:none" onclick="navTo('misclist','archive')">&#128194; View Misc Items &#8594;</button></div>
+          <div class="kpi-grid" id="misc-kg"></div>
+          <div class="dg" style="margin-top:16px">
+            <div>
+              <div class="sh"><h2>Recent Items</h2></div>
+              <div class="tw"><table><thead><tr><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Added By</th><th>Date</th></tr></thead><tbody id="misc-recent-tb"></tbody></table></div>
+            </div>
+            <div>
+              <div class="sh"><h2>By Category</h2></div>
+              <div class="tw"><table><thead><tr><th>Category</th><th>Count</th></tr></thead><tbody id="misc-cat-tb"></tbody></table></div>
+              <div style="margin-top:15px">
+                <div class="sh"><h2>By Priority</h2></div>
+                <div class="tw"><table><thead><tr><th>Priority</th><th>Count</th></tr></thead><tbody id="misc-pri-tb"></tbody></table></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISMANTLING ITEMS -->
+      <div class="page" id="page-dismantling">
+        <div class="fr" id="dis-status-filters">
+          <span class="chip cs" data-dis-stat="all">All</span>
+          <span class="chip" data-dis-stat="Pending">&#9203; Pending</span>
+          <span class="chip" data-dis-stat="In Progress">&#9654;&#65039; In Progress</span>
+          <span class="chip" data-dis-stat="Completed">&#9989; Completed</span>
+          <span class="chip" data-dis-stat="Disposed">&#128465; Disposed</span>
+        </div>
+        <div class="sh">
+          <h2>&#128295; Dismantling Items</h2>
+          <span class="tag" id="dis-count">0</span>
+          <div class="ml" style="display:flex;gap:7px">
+            <input class="local-search" id="dis-search" placeholder="&#128269; Search&#8230;" oninput="rDismantling()" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px">
+            <button class="btn bs" style="background:#16a34a;color:#fff;border:none" onclick="openAddDismantling()">+ Add Item</button>
+          </div>
+        </div>
+        <div class="tw"><table><thead><tr><th>Item Name</th><th>Category</th><th>Barcode</th><th>Serial No</th><th>Asset Code</th><th>Manufacturer</th><th>Condition</th><th>Location</th><th>Assigned To</th><th>Dismantle Date</th><th>Status</th><th>Added By</th><th>Actions</th></tr></thead><tbody id="dis-tb"></tbody></table></div>
+      </div>
+
+      <!-- TAPE DRIVE -->
+      <div class="page" id="page-tapedrive">
+        <div class="fr" id="td-status-filters">
+          <span class="chip cs" data-td-stat="all">All</span>
+          <span class="chip" data-td-stat="Active">&#9989; Active</span>
+          <span class="chip" data-td-stat="In Use">&#9654;&#65039; In Use</span>
+          <span class="chip" data-td-stat="Stored">&#128230; Stored</span>
+          <span class="chip" data-td-stat="Damaged">&#9888;&#65039; Damaged</span>
+          <span class="chip" data-td-stat="Disposed">&#128465; Disposed</span>
+        </div>
+        <div class="sh">
+          <h2>&#128252; Tape Drive</h2>
+          <span class="tag" id="td-count">0</span>
+          <div class="ml" style="display:flex;gap:7px">
+            <input class="local-search" id="td-search" placeholder="&#128269; Search&#8230;" oninput="rTapeDrive()" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px">
+            <button class="btn bs" style="background:#16a34a;color:#fff;border:none" onclick="openAddTapeDrive()">+ Add Tape Drive</button>
+          </div>
+        </div>
+        <div class="tw"><table><thead><tr><th>Label</th><th>Type</th><th>Capacity</th><th>Barcode</th><th>Serial No</th><th>Asset Code</th><th>Manufacturer</th><th>Location</th><th>Assigned To</th><th>Condition</th><th>Status</th><th>Added By</th><th>Actions</th></tr></thead><tbody id="td-tb"></tbody></table></div>
+      </div>
+
+      <!-- HARD DISK -->
+      <div class="page" id="page-harddisk">
+        <div class="fr" id="hd-status-filters">
+          <span class="chip cs" data-hd-stat="all">All</span>
+          <span class="chip" data-hd-stat="Active">&#9989; Active</span>
+          <span class="chip" data-hd-stat="In Use">&#9654;&#65039; In Use</span>
+          <span class="chip" data-hd-stat="Stored">&#128230; Stored</span>
+          <span class="chip" data-hd-stat="Damaged">&#9888;&#65039; Damaged</span>
+          <span class="chip" data-hd-stat="Disposed">&#128465; Disposed</span>
+        </div>
+        <div class="sh">
+          <h2>&#128189; Hard Disk</h2>
+          <span class="tag" id="hd-count">0</span>
+          <div class="ml" style="display:flex;gap:7px">
+            <input class="local-search" id="hd-search" placeholder="&#128269; Search&#8230;" oninput="rHardDisk()" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px">
+            <button class="btn bs" style="background:#16a34a;color:#fff;border:none" onclick="openAddHardDisk()">+ Add Hard Disk</button>
+          </div>
+        </div>
+        <div class="tw"><table><thead><tr><th>Label</th><th>Type</th><th>Capacity</th><th>Interface</th><th>Barcode</th><th>Serial No</th><th>Asset Code</th><th>Manufacturer</th><th>Location</th><th>Assigned To</th><th>Condition</th><th>Status</th><th>Added By</th><th>Actions</th></tr></thead><tbody id="hd-tb"></tbody></table></div>
+      </div>
+
+      <!-- MISC ALL ITEMS -->
+      <div class="page" id="page-misclist">
+        <div class="fr" id="misc-status-filters">
+          <span class="chip cs" data-misc-stat="all">All Status</span>
+          <span class="chip" data-misc-stat="active">&#9989; Active</span>
+          <span class="chip" data-misc-stat="archived">&#128193; Archived</span>
+        </div>
+        <div class="sh">
+          <h2>Misc Items</h2>
+          <span class="tag" id="misc-count">0</span>
+          <div class="ml" style="display:flex;gap:7px">
+            <select id="misc-pri-filter" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none" onchange="rMiscList()">
+              <option value="all">All Priorities</option>
+              <option value="high">&#128308; High</option>
+              <option value="normal">&#128993; Normal</option>
+              <option value="low">&#128994; Low</option>
+            </select>
+            <input class="local-search" id="misc-search" placeholder="&#128269; Search&#8230;" oninput="rMiscList()" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px">
+            <button class="btn bs" style="background:#64748b;color:#fff;border:none" onclick="openAddMisc()">+ Add Item</button>
+          </div>
+        </div>
+        <div class="tw"><table><thead><tr><th>Title</th><th>Category</th><th>Description</th><th>Priority</th><th>Status</th><th>Added By</th><th>Date</th><th>Actions</th></tr></thead><tbody id="misc-tb"></tbody></table></div>
+      </div>
+
+      <!-- EXPORT CENTER -->
+      <div class="page" id="page-export">
+        <div class="sh"><h2>&#128228; Export Center <span id="exp-mod-name" style="color:#86efac">Archive</span></h2><div class="ml" style="display:flex;gap:7px"><button class="btn bp" onclick="triggerCustomExport('csv')">&#128202; Export Excel</button><button class="btn bt" onclick="triggerCustomExport('pdf')">&#128424; Export PDF</button></div></div>
+        <div style="display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:15px">
+          <div id="exp-config-panel" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;height:fit-content">
+            <div class="sh" style="margin-bottom:15px"><h2>Configuration</h2></div>
+            <div id="exp-sub-selector"></div>
+            <div class="fgrp" style="margin-bottom:15px">
+              <label>Export Scope</label>
+              <select id="exp-scope" onchange="rExportPage()">
+                <option value="all">Export All Records</option>
+                <option value="filtered">Filtered Records Only</option>
+                <option value="selected">Selected Records (0)</option>
+              </select>
+            </div>
+            <div class="fgrp" style="margin-bottom:15px">
+              <label>Search / Filter</label>
+              <input class="local-search" placeholder="Type to filter records…" oninput="rExportPage()">
+            </div>
+            <div class="sh" style="margin-top:20px;margin-bottom:10px"><h2>Select Columns</h2></div>
+            <div id="exp-cols" style="display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto;padding-right:5px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:15px">
+            <div class="sh"><h2>Preview <span style="font-weight:400;font-size:.72rem;color:var(--muted)">(Top 50 records)</span></h2></div>
+            <div class="tw" style="max-height:600px"><table id="exp-preview-tb"></table></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ADD / EDIT DISMANTLING ITEM MODAL -->
+<div id="m-dis" class="mo">
+  <div class="md lg">
+    <div class="mh"><h3 id="dis-modal-title">Add Dismantling Item</h3><button class="mc" onclick="cM('m-dis')">&#10005;</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fgrp" style="grid-column:1/-1"><label>Item Name *</label><input id="dis-name" placeholder="Name of item/equipment" maxlength="200"></div>
+        <div class="fgrp"><label>Category</label>
+          <select id="dis-cat">
+            <option value="Hardware">Hardware</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Networking">Networking</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Equipment">Equipment</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="fgrp"><label>Condition</label>
+          <select id="dis-cond">
+            <option value="Good">Good</option>
+            <option value="Fair" selected>Fair</option>
+            <option value="Poor">Poor</option>
+            <option value="Scrap">Scrap</option>
+          </select>
+        </div>
+        <div class="fgrp"><label>Location</label><input id="dis-loc" placeholder="e.g. Server Room, Floor 2" maxlength="150"></div>
+        <div class="fgrp"><label>Assigned To</label><input id="dis-asgn" placeholder="Person responsible" maxlength="150"></div>
+        <div class="fgrp"><label>Dismantle Date</label><input id="dis-ddate" type="date"></div>
+        <div class="fgrp"><label>Status</label>
+          <select id="dis-status">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Disposed">Disposed</option>
+          </select>
+        </div>
+        <div class="fgrp"><label>Barcode</label><input id="dis-barcode" placeholder="e.g. 0012345678" maxlength="100"></div>
+        <div class="fgrp"><label>Serial Number</label><input id="dis-serial" placeholder="e.g. SN-XXXX-XXXX" maxlength="150"></div>
+        <div class="fgrp"><label>Asset Code</label><input id="dis-assetcode" placeholder="e.g. AST-00123" maxlength="100"></div>
+        <div class="fgrp"><label>Manufacturer (MFD)</label><input id="dis-mfd" placeholder="e.g. HP, Dell, Cisco" maxlength="150"></div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Description</label><textarea id="dis-desc" rows="2" placeholder="Brief description of the item"></textarea></div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Reason for Dismantling</label><textarea id="dis-reason" rows="2" placeholder="Why is this item being dismantled?"></textarea></div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Notes</label><textarea id="dis-notes" rows="2" placeholder="Additional notes or remarks"></textarea></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn bg" onclick="cM('m-dis')">Cancel</button><button class="btn bt" onclick="saveDismantling()">Save</button></div>
+  </div>
+</div>
+
+<!-- ADD / EDIT HARD DISK MODAL -->
+<div id="m-hd" class="mo">
+  <div class="md lg">
+    <div class="mh"><h3 id="hd-modal-title">Add Hard Disk</h3><button class="mc" onclick="cM('m-hd')">&#10005;</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fgrp" style="grid-column:1/-1"><label>Label *</label><input id="hd-label" placeholder="e.g. HDD-001, SSD-Server-A" maxlength="200"></div>
+        <div class="fgrp"><label>Disk Type</label>
+          <select id="hd-dtype">
+            <option value="HDD">HDD</option>
+            <option value="SSD">SSD</option>
+            <option value="NVMe">NVMe</option>
+            <option value="SAS">SAS</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="fgrp"><label>Capacity</label><input id="hd-cap" placeholder="e.g. 1TB, 500GB, 256GB" maxlength="50"></div>
+        <div class="fgrp"><label>Interface</label>
+          <select id="hd-iface">
+            <option value="SATA">SATA</option>
+            <option value="SAS">SAS</option>
+            <option value="NVMe">NVMe</option>
+            <option value="IDE">IDE</option>
+            <option value="USB">USB</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="fgrp"><label>Barcode</label><input id="hd-barcode" placeholder="Barcode value" maxlength="100"></div>
+        <div class="fgrp"><label>Serial Number</label><input id="hd-serial" placeholder="e.g. SN-XXXX-XXXX" maxlength="150"></div>
+        <div class="fgrp"><label>Asset Code</label><input id="hd-assetcode" placeholder="e.g. AST-00123" maxlength="100"></div>
+        <div class="fgrp"><label>Manufacturer</label><input id="hd-mfr" placeholder="e.g. Seagate, WD, Samsung" maxlength="150"></div>
+        <div class="fgrp"><label>Location</label><input id="hd-loc" placeholder="e.g. Server Room, Rack-B" maxlength="150"></div>
+        <div class="fgrp"><label>Assigned To</label><input id="hd-asgn" placeholder="Person responsible" maxlength="150"></div>
+        <div class="fgrp"><label>Condition</label>
+          <select id="hd-cond">
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+            <option value="Poor">Poor</option>
+            <option value="Scrap">Scrap</option>
+          </select>
+        </div>
+        <div class="fgrp"><label>Status</label>
+          <select id="hd-status">
+            <option value="Active">Active</option>
+            <option value="In Use">In Use</option>
+            <option value="Stored">Stored</option>
+            <option value="Damaged">Damaged</option>
+            <option value="Disposed">Disposed</option>
+          </select>
+        </div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Notes</label><textarea id="hd-notes" rows="2" placeholder="Additional notes or remarks"></textarea></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn bg" onclick="cM('m-hd')">Cancel</button><button class="btn bt" onclick="saveHardDisk()">Save</button></div>
+  </div>
+</div>
+
+<!-- ADD / EDIT TAPE DRIVE MODAL -->
+<div id="m-td" class="mo">
+  <div class="md lg">
+    <div class="mh"><h3 id="td-modal-title">Add Tape Drive</h3><button class="mc" onclick="cM('m-td')">&#10005;</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fgrp" style="grid-column:1/-1"><label>Label *</label><input id="td-label" placeholder="e.g. TAPE-001, Backup-Drive-A" maxlength="200"></div>
+        <div class="fgrp"><label>Tape Type</label>
+          <select id="td-type">
+            <option value="LTO">LTO</option>
+            <option value="LTO-5">LTO-5</option>
+            <option value="LTO-6">LTO-6</option>
+            <option value="LTO-7">LTO-7</option>
+            <option value="LTO-8">LTO-8</option>
+            <option value="LTO-9">LTO-9</option>
+            <option value="DAT">DAT</option>
+            <option value="DDS">DDS</option>
+            <option value="DLT">DLT</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="fgrp"><label>Capacity</label><input id="td-cap" placeholder="e.g. 2.5TB, 800GB" maxlength="50"></div>
+        <div class="fgrp"><label>Barcode</label><input id="td-barcode" placeholder="Barcode value" maxlength="100"></div>
+        <div class="fgrp"><label>Serial Number</label><input id="td-serial" placeholder="e.g. SN-XXXX-XXXX" maxlength="150"></div>
+        <div class="fgrp"><label>Asset Code</label><input id="td-assetcode" placeholder="e.g. AST-00123" maxlength="100"></div>
+        <div class="fgrp"><label>Manufacturer</label><input id="td-mfr" placeholder="e.g. HP, IBM, Quantum" maxlength="150"></div>
+        <div class="fgrp"><label>Location</label><input id="td-loc" placeholder="e.g. Server Room, Rack-A" maxlength="150"></div>
+        <div class="fgrp"><label>Assigned To</label><input id="td-asgn" placeholder="Person responsible" maxlength="150"></div>
+        <div class="fgrp"><label>Condition</label>
+          <select id="td-cond">
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+            <option value="Poor">Poor</option>
+            <option value="Scrap">Scrap</option>
+          </select>
+        </div>
+        <div class="fgrp"><label>Status</label>
+          <select id="td-status">
+            <option value="Active">Active</option>
+            <option value="In Use">In Use</option>
+            <option value="Stored">Stored</option>
+            <option value="Damaged">Damaged</option>
+            <option value="Disposed">Disposed</option>
+          </select>
+        </div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Notes</label><textarea id="td-notes" rows="2" placeholder="Additional notes or remarks"></textarea></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn bg" onclick="cM('m-td')">Cancel</button><button class="btn bt" onclick="saveTapeDrive()">Save</button></div>
+  </div>
+</div>
+
+<!-- ADD / EDIT MISC ITEM MODAL -->
+<div id="m-misc" class="mo">
+  <div class="md">
+    <div class="mh"><h3 id="misc-modal-title">Add Misc Item</h3><button class="mc" onclick="cM('m-misc')">&#10005;</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fgrp" style="grid-column:1/-1"><label>Title *</label><input id="misc-title" placeholder="Item title" maxlength="200"></div>
+        <div class="fgrp" style="grid-column:1/-1"><label>Category</label><input id="misc-cat" placeholder="e.g. General, Note, Reminder" list="misc-cat-list" maxlength="100"><datalist id="misc-cat-list"></datalist></div>
+        <div class="fgrp"><label>Priority</label><select id="misc-pri-sel"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></div>
+        <div class="fgrp"><label>Status</label><select id="misc-status-sel"><option value="active">Active</option><option value="archived">Archived</option></select></div>
+      </div>
+      <div class="fgrp" style="margin-top:10px"><label>Description</label><textarea id="misc-desc" placeholder="Optional description or notes"></textarea></div>
+    </div>
+    <div class="mf"><button class="btn bg" onclick="cM('m-misc')">Cancel</button><button class="btn bt" onclick="saveMisc()">Save</button></div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="attachments.js"></script>
+<script src="banner.js"></script>
+<script src="about.js"></script>
+<script src="sidebar.js"></script>
+<script src="theme.js"></script>
+<script>
+let disStatFilter = 'all';
+let tdStatFilter  = 'all';
+let hdStatFilter  = 'all';
+let miscStatFilter = 'all';
+let eDisId = null;
+let eTdId  = null;
+let eHdId  = null;
+let eMiscId = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  initPage('archive', 'arch', 'archdash');
+  document.querySelectorAll('[data-hd-stat]').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('[data-hd-stat]').forEach(x => x.classList.remove('cs'));
+      el.classList.add('cs');
+      hdStatFilter = el.dataset.hdStat;
+      rHardDisk();
+    });
+  });
+  document.querySelectorAll('[data-td-stat]').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('[data-td-stat]').forEach(x => x.classList.remove('cs'));
+      el.classList.add('cs');
+      tdStatFilter = el.dataset.tdStat;
+      rTapeDrive();
+    });
+  });
+  document.querySelectorAll('[data-dis-stat]').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('[data-dis-stat]').forEach(x => x.classList.remove('cs'));
+      el.classList.add('cs');
+      disStatFilter = el.dataset.disStat;
+      rDismantling();
+    });
+  });
+  document.querySelectorAll('[data-misc-stat]').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('[data-misc-stat]').forEach(x => x.classList.remove('cs'));
+      el.classList.add('cs');
+      miscStatFilter = el.dataset.miscStat;
+      rMiscList();
+    });
+  });
+  loadAll().then(() => render());
+});
+
+function render() {
+  if (cp === 'export') {
+    if (cm !== _expMod) { expCols = new Set(); _expMod = cm; }
+    rExportPage();
+  } else {
+    rArchDash();
+    rDismantling();
+    rTapeDrive();
+    rHardDisk();
+    rMiscList();
+  }
+  updBadges();
+  applyPermUI();
+}
+
+// ── Status/Condition helpers ──────────────────────────────────
+function disCondTag(c) {
+  return c === 'Good'  ? '<span class="badge bok">&#9989; Good</span>'
+    : c === 'Poor'     ? '<span class="badge blow">&#128997; Poor</span>'
+    : c === 'Scrap'    ? '<span class="badge bout">&#128465; Scrap</span>'
+    : '<span class="badge binfo">&#9898; Fair</span>';
+}
+function disStatTag(s) {
+  return s === 'Pending'     ? '<span class="badge blow">&#9203; Pending</span>'
+    : s === 'In Progress'    ? '<span class="badge binfo">&#9654;&#65039; In Progress</span>'
+    : s === 'Completed'      ? '<span class="badge bok">&#9989; Completed</span>'
+    : '<span class="badge bdim">&#128465; Disposed</span>';
+}
+
+// ── Archive Dashboard ─────────────────────────────────────────
+function rArchDash() {
+  const items = db.dismantlingItems || [];
+  const pending   = items.filter(i => i.status === 'Pending').length;
+  const inprog    = items.filter(i => i.status === 'In Progress').length;
+  const completed = items.filter(i => i.status === 'Completed').length;
+  const disposed  = items.filter(i => i.status === 'Disposed').length;
+
+  const kg = document.getElementById('arch-kg');
+  if (kg) kg.innerHTML = [
+    { val: items.length, lbl: 'Total Items',  color: '#86efac', ico: '&#128452;' },
+    { val: pending,      lbl: 'Pending',       color: '#f59e0b', ico: '&#9203;' },
+    { val: inprog,       lbl: 'In Progress',   color: '#3b82f6', ico: '&#9654;&#65039;' },
+    { val: completed,    lbl: 'Completed',      color: '#22c55e', ico: '&#9989;' },
+    { val: disposed,     lbl: 'Disposed',       color: '#64748b', ico: '&#128465;' },
+  ].map(k => `<div class="kc"><div class="kico">${k.ico}</div><div class="kv" style="color:${k.color}">${k.val}</div><div class="kl">${k.lbl}</div></div>`).join('');
+
+  const recent = [...items].sort((a, b) => b.ca - a.ca).slice(0, 10);
+  const rtb = document.getElementById('arch-recent-tb');
+  if (rtb) rtb.innerHTML = recent.length
+    ? recent.map(i => `<tr>
+        <td style="font-weight:500">${esc(i.name)}</td>
+        <td><span class="badge binfo">${esc(i.cat)}</span></td>
+        <td>${disCondTag(i.cond)}</td>
+        <td>${disStatTag(i.status)}</td>
+        <td style="font-size:.72rem;color:var(--muted);font-family:var(--mono)">${i.ddate || '&#8212;'}</td>
+        <td style="font-size:.72rem;color:var(--muted)">${esc(i.by)}</td>
+      </tr>`).join('')
+    : '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">No dismantling items yet</td></tr>';
+
+  const statDefs = [
+    { key: 'Pending',     color: '#f59e0b', ico: '&#9203;',       bg: 'rgba(245,158,11,.1)'  },
+    { key: 'In Progress', color: '#3b82f6', ico: '&#9654;&#65039;',bg: 'rgba(59,130,246,.1)'  },
+    { key: 'Completed',   color: '#22c55e', ico: '&#9989;',       bg: 'rgba(34,197,94,.1)'   },
+    { key: 'Disposed',    color: '#64748b', ico: '&#128465;',     bg: 'rgba(100,116,139,.1)' },
+  ];
+  const statCounts = {};
+  items.forEach(i => { statCounts[i.status] = (statCounts[i.status] || 0) + 1; });
+  const stiles = document.getElementById('arch-stat-tiles');
+  if (stiles) stiles.innerHTML = statDefs.map(d => `
+    <div style="background:${d.bg};border:1px solid ${d.color}30;border-radius:var(--radius);padding:14px 10px;text-align:center">
+      <div style="font-size:.95rem;margin-bottom:4px">${d.ico}</div>
+      <div style="font-size:1.6rem;font-weight:700;color:${d.color};line-height:1">${statCounts[d.key] || 0}</div>
+      <div style="font-size:.68rem;font-weight:600;color:${d.color};margin-top:5px;opacity:.85">${d.key}</div>
+    </div>`).join('');
+
+  const cats = {};
+  items.forEach(i => { cats[i.cat || 'Other'] = (cats[i.cat || 'Other'] || 0) + 1; });
+  const ctb = document.getElementById('arch-cat-tb');
+  if (ctb) ctb.innerHTML = Object.entries(cats).sort((a, b) => b[1] - a[1])
+    .map(([c, n]) => `<tr><td>${esc(c)}</td><td><span class="badge binfo">${n}</span></td></tr>`).join('')
+    || '<tr><td colspan="2" style="text-align:center;color:var(--muted)">&#8212;</td></tr>';
+
+  // Misc Items section
+  const mitems = db.miscItems || [];
+  const mactive   = mitems.filter(i => i.status === 'active').length;
+  const marchived = mitems.filter(i => i.status === 'archived').length;
+  const mhigh     = mitems.filter(i => i.pri === 'high' && i.status === 'active').length;
+  const mkg = document.getElementById('misc-kg');
+  if (mkg) mkg.innerHTML = [
+    { val: mitems.length, lbl: 'Total Items',  color: '#94a3b8', ico: '&#128193;' },
+    { val: mactive,       lbl: 'Active',        color: '#22c55e', ico: '&#9989;' },
+    { val: marchived,     lbl: 'Archived',      color: '#64748b', ico: '&#128194;' },
+    { val: mhigh,         lbl: 'High Priority', color: '#ef4444', ico: '&#128308;' },
+  ].map(k => `<div class="kc"><div class="kico">${k.ico}</div><div class="kv" style="color:${k.color}">${k.val}</div><div class="kl">${k.lbl}</div></div>`).join('');
+
+  const mrecent = [...mitems].sort((a, b) => b.ca - a.ca).slice(0, 10);
+  const mrtb = document.getElementById('misc-recent-tb');
+  if (mrtb) mrtb.innerHTML = mrecent.length
+    ? mrecent.map(i => `<tr>
+        <td style="font-weight:500">${esc(i.title)}</td>
+        <td>${esc(i.cat)}</td>
+        <td>${miscPriTag(i.pri)}</td>
+        <td>${miscStatTag(i.status)}</td>
+        <td>${esc(i.by)}</td>
+        <td style="font-size:.72rem;color:var(--muted)">${miscFmtDate(i.ca)}</td>
+      </tr>`).join('')
+    : '<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--muted)">No items yet</td></tr>';
+
+  const mcats = {};
+  mitems.forEach(i => { mcats[i.cat || 'General'] = (mcats[i.cat || 'General'] || 0) + 1; });
+  const mctb = document.getElementById('misc-cat-tb');
+  if (mctb) mctb.innerHTML = Object.entries(mcats).sort((a, b) => b[1] - a[1])
+    .map(([c, n]) => `<tr><td>${esc(c)}</td><td><span class="badge binfo">${n}</span></td></tr>`).join('')
+    || '<tr><td colspan="2" style="text-align:center;color:var(--muted)">—</td></tr>';
+
+  const mpris = { high: 0, normal: 0, low: 0 };
+  mitems.forEach(i => { mpris[i.pri] = (mpris[i.pri] || 0) + 1; });
+  const mptb = document.getElementById('misc-pri-tb');
+  if (mptb) mptb.innerHTML = Object.entries(mpris)
+    .map(([p, n]) => `<tr><td>${miscPriTag(p)}</td><td><span class="badge binfo">${n}</span></td></tr>`).join('');
+}
+
+// ── Dismantling Items List ────────────────────────────────────
+function rDismantling() {
+  let items = db.dismantlingItems || [];
+  const q = (document.getElementById('dis-search')?.value || '').toLowerCase();
+  if (disStatFilter !== 'all') items = items.filter(i => i.status === disStatFilter);
+  if (q) items = items.filter(i =>
+    i.name.toLowerCase().includes(q) ||
+    (i.cat || '').toLowerCase().includes(q) ||
+    (i.loc || '').toLowerCase().includes(q) ||
+    (i.asgn || '').toLowerCase().includes(q)
+  );
+  items = [...items].sort((a, b) => b.ca - a.ca);
+
+  const cnt = document.getElementById('dis-count');
+  if (cnt) cnt.textContent = items.length;
+
+  const tb = document.getElementById('dis-tb');
+  if (!tb) return;
+  tb.innerHTML = items.length
+    ? items.map(i => `<tr onclick="viewDismantle('${i.id}')" style="cursor:pointer">
+        <td style="font-weight:500;max-width:160px">${esc(i.name)}</td>
+        <td><span class="badge binfo">${esc(i.cat)}</span></td>
+        <td style="font-size:.72rem;font-family:var(--mono);color:var(--muted)">${esc(i.barcode)||'&#8212;'}</td>
+        <td style="font-size:.72rem;font-family:var(--mono);color:var(--muted)">${esc(i.serial)||'&#8212;'}</td>
+        <td style="font-size:.72rem;font-family:var(--mono);color:var(--muted)">${esc(i.assetCode)||'&#8212;'}</td>
+        <td style="font-size:.75rem">${esc(i.mfd)||'&#8212;'}</td>
+        <td>${disCondTag(i.cond)}</td>
+        <td style="font-size:.75rem;color:var(--muted)">${esc(i.loc)||'&#8212;'}</td>
+        <td style="font-size:.75rem">${esc(i.asgn)||'&#8212;'}</td>
+        <td style="font-size:.72rem;color:var(--muted);font-family:var(--mono)">${i.ddate||'&#8212;'}</td>
+        <td>${disStatTag(i.status)}</td>
+        <td style="font-size:.72rem;color:var(--muted)">${esc(i.by)}</td>
+        <td>
+          <div style="display:flex;gap:4px" onclick="event.stopPropagation()">
+            <button class="btn bg bs" style="font-size:.68rem;padding:3px 8px" onclick="editDismantling('${i.id}')">&#9998;</button>
+            <button class="btn bg bs" style="font-size:.68rem;padding:3px 8px;color:var(--red)" onclick="delDismantling('${i.id}')">&#128465;</button>
+          </div>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="13" style="text-align:center;padding:30px;color:var(--muted)">No dismantling items found</td></tr>';
+}
+
+// ── Export ────────────────────────────────────────────────────
+// ── Tape Drive ────────────────────────────────────────────────
+function tdCondTag(c) {
+  return c === 'Good'  ? '<span class="badge bok">&#9989; Good</span>'
+    : c === 'Poor'     ? '<span class="badge blow">&#128997; Poor</span>'
+    : c === 'Scrap'    ? '<span class="badge bout">&#128465; Scrap</span>'
+    : '<span class="badge binfo">&#9898; Fair</span>';
+}
+function tdStatTag(s) {
+  return s === 'Active'   ? '<span class="badge bok">&#9989; Active</span>'
+    : s === 'In Use'      ? '<span class="badge binfo">&#9654;&#65039; In Use</span>'
+    : s === 'Stored'      ? '<span class="badge bdim">&#128230; Stored</span>'
+    : s === 'Damaged'     ? '<span class="badge blow">&#9888;&#65039; Damaged</span>'
+    : '<span class="badge bout">&#128465; Disposed</span>';
+}
+
+function rTapeDrive() {
+  let items = db.tapeDrives || [];
+  const q = (document.getElementById('td-search')?.value || '').toLowerCase();
+  if (tdStatFilter !== 'all') items = items.filter(i => i.status === tdStatFilter);
+  if (q) items = items.filter(i =>
+    i.label.toLowerCase().includes(q) ||
+    (i.ttype||'').toLowerCase().includes(q) ||
+    (i.serial||'').toLowerCase().includes(q) ||
+    (i.assetCode||'').toLowerCase().includes(q) ||
+    (i.barcode||'').toLowerCase().includes(q) ||
+    (i.loc||'').toLowerCase().includes(q)
+  );
+  items = [...items].sort((a, b) => b.ca - a.ca);
+
+  const cnt = document.getElementById('td-count');
+  if (cnt) cnt.textContent = items.length;
+
+  const tb = document.getElementById('td-tb');
+  if (!tb) return;
+  tb.innerHTML = items.length
+    ? items.map(i => `<tr onclick="viewTape('${i.id}')" style="cursor:pointer">
+        <td style="font-weight:500">${esc(i.label)}</td>
+        <td><span class="badge binfo">${esc(i.ttype)}</span></td>
+        <td style="font-size:.72rem;color:var(--muted)">${esc(i.cap)||'&#8212;'}</td>
+        <td style="font-size:.72rem;font-family:var(--mono);color:var(--muted)">${esc(i.barcode)||'&#8212;'}</td>
+        <td style="font-size:.72rem;font-family:var(--mono);color:var(--muted)">${esc(i.serial)||'&#8212;'}</td>
+        <td style="font-size:.72rem;font-family:var(--mono);color:var(--muted)">${esc(i.assetCode)||'&#8212;'}</td>
+        <td style="font-size:.75rem">${esc(i.mfr)||'&#8212;'}</td>
+        <td style="font-size:.75rem;color:var(--muted)">${esc(i.loc)||'&#8212;'}</td>
+        <td style="font-size:.75rem">${esc(i.asgn)||'&#8212;'}</td>
+        <td>${tdCondTag(i.cond)}</td>
+        <td>${tdStatTag(i.status)}</td>
+        <td style="font-size:.72rem;color:var(--muted)">${esc(i.by)}</td>
+        <td>
+          <div style="display:flex;gap:4px" onclick="event.stopPropagation()">
+            <button class="btn bg bs" style="font-size:.68rem;padding:3px 8px" onclick="editTapeDrive('${i.id}')">&#9998;</button>
+            <button class="btn bg bs" style="font-size:.68rem;padding:3px 8px;color:var(--red)" onclick="delTapeDrive('${i.id}')">&#128465;</button>
+          </div>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="13" style="text-align:center;padding:30px;color:var(--muted)">No tape drives found</td></tr>';
+}
+
+// ── Hard Disk ─────────────────────────────────────────────────
+function rHardDisk() {
+  let items = db.hardDisks || [];
+  const q = (document.getElementById('hd-search')?.value || '').toLowerCase();
+  if (hdStatFilter !== 'all') items = items.filter(i => i.status === hdStatFilter);
+  if (q) items = items.filter(i =>
+    i.label.toLowerCase().includes(q) ||
+    (i.dtype||'').toLowerCase().includes(q) ||
+    (i.serial||'').toLowerCase().includes(q) ||
+    (i.assetCode||'').toLowerCase().includes(q) ||
+    (i.barcode||'').toLowerCase().includes(q) ||
+    (i.loc||'').toLowerCase().includes(q)
+  );
+  items = [...items].sort((a, b) => b.ca - a.ca);
+
+  const cnt = document.getElementById('hd-count');
+  if (cnt) cnt.textContent = items.length;
+
+  const tb = document.getElementById('hd-tb');
+  if (!tb) return;
+  tb.innerHTML = items.length
+    ? items.map(i => `<tr onclick="viewHardDisk('${i.id}')" style="cursor:pointer">
+        <td style="font-weight:500">${esc(i.label)}</td>
+        <td><span class="badge binfo">${esc(i.dtype)}</span></td>
+        <td style="font-size:.72rem;color:var(--muted)">${esc(i.cap)||'&#8212;'}</td>
+        <td style="font-size:.72rem;color:var(--muted)">${esc(i.iface)||'&#8212;'}</td>
+        <td style="font-size:.72rem;font-family:var(--mono);color:var(--muted)">${esc(i.barcode)||'&#8212;'}</td>
+        <td style="font-size:.72rem;font-family:var(--mono);color:var(--muted)">${esc(i.serial)||'&#8212;'}</td>
+        <td style="font-size:.72rem;font-family:var(--mono);color:var(--muted)">${esc(i.assetCode)||'&#8212;'}</td>
+        <td style="font-size:.75rem">${esc(i.mfr)||'&#8212;'}</td>
+        <td style="font-size:.75rem;color:var(--muted)">${esc(i.loc)||'&#8212;'}</td>
+        <td style="font-size:.75rem">${esc(i.asgn)||'&#8212;'}</td>
+        <td>${tdCondTag(i.cond)}</td>
+        <td>${tdStatTag(i.status)}</td>
+        <td style="font-size:.72rem;color:var(--muted)">${esc(i.by)}</td>
+        <td>
+          <div style="display:flex;gap:4px" onclick="event.stopPropagation()">
+            <button class="btn bg bs" style="font-size:.68rem;padding:3px 8px" onclick="editHardDisk('${i.id}')">&#9998;</button>
+            <button class="btn bg bs" style="font-size:.68rem;padding:3px 8px;color:var(--red)" onclick="delHardDisk('${i.id}')">&#128465;</button>
+          </div>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="14" style="text-align:center;padding:30px;color:var(--muted)">No hard disks found</td></tr>';
+}
+
+
+function openAddHardDisk() {
+  eHdId = null;
+  document.getElementById('hd-modal-title').textContent = 'Add Hard Disk';
+  ['hd-label','hd-cap','hd-barcode','hd-serial','hd-assetcode','hd-mfr','hd-loc','hd-asgn','hd-notes'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  document.getElementById('hd-dtype').value  = 'HDD';
+  document.getElementById('hd-iface').value  = 'SATA';
+  document.getElementById('hd-cond').value   = 'Good';
+  document.getElementById('hd-status').value = 'Active';
+  oM('m-hd');
+}
+
+function editHardDisk(id) {
+  const i = (db.hardDisks || []).find(x => x.id === id);
+  if (!i) return;
+  eHdId = id;
+  document.getElementById('hd-modal-title').textContent = 'Edit Hard Disk';
+  document.getElementById('hd-label').value     = i.label;
+  document.getElementById('hd-dtype').value     = i.dtype;
+  document.getElementById('hd-cap').value       = i.cap;
+  document.getElementById('hd-iface').value     = i.iface;
+  document.getElementById('hd-barcode').value   = i.barcode;
+  document.getElementById('hd-serial').value    = i.serial;
+  document.getElementById('hd-assetcode').value = i.assetCode;
+  document.getElementById('hd-mfr').value       = i.mfr;
+  document.getElementById('hd-loc').value       = i.loc;
+  document.getElementById('hd-asgn').value      = i.asgn;
+  document.getElementById('hd-cond').value      = i.cond;
+  document.getElementById('hd-status').value    = i.status;
+  document.getElementById('hd-notes').value     = i.notes;
+  oM('m-hd');
+}
+
+async function saveHardDisk() {
+  const label = document.getElementById('hd-label').value.trim();
+  if (!label) { toast('Label required', 'error'); return; }
+  const payload = {
+    label,
+    disk_type:     document.getElementById('hd-dtype').value,
+    capacity:      document.getElementById('hd-cap').value.trim(),
+    interface:     document.getElementById('hd-iface').value,
+    barcode:       document.getElementById('hd-barcode').value.trim(),
+    serial_number: document.getElementById('hd-serial').value.trim(),
+    asset_code:    document.getElementById('hd-assetcode').value.trim(),
+    manufacturer:  document.getElementById('hd-mfr').value.trim(),
+    location:      document.getElementById('hd-loc').value.trim(),
+    assigned_to:   document.getElementById('hd-asgn').value.trim(),
+    condition:     document.getElementById('hd-cond').value,
+    status:        document.getElementById('hd-status').value,
+    notes:         document.getElementById('hd-notes').value.trim(),
+    created_by:    cu.name
+  };
+  try {
+    if (eHdId) await api('PUT', `/api/hard-disks/${eHdId}`, payload);
+    else       await api('POST', '/api/hard-disks', payload);
+    await loadAll();
+    cM('m-hd');
+    toast(eHdId ? 'Hard Disk updated' : 'Hard Disk added', 'success');
+    render();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+async function delHardDisk(id) {
+  if (!confirm('Delete this hard disk?')) return;
+  try {
+    await api('DELETE', `/api/hard-disks/${id}`, { user_name: cu.name });
+    await loadAll();
+    toast('Deleted', 'success');
+    render();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+
+function openAddTapeDrive() {
+  eTdId = null;
+  document.getElementById('td-modal-title').textContent = 'Add Tape Drive';
+  ['td-label','td-cap','td-barcode','td-serial','td-assetcode','td-mfr','td-loc','td-asgn','td-notes'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  document.getElementById('td-type').value   = 'LTO';
+  document.getElementById('td-cond').value   = 'Good';
+  document.getElementById('td-status').value = 'Active';
+  oM('m-td');
+}
+
+function editTapeDrive(id) {
+  const i = (db.tapeDrives || []).find(x => x.id === id);
+  if (!i) return;
+  eTdId = id;
+  document.getElementById('td-modal-title').textContent = 'Edit Tape Drive';
+  document.getElementById('td-label').value     = i.label;
+  document.getElementById('td-type').value      = i.ttype;
+  document.getElementById('td-cap').value       = i.cap;
+  document.getElementById('td-barcode').value   = i.barcode;
+  document.getElementById('td-serial').value    = i.serial;
+  document.getElementById('td-assetcode').value = i.assetCode;
+  document.getElementById('td-mfr').value       = i.mfr;
+  document.getElementById('td-loc').value       = i.loc;
+  document.getElementById('td-asgn').value      = i.asgn;
+  document.getElementById('td-cond').value      = i.cond;
+  document.getElementById('td-status').value    = i.status;
+  document.getElementById('td-notes').value     = i.notes;
+  oM('m-td');
+}
+
+async function saveTapeDrive() {
+  const label = document.getElementById('td-label').value.trim();
+  if (!label) { toast('Label required', 'error'); return; }
+  const payload = {
+    label,
+    tape_type:     document.getElementById('td-type').value,
+    capacity:      document.getElementById('td-cap').value.trim(),
+    barcode:       document.getElementById('td-barcode').value.trim(),
+    serial_number: document.getElementById('td-serial').value.trim(),
+    asset_code:    document.getElementById('td-assetcode').value.trim(),
+    manufacturer:  document.getElementById('td-mfr').value.trim(),
+    location:      document.getElementById('td-loc').value.trim(),
+    assigned_to:   document.getElementById('td-asgn').value.trim(),
+    condition:     document.getElementById('td-cond').value,
+    status:        document.getElementById('td-status').value,
+    notes:         document.getElementById('td-notes').value.trim(),
+    created_by:    cu.name
+  };
+  try {
+    if (eTdId) await api('PUT', `/api/tape-drives/${eTdId}`, payload);
+    else       await api('POST', '/api/tape-drives', payload);
+    await loadAll();
+    cM('m-td');
+    toast(eTdId ? 'Tape Drive updated' : 'Tape Drive added', 'success');
+    render();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+async function delTapeDrive(id) {
+  if (!confirm('Delete this tape drive?')) return;
+  try {
+    await api('DELETE', `/api/tape-drives/${id}`, { user_name: cu.name });
+    await loadAll();
+    toast('Deleted', 'success');
+    render();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+// ── Add / Edit / Delete ───────────────────────────────────────
+function openAddDismantling() {
+  eDisId = null;
+  document.getElementById('dis-modal-title').textContent = 'Add Dismantling Item';
+  ['dis-name','dis-loc','dis-asgn','dis-ddate','dis-desc','dis-reason','dis-notes','dis-barcode','dis-serial','dis-assetcode','dis-mfd'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  document.getElementById('dis-cat').value = 'Hardware';
+  document.getElementById('dis-cond').value = 'Fair';
+  document.getElementById('dis-status').value = 'Pending';
+  oM('m-dis');
+}
+
+function editDismantling(id) {
+  const i = (db.dismantlingItems || []).find(x => x.id === id);
+  if (!i) return;
+  eDisId = id;
+  document.getElementById('dis-modal-title').textContent = 'Edit Dismantling Item';
+  document.getElementById('dis-name').value      = i.name;
+  document.getElementById('dis-cat').value       = i.cat;
+  document.getElementById('dis-cond').value      = i.cond;
+  document.getElementById('dis-loc').value       = i.loc;
+  document.getElementById('dis-asgn').value      = i.asgn;
+  document.getElementById('dis-ddate').value     = i.ddate;
+  document.getElementById('dis-status').value    = i.status;
+  document.getElementById('dis-barcode').value   = i.barcode;
+  document.getElementById('dis-serial').value    = i.serial;
+  document.getElementById('dis-assetcode').value = i.assetCode;
+  document.getElementById('dis-mfd').value       = i.mfd;
+  document.getElementById('dis-desc').value      = i.desc;
+  document.getElementById('dis-reason').value    = i.reason;
+  document.getElementById('dis-notes').value     = i.notes;
+  oM('m-dis');
+}
+
+async function saveDismantling() {
+  const name = document.getElementById('dis-name').value.trim();
+  if (!name) { toast('Item name required', 'error'); return; }
+  const payload = {
+    item_name:       name,
+    category:        document.getElementById('dis-cat').value,
+    description:     document.getElementById('dis-desc').value.trim(),
+    condition_state: document.getElementById('dis-cond').value,
+    location:        document.getElementById('dis-loc').value.trim(),
+    assigned_to:     document.getElementById('dis-asgn').value.trim(),
+    dismantle_date:  document.getElementById('dis-ddate').value || null,
+    reason:          document.getElementById('dis-reason').value.trim(),
+    status:          document.getElementById('dis-status').value,
+    barcode:         document.getElementById('dis-barcode').value.trim(),
+    serial_number:   document.getElementById('dis-serial').value.trim(),
+    asset_code:      document.getElementById('dis-assetcode').value.trim(),
+    mfd:             document.getElementById('dis-mfd').value.trim(),
+    notes:           document.getElementById('dis-notes').value.trim(),
+    created_by:      cu.name
+  };
+  try {
+    if (eDisId) await api('PUT', `/api/dismantling-items/${eDisId}`, payload);
+    else        await api('POST', '/api/dismantling-items', payload);
+    await loadAll();
+    cM('m-dis');
+    toast(eDisId ? 'Item updated' : 'Item added', 'success');
+    render();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+async function delDismantling(id) {
+  if (!confirm('Delete this dismantling item?')) return;
+  try {
+    await api('DELETE', `/api/dismantling-items/${id}`, { user_name: cu.name });
+    await loadAll();
+    toast('Deleted', 'success');
+    render();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+// ── Misc Items ────────────────────────────────────────────────
+function miscPriTag(p) {
+  const map = { high: ['#ef4444', '&#128308; High'], normal: ['#f59e0b', '&#128993; Normal'], low: ['#22c55e', '&#128994; Low'] };
+  const [color, label] = map[p] || ['#94a3b8', p];
+  return `<span style="font-size:.7rem;font-weight:600;color:${color}">${label}</span>`;
+}
+function miscStatTag(s) {
+  if (s === 'archived') return '<span class="badge" style="background:rgba(100,116,139,.2);color:#94a3b8">&#128194; Archived</span>';
+  return '<span class="badge bsucc">&#9989; Active</span>';
+}
+function miscFmtDate(ts) {
+  if (!ts) return '—';
+  return new Date(ts).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function rMiscList() {
+  let items = db.miscItems || [];
+  const priF = document.getElementById('misc-pri-filter')?.value || 'all';
+  const q = (document.getElementById('misc-search')?.value || '').toLowerCase();
+  if (miscStatFilter !== 'all') items = items.filter(i => i.status === miscStatFilter);
+  if (priF !== 'all') items = items.filter(i => i.pri === priF);
+  if (q) items = items.filter(i =>
+    i.title.toLowerCase().includes(q) ||
+    (i.cat || '').toLowerCase().includes(q) ||
+    (i.desc || '').toLowerCase().includes(q)
+  );
+  items = [...items].sort((a, b) => b.ca - a.ca);
+  const cnt = document.getElementById('misc-count');
+  if (cnt) cnt.textContent = items.length;
+  const tb = document.getElementById('misc-tb');
+  if (!tb) return;
+  tb.innerHTML = items.length
+    ? items.map(i => `<tr onclick="viewMisc('${i.id}')" style="cursor:pointer">
+        <td style="font-weight:500;max-width:200px">${esc(i.title)}</td>
+        <td><span class="badge binfo">${esc(i.cat || 'General')}</span></td>
+        <td style="max-width:250px;color:var(--muted);font-size:.78rem">${esc(i.desc).slice(0,100)}${i.desc.length>100?'…':''}</td>
+        <td>${miscPriTag(i.pri)}</td>
+        <td>${miscStatTag(i.status)}</td>
+        <td style="font-size:.78rem">${esc(i.by)}</td>
+        <td style="font-size:.72rem;color:var(--muted)">${miscFmtDate(i.ca)}</td>
+        <td>
+          <div style="display:flex;gap:4px" onclick="event.stopPropagation()">
+            <button class="btn bg bs" style="font-size:.68rem;padding:3px 8px" onclick="editMisc('${i.id}')">&#9998;</button>
+            <button class="btn bg bs" style="font-size:.68rem;padding:3px 8px;color:var(--red)" onclick="delMisc('${i.id}')">&#128465;</button>
+          </div>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--muted)">No items found</td></tr>';
+  populateCatList();
+}
+
+function populateCatList() {
+  const cats = [...new Set((db.miscItems || []).map(i => i.cat || 'General'))];
+  const dl = document.getElementById('misc-cat-list');
+  if (dl) dl.innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
+}
+
+function openAddMisc() {
+  eMiscId = null;
+  document.getElementById('misc-modal-title').textContent = 'Add Misc Item';
+  document.getElementById('misc-title').value = '';
+  document.getElementById('misc-cat').value = '';
+  document.getElementById('misc-desc').value = '';
+  document.getElementById('misc-pri-sel').value = 'normal';
+  document.getElementById('misc-status-sel').value = 'active';
+  populateCatList();
+  oM('m-misc');
+}
+
+function editMisc(id) {
+  const item = (db.miscItems || []).find(i => i.id === id);
+  if (!item) return;
+  eMiscId = id;
+  document.getElementById('misc-modal-title').textContent = 'Edit Misc Item';
+  document.getElementById('misc-title').value = item.title;
+  document.getElementById('misc-cat').value = item.cat;
+  document.getElementById('misc-desc').value = item.desc;
+  document.getElementById('misc-pri-sel').value = item.pri;
+  document.getElementById('misc-status-sel').value = item.status;
+  populateCatList();
+  oM('m-misc');
+}
+
+async function saveMisc() {
+  const title = document.getElementById('misc-title').value.trim();
+  if (!title) { toast('Title is required', 'error'); return; }
+  const p = {
+    title,
+    category:    document.getElementById('misc-cat').value.trim() || 'General',
+    description: document.getElementById('misc-desc').value.trim(),
+    priority:    document.getElementById('misc-pri-sel').value,
+    status:      document.getElementById('misc-status-sel').value,
+    created_by:  cu.name
+  };
+  try {
+    if (eMiscId) await api('PUT', `/api/misc-items/${eMiscId}`, p);
+    else         await api('POST', '/api/misc-items', p);
+    await loadAll();
+    cM('m-misc');
+    toast(eMiscId ? 'Item updated' : 'Item added', 'success');
+    render();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function delMisc(id) {
+  if (!confirm('Delete this misc item?')) return;
+  try {
+    await api('DELETE', `/api/misc-items/${id}`);
+    await loadAll();
+    toast('Item deleted', 'success');
+    render();
+  } catch (e) { toast(e.message, 'error'); }
+}
+</script>
+</body>
+</html>

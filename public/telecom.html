@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O.S.I.R.I.S &#8212; Telecom & SIM Management</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<script>try{if(localStorage.getItem("osiris_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+</head>
+<body>
+<div id="toasts"></div>
+<div id="app" style="display:flex">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="brand">O.S.I.R.I.S</div><div class="sub">OPERATIONS SUPPORT INCIDENT RESOLUTION INFORMATION SYSTEM</div></div>
+    <div id="nav-master-top" style="padding:8px 8px 0">
+      <div class="nav-item" id="nav-master-btn" data-p="master" data-m="master" style="background:rgba(255,255,255,.04);border-color:var(--dim);justify-content:center;gap:8px">
+        <span style="font-size:.9rem">&#127968;</span><span style="font-weight:700;font-size:.82rem">Master Dashboard</span>
+      </div>
+    </div>
+    <div id="nav-s">
+      <div class="nav-section">Osiris</div>
+      <div class="nav-item" data-p="dashboard" data-m="stock"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="inventory" data-m="stock"><span class="ico">&#128230;</span><span>Inventory</span><span class="nbadge" id="ab" style="display:none">!</span></div>
+      <div class="nav-item" data-p="movements" data-m="stock"><span class="ico">&#8597;&#65039;</span><span>Movements</span></div>
+      <div class="nav-item" data-p="requests" data-m="stock"><span class="ico">&#128203;</span><span>Requests</span><span class="nbadge" id="rb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="suppliers" data-m="stock"><span class="ico">&#127981;</span><span>Suppliers</span></div>
+      <div class="nav-item" data-p="reports" data-m="stock"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="stock"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-a" style="display:none">
+      <div class="nav-section">AssetCare</div>
+      <div class="nav-item" data-p="adash" data-m="asset"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="assets" data-m="asset"><span class="ico">&#128421;&#65039;</span><span>Assets</span></div>
+      <div class="nav-item" data-p="service" data-m="asset"><span class="ico">&#128295;</span><span>Service Records</span><span class="nbadge" id="sb" style="display:none">!</span></div>
+      <div class="nav-item" data-p="ahandover" data-m="asset"><span class="ico">&#128203;</span><span>Asset Handover</span></div>
+      <div class="nav-item" data-p="areturn" data-m="asset"><span class="ico">&#128229;</span><span>Asset Returned</span></div>
+      <div class="nav-item" data-p="areps" data-m="asset"><span class="ico">&#128200;</span><span>Asset Report</span></div>
+      <div class="nav-item" data-p="asvreps" data-m="asset"><span class="ico">&#128295;&#65039;</span><span>Service Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="asset"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-k" style="display:none">
+      <div class="nav-section">KeyVault</div>
+      <div class="nav-item" data-p="kdash" data-m="key"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="keys" data-m="key"><span class="ico">&#128273;</span><span>Software Keys</span></div>
+      <div class="nav-item" data-p="apps" data-m="key"><span class="ico">&#128230;</span><span>Software &amp; Apps</span></div>
+      <div class="nav-item" data-p="urlcred" data-m="key"><span class="ico">&#128279;</span><span>Url &amp; Cred</span></div>
+      <div class="nav-item" data-p="applicense" data-m="key"><span class="ico">&#128421;&#65039;</span><span>App License</span></div>
+      <div class="nav-item" data-p="export" data-m="key"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-q" style="display:none">
+      <div class="nav-section">Quotes</div>
+      <div class="nav-item" data-p="qdash" data-m="quote"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="quotes" data-m="quote"><span class="ico">&#128196;</span><span>All Quotes</span></div>
+      <div class="nav-item" data-p="qusers" data-m="quote"><span class="ico">&#128101;</span><span>Users</span></div>
+      <div class="nav-item" data-p="suppliers" data-m="quote"><span class="ico">&#127981;</span><span>Suppliers</span></div>
+      <div class="nav-item" data-p="export" data-m="quote"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-p" style="display:none">
+      <div class="nav-section">Purchase Requests</div>
+      <div class="nav-item" data-p="pdash" data-m="purchase"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="prlist" data-m="purchase"><span class="ico">&#128221;</span><span>All Requests</span></div>
+      <div class="nav-item" data-p="followcheck" data-m="purchase"><span class="ico">&#9989;</span><span>Follow &amp; Check</span><span class="nbadge" id="mfcb" style="display:none">0</span></div>
+      <div class="nav-section" style="color:#94a3b8;font-size:.65rem;padding:8px 12px 2px;opacity:.7">&#128179; Card Management</div>
+      <div class="nav-item" data-p="carddash" data-m="purchase"><span class="ico">&#128202;</span><span>Card Dashboard</span></div>
+      <div class="nav-item" data-p="cardpurchase" data-m="purchase"><span class="ico">&#128717;</span><span>Card Purchase</span></div>
+      <div class="nav-item" data-p="export" data-m="purchase"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-telecom" style="display:none">
+      <div class="nav-section" style="color:var(--cyan)">&#128225; Telecom</div>
+      <div class="nav-section" style="color:var(--cyan);font-size:.65rem;padding:4px 12px 2px;opacity:.7">SIM Management</div>
+      <div class="nav-item" data-p="simdash" data-m="telecom"><span class="ico">&#128202;</span><span>SIM Dashboard</span></div>
+      <div class="nav-item" data-p="simall" data-m="telecom"><span class="ico">&#128203;</span><span>All SIM Cards</span></div>
+      <div class="nav-item" data-p="simlist" data-m="telecom"><span class="ico">&#128241;</span><span>Active SIM Cards</span></div>
+      <div class="nav-item" data-p="simpark" data-m="telecom"><span class="ico">&#9208;&#65039;</span><span>Parking SIM</span></div>
+      <div class="nav-item" data-p="simterm" data-m="telecom"><span class="ico">&#10060;</span><span>Terminated SIM</span></div>
+      <div class="nav-item" data-p="simlost" data-m="telecom"><span class="ico">&#9888;&#65039;</span><span>Lost &amp; Duplicate</span></div>
+      <div class="nav-item" data-p="simassign" data-m="telecom"><span class="ico">&#128196;</span><span>SIM Assign</span></div>
+      <div class="nav-item" data-p="simplanupgrade" data-m="telecom"><span class="ico">&#11014;&#65039;</span><span>Plan Upgrade</span></div>
+      <div class="nav-item" data-p="roaming" data-m="telecom"><span class="ico">&#127758;</span><span>Roaming Activation</span></div>
+      <div class="nav-section" style="color:#0ea5e9;font-size:.65rem;padding:8px 12px 2px;opacity:.7">Broadband Management</div>
+      <div class="nav-item" data-p="bbdash" data-m="telecom"><span class="ico">&#128202;</span><span>Broadband Dashboard</span></div>
+      <div class="nav-item" data-p="bblist" data-m="telecom"><span class="ico">&#128203;</span><span>All Connections</span></div>
+      <div class="nav-item" data-p="bbactive" data-m="telecom"><span class="ico">&#9989;</span><span>Active Connections</span></div>
+      <div class="nav-item" data-p="bbexp" data-m="telecom"><span class="ico">&#10060;</span><span>Terminated Con</span></div>
+      <div class="nav-item" data-p="bbupgrade" data-m="telecom"><span class="ico">&#11014;&#65039;</span><span>BB Upgradation</span></div>
+      <div class="nav-item" data-p="export" data-m="telecom"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-w" style="display:none">
+      <div class="nav-section" style="color:#fb923c">Work Management</div>
+      <div class="nav-item" data-p="wdash" data-m="work"><span class="ico">&#128202;</span><span>Dashboard</span><span class="nbadge" id="wb" style="display:none">!</span></div>
+      <div class="nav-item" data-p="wrunning" data-m="work"><span class="ico">&#9654;&#65039;</span><span>Running</span><span class="nbadge" id="wrunb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="wsuspend" data-m="work"><span class="ico">&#9208;&#65039;</span><span>Suspended</span></div>
+      <div class="nav-item" data-p="wclosed" data-m="work"><span class="ico">&#9989;</span><span>Closed</span></div>
+      <div class="nav-item" data-p="wpermits" data-m="work"><span class="ico">&#129434;</span><span>Work Permits</span><span class="nbadge" id="wperb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="wrep" data-m="work"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="work"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-device" style="display:none">
+      <div class="nav-section" style="color:var(--accent)">Device Management</div>
+      <div class="nav-item" data-p="devdash" data-m="device"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="devlist" data-m="device"><span class="ico">&#128187;</span><span>All Devices</span></div>
+      <div class="nav-item" data-p="devmarked" data-m="device"><span class="ico">&#128421;&#65039;</span><span>Monitor Devices</span><span class="nbadge" id="devmarkedb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="devreps" data-m="device"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="device"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-renewals" style="display:none">
+      <div class="nav-section" style="color:#f43f5e">Renewals</div>
+      <div class="nav-item" data-p="rendash" data-m="renewals"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="renpending" data-m="renewals"><span class="ico">&#9203;</span><span>Pending</span></div>
+      <div class="nav-item" data-p="rennotrenew" data-m="renewals"><span class="ico">&#128683;</span><span>Not Renewing</span></div>
+      <div class="nav-item" data-p="renall" data-m="renewals"><span class="ico">&#128203;</span><span>All Renewals</span></div>
+      <div class="nav-item" data-p="export" data-m="renewals"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-support" style="display:none">
+      <div class="nav-section" style="color:#14b8a6">Technical Support</div>
+      <div class="nav-item" data-p="supdash" data-m="support"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="suptickets" data-m="support"><span class="ico">&#127915;</span><span>Support Tickets</span><span class="nbadge" id="supb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="supreps" data-m="support"><span class="ico">&#128200;</span><span>Reports</span></div>
+      <div class="nav-item" data-p="export" data-m="support"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-task" style="display:none">
+      <div class="nav-section" style="color:#8b5cf6">Task Management</div>
+      <div class="nav-item" data-p="taskdash" data-m="task"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="taskscheduler" data-m="task"><span class="ico">&#128292;&#65039;</span><span>Task Scheduler</span><span class="nbadge" id="taskschb" style="display:none">0</span></div>
+      <div class="nav-section" style="color:#8b5cf6;font-size:.6rem;padding:6px 12px 2px;opacity:.7">History (Done / Rejected)</div>
+      <div class="nav-item" data-p="taskdaily" data-m="task"><span class="ico">&#128197;</span><span>Daily Tasks</span></div>
+      <div class="nav-item" data-p="taskweekly" data-m="task"><span class="ico">&#128467;&#65039;</span><span>Weekly Tasks</span></div>
+      <div class="nav-item" data-p="taskmonthly" data-m="task"><span class="ico">&#128198;</span><span>Monthly Tasks</span></div>
+      <div class="nav-item" data-p="taskpending" data-m="task"><span class="ico">&#9203;</span><span>Pending Tasks</span><span class="nbadge" id="taskpb" style="display:none">0</span></div>
+      <div class="nav-item" data-p="export" data-m="task"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-arch" style="display:none">
+      <div class="nav-section" style="color:#86efac">&#128452; Archive</div>
+      <div class="nav-item" data-p="archdash" data-m="archive"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="dismantling" data-m="archive"><span class="ico">&#128295;</span><span>Dismantling Items</span></div>
+      <div class="nav-item" data-p="tapedrive" data-m="archive"><span class="ico">&#128252;</span><span>Tape Drive</span></div>
+      <div class="nav-item" data-p="harddisk" data-m="archive"><span class="ico">&#128189;</span><span>Hard Disk</span></div>
+      <div class="nav-item" data-p="misclist" data-m="archive"><span class="ico">&#128194;</span><span>Misc Items</span></div>
+      <div class="nav-item" data-p="export" data-m="archive"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-project" style="display:none">
+      <div class="nav-section" style="color:#7dd3fc">&#128640; Projects</div>
+      <div class="nav-item" data-p="projdash" data-m="project"><span class="ico">&#128202;</span><span>Dashboard</span></div>
+      <div class="nav-item" data-p="projkanban" data-m="project"><span class="ico">&#128203;</span><span>Kanban Board</span></div>
+      <div class="nav-item" data-p="projpaper" data-m="project"><span class="ico">&#128221;</span><span>On Paper</span></div>
+      <div class="nav-item" data-p="projongoing" data-m="project"><span class="ico">&#128260;</span><span>On Going</span></div>
+      <div class="nav-item" data-p="projcompleted" data-m="project"><span class="ico">&#9989;</span><span>Completed</span></div>
+      <div class="nav-item" data-p="export" data-m="project"><span class="ico">&#128228;</span><span>Export Center</span></div>
+    </div>
+    <div id="nav-admin" style="display:none">
+      <div class="nav-section" style="color:var(--red)">Administration</div>
+      <div class="nav-item" data-p="admin" data-m="admin"><span class="ico">&#128101;</span><span>User Management</span></div>
+      <div class="nav-item" data-p="adminbulk" data-m="admin"><span class="ico">&#11014;&#65039;</span><span>Bulk Data Upload</span></div>
+      <div class="nav-item" id="nav-adminlog-item" data-p="adminlog" data-m="admin"><span class="ico">&#128220;</span><span>Activity Log</span></div>
+      <div class="nav-item" data-p="adminui" data-m="admin"><span class="ico">&#127899;&#65039;</span><span>Dashboard UI</span></div>
+      <div class="nav-item" data-p="admincrystal" data-m="admin"><span class="ico">&#128202;</span><span>Crystal Report</span></div>
+      <div class="nav-item" data-p="admintemplate" data-m="admin"><span class="ico">&#129513;</span><span>Templates</span></div>
+      <div class="nav-item" data-p="admintweaks" data-m="admin"><span class="ico">&#127912;</span><span>Logo Man</span></div>
+      <div class="nav-item" data-p="adminbackup" data-m="admin"><span class="ico">&#9729;&#65039;</span><span>Backup &amp; Restore</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-pill" onclick="logout()">
+        <div class="uavatar" id="sba"></div>
+        <div style="flex:1;min-width:0"><div class="uname" id="sbn"></div><div class="urole" id="sbr"></div></div>
+        <div class="online-dot"></div>
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1 id="pt">Dashboard</h1>
+      <div class="module-tab icon-only">
+        <button class="module-btn stock" id="tab-s" data-label="Osiris" title="Osiris" onclick="switchModule('stock')">📦 <span class="label">Osiris</span></button>
+        <button class="module-btn asset" id="tab-a" data-label="AssetCare" title="AssetCare" onclick="switchModule('asset')">🖥️ <span class="label">AssetCare</span></button>
+        <button class="module-btn key" id="tab-k" data-label="KeyVault" title="KeyVault" onclick="switchModule('key')">🔑 <span class="label">KeyVault</span></button>
+        <button class="module-btn quote" id="tab-q" data-label="Quotes" title="Quotes" onclick="switchModule('quote')">🧾 <span class="label">Quotes</span></button>
+        <button class="module-btn purchase" id="tab-p" data-label="Purchase" title="Purchase" onclick="switchModule('purchase')">🛒 <span class="label">Purchase</span></button>
+        <button class="module-btn telecom" id="tab-telecom" data-label="Telecom" title="Telecom" onclick="switchModule('telecom')">📡 <span class="label">Telecom</span></button>
+        <button class="module-btn work" id="tab-w" data-label="Work Mgmt" title="Work Mgmt" onclick="switchModule('work')">🛠️ <span class="label">Work Mgmt</span></button>
+        <button class="module-btn device" id="tab-device" data-label="Devices" title="Devices" onclick="switchModule('device')">💻 <span class="label">Devices</span></button>
+        <button class="module-btn renewals" id="tab-renewals" data-label="Renewals" title="Renewals" onclick="switchModule('renewals')">🗓️ <span class="label">Renewals</span></button>
+        <button class="module-btn library" id="tab-library" data-label="Info Library" title="Info Library" onclick="switchModule('library')">📚 <span class="label">Info Library</span></button>
+        <button class="module-btn support" id="tab-sup" data-label="Technical Support" title="Technical Support" onclick="switchModule('support')">🎧 <span class="label">Technical Support</span></button>
+        <button class="module-btn task" id="tab-task" data-label="Task Mgmt" title="Task Mgmt" onclick="switchModule('task')">✅ <span class="label">Task Mgmt</span></button>
+        <button class="module-btn archive" id="tab-arch" data-label="Archive" title="Archive" onclick="switchModule('archive')">🗄️ <span class="label">Archive</span></button>
+        <button class="module-btn project" id="tab-project" data-label="Projects" title="Projects" onclick="switchModule('project')">🚀 <span class="label">Projects</span></button>
+      </div>
+      <div id="topbar-logo" style="display:none;flex-shrink:0;max-width:180px;height:44px;align-items:center;justify-content:center;overflow:hidden;padding:2px 6px;background:var(--surface);border-radius:6px">
+        <img id="topbar-logo-img" src="" alt="Logo" style="max-height:40px;max-width:172px;width:auto;height:auto;object-fit:contain;display:block">
+      </div>
+      
+    </div>
+    <div class="content">
+      <div class="page" id="page-simdash">
+        <div class="kpi-grid" id="sim-kg"></div>
+        <div class="dg">
+          <div>
+            <div class="sh"><h2>Recent SIM Issuances</h2><button class="btn bs ml" style="background:var(--cyan);color:#fff;border:none" onclick="navTo('simlist','telecom')">View All →</button></div>
+            <div class="tw"><table><thead><tr><th>Customer</th><th>Service No.</th><th>SIM No.</th><th>Plan</th><th>Employee</th><th>Branch</th><th>Issue Date</th></tr></thead><tbody id="sim-recent-tb"></tbody></table></div>
+          </div>
+          <div>
+            <div class="sh"><h2>By Branch</h2></div>
+            <div class="tw"><table><thead><tr><th>Branch</th><th>SIMs Issued</th></tr></thead><tbody id="sim-branch-tb"></tbody></table></div>
+            <div style="margin-top:15px"><div class="sh"><h2>By Plan</h2></div>
+            <div class="tw"><table><thead><tr><th>Plan</th><th>Count</th></tr></thead><tbody id="sim-plan-tb"></tbody></table></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SIM ALL ── -->
+      <div class="page" id="page-simall">
+        <div class="sh"><h2>All SIM Cards (Total)</h2><span class="tag" id="simall-count" style="background:#6366f1">0</span><div class="ml" style="display:flex;gap:7px"><input class="local-search" placeholder="🔍 Search…" oninput="rSimList(this.value,'All')" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"><button class="btn bs" style="background:#10b981;color:#fff;border:none" onclick="exportSimExcel()">📊 Export Excel (CSV)</button><button class="btn bs" style="background:var(--cyan);color:#fff;border:none" onclick="printRep('sim')">🖨️ Export PDF</button></div></div>
+        <div class="tw"><table><thead><tr><th>Cust ID</th><th>Customer Name</th><th>Service No.</th><th>SIM No.</th><th>Plan</th><th>Add-on Plans</th><th>Employee</th><th>Emp ID</th><th>Branch</th><th>Dept</th><th>Status</th><th>Issue Date</th><th>SR No.</th><th>QID</th><th>Account</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="simall-tb"></tbody></table></div>
+      </div>
+
+      <!-- ── SIM LIST ── -->
+      <div class="page" id="page-simlist">
+        <div class="sh"><h2>Active & Re-issued SIMs</h2><span class="tag" id="sim-count">0</span><div class="ml" style="display:flex;gap:7px"><input class="local-search" placeholder="🔍 Search…" oninput="rSimList(this.value,'Active')" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"><button class="btn bs" style="background:var(--cyan);color:#fff;border:none" onclick="openAddSim()">+ Issue SIM</button></div></div>
+        <div class="tw"><table><thead><tr><th>Cust ID</th><th>Customer Name</th><th>Service No.</th><th>SIM No.</th><th>Plan</th><th>Add-on Plans</th><th>Employee</th><th>Emp ID</th><th>Branch</th><th>Dept</th><th>Status</th><th>Issue Date</th><th>SR No.</th><th>QID</th><th>Account</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="sim-tb"></tbody></table></div>
+      </div>
+
+      <!-- ── SIM PARKING ── -->
+      <div class="page" id="page-simpark">
+        <div class="sh"><h2>Parking SIM Cards</h2><span class="tag" id="simpark-count" style="background:var(--accent)">0</span><div class="ml"><input class="local-search" placeholder="🔍 Search…" oninput="rSimList(this.value,'Parking')" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"></div></div>
+        <div class="tw"><table><thead><tr><th>Cust ID</th><th>Customer Name</th><th>Service No.</th><th>SIM No.</th><th>Plan</th><th>Add-on Plans</th><th>Employee</th><th>Emp ID</th><th>Branch</th><th>Dept</th><th>Status</th><th>Issue Date</th><th>SR No.</th><th>QID</th><th>Account</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="simpark-tb"></tbody></table></div>
+      </div>
+
+      <div class="page" id="page-simterm">
+        <div class="sh"><h2>Terminated SIM Cards</h2><span class="tag" id="simterm-count" style="background:var(--red)">0</span><div class="ml"><input class="local-search" placeholder="🔍 Search…" oninput="rSimList(this.value,'Terminated')" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"></div></div>
+        <div class="tw"><table><thead><tr><th>Cust ID</th><th>Customer Name</th><th>Service No.</th><th>SIM No.</th><th>Plan</th><th>Add-on Plans</th><th>Employee</th><th>Emp ID</th><th>Branch</th><th>Dept</th><th>Status</th><th>Issue Date</th><th>SR No.</th><th>QID</th><th>Account</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="simterm-tb"></tbody></table></div>
+      </div>
+
+      <div class="page" id="page-simlost">
+        <div class="sh"><h2>⚠️ Lost & Duplicate SIM Cards</h2><span class="tag" id="simlost-count" style="background:var(--yellow)">0</span><div class="ml"><input class="local-search" placeholder="🔍 Search…" oninput="rSimList(this.value,'Lost & Duplicate')" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"></div></div>
+        <div class="tw"><table><thead><tr><th>Cust ID</th><th>Customer Name</th><th>Service No.</th><th>SIM No.</th><th>Plan</th><th>Add-on Plans</th><th>Employee</th><th>Emp ID</th><th>Branch</th><th>Dept</th><th>Status</th><th>Issue Date</th><th>SR No.</th><th>QID</th><th>Account</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="simlost-tb"></tbody></table></div>
+      </div>
+
+      <!-- SIM ASSIGN LETTERS -->
+      <div class="page" id="page-simassign">
+        <div class="sh">
+          <h2>📄 SIM Assign Letters</h2>
+          <span class="tag" id="simassign-count">0</span>
+          <div class="ml" style="display:flex;gap:7px">
+            <input id="simassign-search" class="local-search" placeholder="🔍 Search…" oninput="rSimAssign(this.value)" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px">
+          </div>
+        </div>
+        <div class="tw"><table><thead><tr><th>Cust ID</th><th>Customer Name</th><th>Service No.</th><th>Employee</th><th>Emp ID</th><th>Branch</th><th>Dept</th><th>Issue Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="simassign-tb"></tbody></table></div>
+      </div>
+
+      <!-- SIM PLAN UPGRADE -->
+      <div class="page" id="page-simplanupgrade">
+        <div class="sh">
+          <h2>⬆️ SIM Plan Upgrade</h2>
+          <span class="tag" id="simupg-count" style="background:#0ea5e9">0</span>
+          <div class="ml" style="display:flex;gap:7px">
+            <input class="local-search" placeholder="🔍 Search…" oninput="rSimPlanUpgrade(this.value)" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px">
+            <button class="btn bs" style="background:#0ea5e9;color:#fff;border:none" onclick="openAddSimPlanUpgrade()">+ Upgrade Plan</button>
+          </div>
+        </div>
+        <div class="tw"><table><thead><tr><th>Ref</th><th>Service No.</th><th>Customer</th><th>Employee</th><th>Branch</th><th>Current Plan</th><th>New Plan</th><th>New Add-on</th><th>Upgrade Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="simupg-tb"></tbody></table></div>
+      </div>
+
+      <!-- ── ROAMING ACTIVATION ── -->
+      <div class="page" id="page-roaming">
+        <div class="sh"><h2>&#127758; Roaming Activation</h2><span class="tag" id="roaming-count" style="background:#8b5cf6">0</span><div class="ml" style="display:flex;gap:7px"><input class="local-search" placeholder="&#128269; Search…" oninput="rRoaming(this.value)" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"><button class="btn bs" style="background:#8b5cf6;color:#fff;border:none" onclick="openAddRoaming()">+ Add Roaming</button></div></div>
+        <div class="tw"><table><thead><tr><th>Sl No</th><th>Req Date</th><th>Customer No</th><th>Service No</th><th>Plan</th><th>Employee</th><th>Emp Code</th><th>Travel Start</th><th>Travel End</th><th>Location</th><th>Nationality</th><th>Roaming Pack</th><th>Branch</th><th>Division</th><th>SR Number</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="roaming-tb"></tbody></table></div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!-- ── BROADBAND CONNECTION MANAGEMENT MODULE ── -->
+      <!-- ══════════════════════════════════════════════════════ -->
+
+      <!-- BB DASHBOARD -->
+      <div class="page" id="page-bbdash">
+        <div class="kpi-grid" id="bb-kg"></div>
+        <div id="bb-exp-wrap" style="display:none;margin-bottom:18px">
+          <div class="sh"><h2 style="color:var(--yellow)">⏰ Expiring Within 30 Days</h2><span class="tag" id="bb-exp-c" style="background:rgba(245,158,11,.2);color:var(--yellow)">0</span></div>
+          <div class="tw" style="border-color:rgba(245,158,11,.3)"><table><thead><tr><th>Ref</th><th>Provider</th><th>Service No.</th><th>Plan</th><th>Branch</th><th>Contract End</th><th>Days Left</th><th>Status</th></tr></thead><tbody id="bb-exp-tb"></tbody></table></div>
+        </div>
+        <div class="dg">
+          <div>
+            <div class="sh"><h2>Active Connections</h2><button class="btn bs ml" style="background:#0ea5e9;color:#fff;border:none" onclick="navTo('bbactive','telecom')">View All →</button></div>
+            <div class="tw"><table><thead><tr><th>Ref</th><th>Provider</th><th>Service No.</th><th>Type</th><th>Plan</th><th>Branch</th><th>Status</th></tr></thead><tbody id="bb-dash-tb"></tbody></table></div>
+          </div>
+          <div>
+            <div class="sh"><h2>Recent Events</h2><button class="btn bg bs ml" style="font-size:.65rem" onclick="navTo('adminlog','admin')">View All →</button></div>
+            <div class="tw"><div class="feed" id="bb-feed"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BB ALL CONNECTIONS -->
+      <div class="page" id="page-bblist">
+        <div class="sh"><h2>All Broadband Connections</h2><span class="tag" id="bblist-count" style="background:#0ea5e9">0</span><div class="ml" style="display:flex;gap:7px"><input class="local-search" placeholder="🔍 Search…" oninput="rBBList(this.value,'All')" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"><button class="btn bs" style="background:#0ea5e9;color:#fff;border:none" onclick="openAddBB()">+ Add Connection</button><button class="btn bs" style="background:#10b981;color:#fff;border:none" onclick="exportBBExcel()">📊 Export CSV</button></div></div>
+        <div class="tw"><table><thead><tr><th>Ref</th><th>Provider</th><th>Account</th><th>Service No.</th><th>Type</th><th>Plan</th><th>↓ Mbps</th><th>↑ Mbps</th><th>IP</th><th>IP Type</th><th>Branch</th><th>Dept</th><th>Assigned To</th><th>Monthly Cost</th><th>Contract End</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bblist-tb"></tbody></table></div>
+      </div>
+
+      <!-- BB ACTIVE CONNECTIONS -->
+      <div class="page" id="page-bbactive">
+        <div class="sh"><h2>Active Connections</h2><span class="tag" id="bbactive-count" style="background:#22c55e">0</span><div class="ml" style="display:flex;gap:7px"><input class="local-search" placeholder="🔍 Search…" oninput="rBBList(this.value,'Active')" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"><button class="btn bs" style="background:#0ea5e9;color:#fff;border:none" onclick="openAddBB()">+ Add Connection</button></div></div>
+        <div class="tw"><table><thead><tr><th>Ref</th><th>Provider</th><th>Account</th><th>Service No.</th><th>Type</th><th>Plan</th><th>↓ Mbps</th><th>↑ Mbps</th><th>IP</th><th>IP Type</th><th>Branch</th><th>Dept</th><th>Assigned To</th><th>Monthly Cost</th><th>Contract End</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bbactive-tb"></tbody></table></div>
+      </div>
+
+      <!-- BB EXPIRING SOON -->
+      <div class="page" id="page-bbexp">
+        <div class="sh"><h2>❌ Terminated Connections</h2><span class="tag" id="bbexp-count" style="background:rgba(239,68,68,.8)">0</span><div class="ml"><input class="local-search" placeholder="🔍 Search…" oninput="rBBExp(this.value)" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"></div></div>
+        <div class="tw"><table><thead><tr><th>Ref #</th><th>Provider</th><th>Account</th><th>Service No.</th><th>Type</th><th>Plan</th><th>Branch</th><th>Location</th><th>Assigned To</th><th>Contract End</th><th>Monthly Cost</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bbexp-tb"></tbody></table></div>
+      </div>
+      <!-- BB UPGRADATION -->
+      <div class="page" id="page-bbupgrade">
+        <div class="sh"><h2>&#11014;&#65039; BB Upgradation</h2><span class="tag" id="bbupgrade-count" style="background:#0ea5e9">0</span><div class="ml" style="display:flex;gap:7px"><input class="local-search" placeholder="&#128269; Search&#8230;" oninput="rBBUpgrade(this.value)" style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.78rem;outline:none;width:200px"><button class="btn bs" style="background:#0ea5e9;color:#fff;border:none" onclick="openAddBBUpgrade()">+ Add Upgrade</button></div></div>
+        <div class="tw"><table><thead><tr><th>Ref</th><th>Provider</th><th>Account</th><th>Service No.</th><th>Type</th><th>Current Plan</th><th>Upgrade Plan</th><th>&#8595; Mbps</th><th>Branch</th><th>Dept</th><th>Assigned To</th><th>Monthly Cost</th><th>Activation Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bbupgrade-tb"></tbody></table></div>
+      </div>
+
+      <!-- EXPORT CENTER -->
+      <div class="page" id="page-export">
+        <div class="sh"><h2>&#128228; Export Center <span id="exp-mod-name" style="color:var(--accent)">Osiris</span></h2><div class="ml" style="display:flex;gap:7px"><button class="btn bp" onclick="triggerCustomExport('csv')">&#128202; Export Excel</button><button class="btn bt" onclick="triggerCustomExport('pdf')">&#128424; Export PDF</button></div></div>
+        <div style="display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:15px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;height:fit-content">
+            <div class="sh" style="margin-bottom:15px"><h2>Configuration</h2></div>
+            <div id="exp-sub-selector"></div>
+            <div class="fgrp" style="margin-bottom:15px">
+              <label>Export Scope</label>
+              <select id="exp-scope" onchange="rExportPage()">
+                <option value="all">Export All Records</option>
+                <option value="filtered">Filtered Records Only</option>
+                <option value="selected">Selected Records (0)</option>
+              </select>
+            </div>
+            <div class="fgrp" style="margin-bottom:15px">
+              <label>Search / Filter</label>
+              <input class="local-search" placeholder="Type to filter records…" oninput="rExportPage()">
+            </div>
+            <div class="sh" style="margin-top:20px;margin-bottom:10px"><h2>Select Columns</h2></div>
+            <div id="exp-cols" style="display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto;padding-right:5px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:15px">
+            <div class="sh"><h2>Preview <span style="font-weight:400;font-size:.72rem;color:var(--muted)">(Top 50 records)</span></h2></div>
+            <div class="tw" style="max-height:600px"><table id="exp-preview-tb"></table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mo" id="m-sim">
+  <div class="md lg"><div class="mh"><h3 id="sim-modal-title">Issue New SIM</h3><button class="mc" onclick="cM('m-sim')">✕</button></div>
+  <div class="mb"><div class="fg">
+    <div class="fgrp"><label>Customer ID *</label><input id="sim-custid" placeholder="CUST-0001"></div>
+    <div class="fgrp"><label>Customer Name *</label><input id="sim-custname" placeholder="Full Name"></div>
+    <div class="fgrp"><label>Service Number *</label><input id="sim-svcnum" placeholder="+974 5xxx xxxx"></div>
+    <div class="fgrp"><label>SIM Number (ICCID)</label><input id="sim-simnum" placeholder="89974…"></div>
+    <div class="fgrp"><label>Plan</label><input id="sim-plan" placeholder="e.g. Business 50"></div>
+    <div class="fgrp"><label>Add-on Plans</label><input id="sim-addon" placeholder="e.g. Data 5GB, IDD Pack"></div>
+    <div class="fgrp"><label>Employee Name</label><input id="sim-empname" placeholder="Employee Full Name"></div>
+    <div class="fgrp"><label>Employee ID</label><input id="sim-empid" placeholder="EMP-001"></div>
+    <div class="fgrp"><label>Branch</label><input id="sim-branch" placeholder="Head Office"></div>
+    <div class="fgrp"><label>Department</label><input id="sim-dept" placeholder="IT Department"></div>
+    <div class="fgrp"><label>Issue Date</label><input id="sim-issuedate" type="date"></div>
+    <div class="fgrp"><label>SR Number</label><input id="sim-srnum" placeholder="SR-2026-001"></div>
+    <div class="fgrp"><label>QID</label><input id="sim-qid" placeholder="Qatar ID Number"></div>
+    <div class="fgrp"><label>Account</label><input id="sim-account" placeholder="e.g. Ooredoo Business / Vodafone Corp"></div>
+    <div class="fgrp"><label>Remarks</label><input id="sim-remarks" placeholder="Any additional remarks"></div>
+    <div class="fgrp"><label>Status</label><select id="sim-status"><option value="Active">🟢 Active</option><option value="Parking">⏸️ Parking</option><option value="Terminated">❌ Terminated</option><option value="Re issue">🔄 Re issue</option><option value="Lost">⚠️ Lost</option><option value="Duplicate">📑 Duplicate</option></select></div>
+  </div></div>
+  <div class="mf"><button class="btn bs bg" onclick="cM('m-sim')">Cancel</button><button class="btn bs" style="background:var(--cyan);color:#fff;border:none" onclick="saveSim()">Save SIM</button></div>
+  </div>
+</div>
+<div class="mo" id="m-simplanupgrade">
+  <div class="md lg"><div class="mh"><h3 id="simupg-modal-title">Upgrade SIM Plan</h3><button class="mc" onclick="cM('m-simplanupgrade')">✕</button></div>
+  <div class="mb"><div class="fg">
+    <div class="fgrp"><label>Service Number *</label>
+      <select id="simupg-svcnum" onchange="fillCurrentSimPlan(this.value)"><option value="">— Select Service Number —</option></select>
+    </div>
+    <div class="fgrp"><label>Customer</label><input id="simupg-custname" placeholder="Auto-filled from SIM record"></div>
+    <div class="fgrp"><label>Employee</label><input id="simupg-empname" placeholder="Auto-filled from SIM record"></div>
+    <div class="fgrp"><label>Branch</label><input id="simupg-branch" placeholder="Auto-filled from SIM record"></div>
+    <div class="fgrp"><label>Current Plan</label><input id="simupg-curplan" placeholder="Auto-filled from SIM record"></div>
+    <div class="fgrp"><label>Current Add-on Plans</label><input id="simupg-curaddon" placeholder="Auto-filled from SIM record"></div>
+    <div class="fgrp"><label>New Plan *</label><input id="simupg-newplan" placeholder="e.g. Business 100"></div>
+    <div class="fgrp"><label>New Add-on Plans</label><input id="simupg-newaddon" placeholder="e.g. Data 10GB, IDD Pack"></div>
+    <div class="fgrp"><label>Upgrade Date</label><input id="simupg-date" type="date"></div>
+    <div class="fgrp"><label>Status</label><select id="simupg-status"><option value="Pending">⏳ Pending</option><option value="Approved">🔷 Approved</option><option value="Completed">✅ Completed</option><option value="Cancelled">❌ Cancelled</option></select></div>
+    <div class="fgrp fw"><label>Remarks</label><input id="simupg-remarks" placeholder="Any additional remarks"></div>
+  </div></div>
+  <div class="mf"><button class="btn bs bg" onclick="cM('m-simplanupgrade')">Cancel</button><button class="btn bs" style="background:#0ea5e9;color:#fff;border:none" onclick="saveSimPlanUpgrade()">Save Upgrade</button></div>
+  </div>
+</div>
+<div class="mo" id="m-bb">
+  <div class="md lg"><div class="mh"><h3 id="bb-modal-title">Add Broadband Connection</h3><button class="mc" onclick="cM('m-bb')">✕</button></div>
+  <div class="mb"><div class="fg">
+    <div class="fgrp"><label>Provider *</label><input id="bb-provider" placeholder="e.g. Ooredoo, Vodafone"></div>
+    <div class="fgrp"><label>Account Number</label><input id="bb-account" placeholder="ACC-12345"></div>
+    <div class="fgrp"><label>Service Number</label><input id="bb-svcnum" placeholder="e.g. 70123456"></div>
+    <div class="fgrp"><label>Connection Type</label><select id="bb-ctype"><option value="Fiber">Fiber</option><option value="DSL">DSL</option><option value="Cable">Cable</option><option value="Wireless">Wireless</option><option value="Leased Line">Leased Line</option><option value="Other">Other</option></select></div>
+    <div class="fgrp"><label>Plan Name</label><input id="bb-plan" placeholder="e.g. Business 100Mbps"></div>
+    <div class="fgrp"><label>Download Speed (Mbps)</label><input id="bb-bdown" type="number" min="0" placeholder="100"></div>
+    <div class="fgrp"><label>Upload Speed (Mbps)</label><input id="bb-bup" type="number" min="0" placeholder="50"></div>
+    <div class="fgrp"><label>IP Address</label><input id="bb-ip" placeholder="192.168.1.1"></div>
+    <div class="fgrp"><label>IP Type</label><select id="bb-iptype"><option value="Static">Static</option><option value="Dynamic">Dynamic</option></select></div>
+    <div class="fgrp"><label>Location</label><input id="bb-location" placeholder="Building / Floor"></div>
+    <div class="fgrp"><label>Branch</label><input id="bb-branch" placeholder="Head Office"></div>
+    <div class="fgrp"><label>Department</label><input id="bb-dept" placeholder="IT Department"></div>
+    <div class="fgrp"><label>Assigned To</label><input id="bb-asgn" placeholder="Responsible Person"></div>
+    <div class="fgrp"><label>ISP Contact Name</label><input id="bb-ispname" placeholder="ISP Account Manager"></div>
+    <div class="fgrp"><label>ISP Contact Phone</label><input id="bb-ispphone" placeholder="+974 xxxx xxxx"></div>
+    <div class="fgrp"><label>Monthly Cost (QAR)</label><input id="bb-cost" type="number" min="0" step="0.01" placeholder="0.00"></div>
+    <div class="fgrp"><label>Contract Start</label><input id="bb-cstart" type="date"></div>
+    <div class="fgrp"><label>Contract End</label><input id="bb-cend" type="date"></div>
+    <div class="fgrp"><label>Installation Date</label><input id="bb-instdate" type="date"></div>
+    <div class="fgrp"><label>Router Make</label><input id="bb-rmake" placeholder="e.g. Cisco, TP-Link"></div>
+    <div class="fgrp"><label>Router Model</label><input id="bb-rmodel" placeholder="e.g. ISR4321"></div>
+    <div class="fgrp"><label>Router Serial</label><input id="bb-rserial" placeholder="Serial Number"></div>
+    <div class="fgrp"><label>Status</label><select id="bb-status"><option value="Active">🟢 Active</option><option value="Inactive">⚫ Inactive</option><option value="Suspended">⏸️ Suspended</option><option value="Terminated">❌ Terminated</option></select></div>
+    <div class="fgrp fw"><label>Notes</label><input id="bb-notes" placeholder="Any additional notes"></div>
+  </div></div>
+  <div class="mf"><button class="btn bs bg" onclick="cM('m-bb')">Cancel</button><button class="btn bs" style="background:#0ea5e9;color:#fff;border:none" onclick="saveBB()">Save Connection</button></div>
+  </div>
+</div>
+<div class="mo" id="m-bbupgrade">
+  <div class="md lg"><div class="mh"><h3 id="bbupgrade-modal-title">Add BB Upgrade</h3><button class="mc" onclick="cM('m-bbupgrade')">&#10005;</button></div>
+  <div class="mb"><div class="fg">
+    <div class="fgrp"><label>Provider *</label><input id="bbupg-provider" placeholder="e.g. Ooredoo, Vodafone"></div>
+    <div class="fgrp"><label>Account Number</label><input id="bbupg-account" placeholder="ACC-12345"></div>
+    <div class="fgrp"><label>Service Number</label><input id="bbupg-svcnum" placeholder="e.g. 70123456"></div>
+    <div class="fgrp"><label>Connection Type</label><select id="bbupg-ctype"><option value="Fiber">Fiber</option><option value="DSL">DSL</option><option value="Cable">Cable</option><option value="Wireless">Wireless</option><option value="Leased Line">Leased Line</option><option value="Other">Other</option></select></div>
+    <div class="fgrp"><label>Current Plan</label><input id="bbupg-curplan" placeholder="e.g. Business 100Mbps"></div>
+    <div class="fgrp"><label>Upgrade Plan</label><input id="bbupg-upgplan" placeholder="e.g. Business 200Mbps"></div>
+    <div class="fgrp"><label>Download Speed (Mbps)</label><input id="bbupg-bdown" type="number" min="0" placeholder="200"></div>
+    <div class="fgrp"><label>Location</label><input id="bbupg-location" placeholder="Building / Floor"></div>
+    <div class="fgrp"><label>Branch</label><input id="bbupg-branch" placeholder="Head Office"></div>
+    <div class="fgrp"><label>Department</label><input id="bbupg-dept" placeholder="IT Department"></div>
+    <div class="fgrp"><label>Assigned To</label><input id="bbupg-asgn" placeholder="Responsible Person"></div>
+    <div class="fgrp"><label>ISP Contact Name</label><input id="bbupg-ispname" placeholder="ISP Account Manager"></div>
+    <div class="fgrp"><label>ISP Contact Phone</label><input id="bbupg-ispphone" placeholder="+974 xxxx xxxx"></div>
+    <div class="fgrp"><label>Monthly Cost (QAR)</label><input id="bbupg-cost" type="number" min="0" step="0.01" placeholder="0.00"></div>
+    <div class="fgrp"><label>Contract Start</label><input id="bbupg-cstart" type="date"></div>
+    <div class="fgrp"><label>Activation Date</label><input id="bbupg-actdate" type="date"></div>
+    <div class="fgrp"><label>Router Make</label><input id="bbupg-rmake" placeholder="e.g. Cisco, TP-Link"></div>
+    <div class="fgrp"><label>Router Model</label><input id="bbupg-rmodel" placeholder="e.g. ISR4321"></div>
+    <div class="fgrp"><label>Router Serial</label><input id="bbupg-rserial" placeholder="Serial Number"></div>
+    <div class="fgrp"><label>Status</label><select id="bbupg-status"><option value="Pending">&#9203; Pending</option><option value="Active">&#128994; Active</option><option value="Completed">&#9989; Completed</option><option value="Cancelled">&#10060; Cancelled</option></select></div>
+    <div class="fgrp fw"><label>Notes</label><input id="bbupg-notes" placeholder="Any additional notes"></div>
+  </div></div>
+  <div class="mf"><button class="btn bs bg" onclick="cM('m-bbupgrade')">Cancel</button><button class="btn bs" style="background:#0ea5e9;color:#fff;border:none" onclick="saveBBUpgrade()">Save Upgrade</button></div>
+  </div>
+</div>
+<div class="mo" id="m-roaming">
+  <div class="md lg"><div class="mh"><h3 id="roaming-modal-title">Add Roaming Activation</h3><button class="mc" onclick="cM('m-roaming')">&#10005;</button></div>
+  <div class="mb"><div class="fg">
+    <div class="fgrp"><label>Req Date</label><input id="roam-reqdate" type="date"></div>
+    <div class="fgrp"><label>Customer Number</label><input id="roam-custnum" placeholder="Customer No."></div>
+    <div class="fgrp"><label>Service Number *</label><input id="roam-svcnum" placeholder="+974 5xxx xxxx"></div>
+    <div class="fgrp"><label>Plan</label><input id="roam-plan" placeholder="e.g. Business 50"></div>
+    <div class="fgrp"><label>Employee</label><input id="roam-emp" placeholder="Employee Name"></div>
+    <div class="fgrp"><label>Emp Code</label><input id="roam-empcode" placeholder="EMP-001"></div>
+    <div class="fgrp"><label>Travel Date Start</label><input id="roam-tstart" type="date"></div>
+    <div class="fgrp"><label>Travel Date End</label><input id="roam-tend" type="date"></div>
+    <div class="fgrp"><label>Travel Location</label><input id="roam-loc" placeholder="Country / City"></div>
+    <div class="fgrp"><label>Nationality</label><input id="roam-nat" placeholder="e.g. Qatari"></div>
+    <div class="fgrp"><label>Roaming Pack</label><input id="roam-pack" placeholder="e.g. GCC Pack"></div>
+    <div class="fgrp"><label>Branch</label><input id="roam-branch" placeholder="Head Office"></div>
+    <div class="fgrp"><label>Division</label><input id="roam-div" placeholder="IT Division"></div>
+    <div class="fgrp"><label>SR Number</label><input id="roam-srnum" placeholder="SR-2026-001"></div>
+    <div class="fgrp fw"><label>Remarks</label><input id="roam-remarks" placeholder="Any additional remarks"></div>
+  </div></div>
+  <div class="mf"><button class="btn bs bg" onclick="cM('m-roaming')">Cancel</button><button class="btn bs" style="background:#8b5cf6;color:#fff;border:none" onclick="saveRoaming()">Save</button></div>
+  </div>
+</div>
+<!-- Force Change Password Overlay -->
+<div id="pw-change-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:4000;align-items:center;justify-content:center;padding:20px">
+  <div style="width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;box-shadow:0 32px 80px rgba(0,0,0,.6)">
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:2rem;margin-bottom:8px">&#128272;</div>
+      <div style="font-size:1.1rem;font-weight:700">Set Your New Password</div>
+      <div style="font-size:.72rem;color:var(--muted);font-family:var(--mono);margin-top:4px">First login &#8212; please change your temporary password</div>
+    </div>
+    <div id="pw-change-user-info" style="display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:18px">
+      <div id="pw-change-avatar" style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;color:#fff;flex-shrink:0"></div>
+      <div><div id="pw-change-name" style="font-size:.85rem;font-weight:600"></div><div id="pw-change-role" style="font-size:.65rem;color:var(--muted);font-family:var(--mono)"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <label style="font-size:.74rem;color:var(--muted);display:block;margin-bottom:5px">New Password *</label>
+        <input type="password" id="pw-new1" placeholder="Enter new password" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.82rem;padding:9px 12px;border-radius:8px;outline:none" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#1f2940'" oninput="checkPwStrength()">
+        <div id="pw-strength-bar" style="height:3px;border-radius:2px;margin-top:5px;background:var(--border);overflow:hidden"><div id="pw-strength-fill" style="height:100%;width:0%;transition:all .3s;border-radius:2px"></div></div>
+        <div id="pw-strength-label" style="font-size:.63rem;color:var(--muted);margin-top:3px"></div>
+      </div>
+      <div>
+        <label style="font-size:.74rem;color:var(--muted);display:block;margin-bottom:5px">Confirm Password *</label>
+        <input type="password" id="pw-new2" placeholder="Confirm new password" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.82rem;padding:9px 12px;border-radius:8px;outline:none" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#1f2940'" onkeydown="if(event.key==='Enter')saveNewPassword()">
+      </div>
+      <div id="pw-change-err" style="color:var(--red);font-size:.72rem;display:none"></div>
+      <button onclick="saveNewPassword()" style="width:100%;background:var(--accent);color:#fff;border:none;padding:10px;border-radius:8px;font-family:var(--sans);font-size:.84rem;font-weight:600;cursor:pointer;margin-top:4px">Save New Password &amp; Continue &#8594;</button>
+    </div>
+  </div>
+</div>
+<script src="shared.js"></script>
+<script src="attachments.js"></script>
+<script src="banner.js"></script>
+<script src="about.js"></script>
+<script src="sidebar.js"></script>
+<script src="theme.js"></script>
+<script>
+let eRoamId = null;
+function rRoaming(s=''){
+  const items=(db.roamingActivations||[]).filter(r=>!s||[r.custnum,r.svcnum,r.emp,r.empcode,r.loc,r.branch,r.div,r.srnum,r.pack,r.nat].some(v=>(v||'').toLowerCase().includes(s.toLowerCase())));
+  document.getElementById('roaming-count').textContent=items.length;
+  document.getElementById('roaming-tb').innerHTML=items.length?items.map((r,i)=>`<tr onclick="viewRoaming('${r.id}')" style="cursor:pointer">
+    <td style="font-family:var(--mono);font-size:.7rem">${i+1}</td>
+    <td style="font-size:.73rem">${r.reqdate||'&#8212;'}</td>
+    <td style="font-size:.73rem">${esc(r.custnum)||'&#8212;'}</td>
+    <td style="font-family:var(--mono);font-size:.73rem">${esc(r.svcnum)}</td>
+    <td style="font-size:.73rem">${esc(r.plan)||'&#8212;'}</td>
+    <td style="font-size:.73rem">${esc(r.emp)||'&#8212;'}</td>
+    <td style="font-family:var(--mono);font-size:.7rem">${esc(r.empcode)||'&#8212;'}</td>
+    <td style="font-size:.73rem">${r.tstart||'&#8212;'}</td>
+    <td style="font-size:.73rem">${r.tend||'&#8212;'}</td>
+    <td style="font-size:.73rem">${esc(r.loc)||'&#8212;'}</td>
+    <td style="font-size:.73rem">${esc(r.nat)||'&#8212;'}</td>
+    <td style="font-size:.73rem">${esc(r.pack)||'&#8212;'}</td>
+    <td style="font-size:.73rem">${esc(r.branch)||'&#8212;'}</td>
+    <td style="font-size:.73rem">${esc(r.div)||'&#8212;'}</td>
+    <td style="font-family:var(--mono);font-size:.7rem">${esc(r.srnum)||'&#8212;'}</td>
+    <td style="font-size:.73rem">${esc(r.remarks)||'&#8212;'}</td>
+    <td><div style="display:flex;gap:3px" onclick="event.stopPropagation()"><button class="btn bg bs bi" onclick="editRoaming('${r.id}')">&#9999;&#65039;</button><button class="btn bs bi" onclick="printSimUtils('Roaming Activation','${r.id}')" title="Print Roaming Letter" style="background:#0ea5e9;color:#fff;border-color:#0ea5e9">&#128196;</button><button class="btn bd bs bi" onclick="delRoaming('${r.id}')">&#128465;&#65039;</button></div></td>
+  </tr>`).join(''):'<tr><td colspan="17" style="text-align:center;padding:26px;color:var(--muted)">No roaming activations found</td></tr>';
+}
+function openAddRoaming(){
+  eRoamId=null;
+  document.getElementById('roaming-modal-title').textContent='Add Roaming Activation';
+  ['reqdate','custnum','svcnum','plan','emp','empcode','tstart','tend','loc','nat','pack','branch','div','srnum','remarks'].forEach(f=>{const el=document.getElementById('roam-'+f);if(el)el.value='';});
+  oM('m-roaming');
+}
+function editRoaming(id){
+  const r=db.roamingActivations.find(x=>x.id===id);
+  if(!r)return;
+  eRoamId=id;
+  document.getElementById('roaming-modal-title').textContent='Edit Roaming Activation';
+  document.getElementById('roam-reqdate').value=r.reqdate||'';
+  document.getElementById('roam-custnum').value=r.custnum||'';
+  document.getElementById('roam-svcnum').value=r.svcnum||'';
+  document.getElementById('roam-plan').value=r.plan||'';
+  document.getElementById('roam-emp').value=r.emp||'';
+  document.getElementById('roam-empcode').value=r.empcode||'';
+  document.getElementById('roam-tstart').value=r.tstart||'';
+  document.getElementById('roam-tend').value=r.tend||'';
+  document.getElementById('roam-loc').value=r.loc||'';
+  document.getElementById('roam-nat').value=r.nat||'';
+  document.getElementById('roam-pack').value=r.pack||'';
+  document.getElementById('roam-branch').value=r.branch||'';
+  document.getElementById('roam-div').value=r.div||'';
+  document.getElementById('roam-srnum').value=r.srnum||'';
+  document.getElementById('roam-remarks').value=r.remarks||'';
+  oM('m-roaming');
+}
+async function saveRoaming(){
+  const svcnum=document.getElementById('roam-svcnum').value.trim();
+  if(!svcnum){toast('Service Number required','error');return;}
+  const p={
+    req_date:document.getElementById('roam-reqdate').value||null,
+    customer_number:document.getElementById('roam-custnum').value.trim(),
+    service_number:svcnum,
+    plan:document.getElementById('roam-plan').value.trim(),
+    employee_name:document.getElementById('roam-emp').value.trim(),
+    employee_code:document.getElementById('roam-empcode').value.trim(),
+    travel_date_start:document.getElementById('roam-tstart').value||null,
+    travel_date_end:document.getElementById('roam-tend').value||null,
+    travel_location:document.getElementById('roam-loc').value.trim(),
+    nationality:document.getElementById('roam-nat').value.trim(),
+    roaming_pack:document.getElementById('roam-pack').value.trim(),
+    branch:document.getElementById('roam-branch').value.trim(),
+    division:document.getElementById('roam-div').value.trim(),
+    sr_number:document.getElementById('roam-srnum').value.trim(),
+    remarks:document.getElementById('roam-remarks').value.trim(),
+    created_by:cu.name
+  };
+  try{
+    if(eRoamId)await api('PUT',`/api/roaming-activations/${eRoamId}`,p);
+    else await api('POST','/api/roaming-activations',p);
+    await loadAll();cM('m-roaming');toast(eRoamId?'Updated':'Added','success');render();
+  }catch(e){toast(e.message,'error');}
+}
+async function delRoaming(id){
+  const r=db.roamingActivations.find(x=>x.id===id);
+  if(!r||!confirm('Delete this roaming activation?'))return;
+  try{await api('DELETE',`/api/roaming-activations/${id}`);await loadAll();toast('Deleted','success');render();}
+  catch(e){toast(e.message,'error');}
+}
+let eBBUpgId = null;
+function openAddBBUpgrade(){
+  eBBUpgId = null;
+  document.getElementById('bbupgrade-modal-title').textContent = 'Add BB Upgrade';
+  ['bbupg-provider','bbupg-account','bbupg-svcnum','bbupg-curplan','bbupg-upgplan','bbupg-bdown','bbupg-location','bbupg-branch','bbupg-dept','bbupg-asgn','bbupg-ispname','bbupg-ispphone','bbupg-cost','bbupg-rmake','bbupg-rmodel','bbupg-rserial','bbupg-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('bbupg-ctype').value='Fiber';
+  document.getElementById('bbupg-status').value='Pending';
+  document.getElementById('bbupg-cstart').value='';
+  document.getElementById('bbupg-actdate').value='';
+  oM('m-bbupgrade');
+}
+function editBBUpgrade(id){
+  const b=db.bbUpgrades.find(x=>x.id===id);if(!b)return;
+  eBBUpgId=id;
+  document.getElementById('bbupgrade-modal-title').textContent='Edit BB Upgrade: '+b.ref;
+  document.getElementById('bbupg-provider').value=b.provider;
+  document.getElementById('bbupg-account').value=b.account;
+  document.getElementById('bbupg-svcnum').value=b.svcnum;
+  document.getElementById('bbupg-ctype').value=b.ctype;
+  document.getElementById('bbupg-curplan').value=b.curPlan;
+  document.getElementById('bbupg-upgplan').value=b.upgPlan;
+  document.getElementById('bbupg-bdown').value=b.bdown;
+  document.getElementById('bbupg-location').value=b.location;
+  document.getElementById('bbupg-branch').value=b.branch;
+  document.getElementById('bbupg-dept').value=b.dept;
+  document.getElementById('bbupg-asgn').value=b.asgn;
+  document.getElementById('bbupg-ispname').value=b.ispname;
+  document.getElementById('bbupg-ispphone').value=b.ispphone;
+  document.getElementById('bbupg-cost').value=b.cost;
+  document.getElementById('bbupg-cstart').value=b.cstart;
+  document.getElementById('bbupg-actdate').value=b.actDate;
+  document.getElementById('bbupg-rmake').value=b.rmake;
+  document.getElementById('bbupg-rmodel').value=b.rmodel;
+  document.getElementById('bbupg-rserial').value=b.rserial;
+  document.getElementById('bbupg-status').value=b.status;
+  document.getElementById('bbupg-notes').value=b.notes;
+  oM('m-bbupgrade');
+}
+async function saveBBUpgrade(){
+  const provider=document.getElementById('bbupg-provider').value.trim();
+  if(!provider)return toast('Provider is required','error');
+  const payload={
+    provider,
+    account_number:document.getElementById('bbupg-account').value.trim()||null,
+    service_number:document.getElementById('bbupg-svcnum').value.trim()||null,
+    connection_type:document.getElementById('bbupg-ctype').value,
+    current_plan:document.getElementById('bbupg-curplan').value.trim()||null,
+    upgrade_plan:document.getElementById('bbupg-upgplan').value.trim()||null,
+    bandwidth_down:parseInt(document.getElementById('bbupg-bdown').value)||0,
+    location:document.getElementById('bbupg-location').value.trim()||null,
+    branch:document.getElementById('bbupg-branch').value.trim()||null,
+    department:document.getElementById('bbupg-dept').value.trim()||null,
+    assigned_to:document.getElementById('bbupg-asgn').value.trim()||null,
+    isp_contact_name:document.getElementById('bbupg-ispname').value.trim()||null,
+    isp_contact_phone:document.getElementById('bbupg-ispphone').value.trim()||null,
+    monthly_cost:parseFloat(document.getElementById('bbupg-cost').value)||0,
+    contract_start:document.getElementById('bbupg-cstart').value||null,
+    activation_date:document.getElementById('bbupg-actdate').value||null,
+    router_make:document.getElementById('bbupg-rmake').value.trim()||null,
+    router_model:document.getElementById('bbupg-rmodel').value.trim()||null,
+    router_serial:document.getElementById('bbupg-rserial').value.trim()||null,
+    status:document.getElementById('bbupg-status').value,
+    notes:document.getElementById('bbupg-notes').value.trim()||null,
+    created_by:cu?cu.name:'System'
+  };
+  try{
+    if(eBBUpgId)await api('PUT',`/api/broadband-upgrades/${eBBUpgId}`,payload);
+    else await api('POST','/api/broadband-upgrades',payload);
+    cM('m-bbupgrade');await loadAll();toast(eBBUpgId?'Upgrade updated':'Upgrade added','success');render();
+  }catch(e){toast(e.message,'error');}
+}
+async function delBBUpgrade(id){
+  const b=db.bbUpgrades.find(x=>x.id===id);
+  if(!b||!confirm(`Delete upgrade "${b.ref} — ${b.provider}"?`))return;
+  try{await api('DELETE',`/api/broadband-upgrades/${id}`);await loadAll();toast('Upgrade deleted','success');render();}
+  catch(e){toast(e.message,'error');}
+}
+
+let eSimUpgId = null;
+function fillCurrentSimPlan(svcnum) {
+  const sim = (db.simCards || []).find(x => x.svcnum === svcnum);
+  document.getElementById('simupg-custname').value = sim ? sim.custname : '';
+  document.getElementById('simupg-empname').value = sim ? sim.empname : '';
+  document.getElementById('simupg-branch').value = sim ? sim.branch : '';
+  document.getElementById('simupg-curplan').value = sim ? sim.plan : '';
+  document.getElementById('simupg-curaddon').value = sim ? sim.addon : '';
+}
+function openAddSimPlanUpgrade() {
+  eSimUpgId = null;
+  document.getElementById('simupg-modal-title').textContent = 'Upgrade SIM Plan';
+  const sel = document.getElementById('simupg-svcnum');
+  sel.disabled = false;
+  sel.innerHTML = '<option value="">— Select Service Number —</option>' +
+    (db.simCards || []).slice().sort((a, b) => a.custname.localeCompare(b.custname)).map(s => `<option value="${s.svcnum}">${s.svcnum} (${s.custname})</option>`).join('');
+  ['simupg-custname', 'simupg-empname', 'simupg-branch', 'simupg-curplan', 'simupg-curaddon', 'simupg-newplan', 'simupg-newaddon', 'simupg-remarks'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('simupg-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('simupg-status').value = 'Pending';
+  oM('m-simplanupgrade');
+}
+function editSimPlanUpgrade(id) {
+  const u = db.simPlanUpgrades.find(x => x.id === id); if (!u) return;
+  eSimUpgId = id;
+  document.getElementById('simupg-modal-title').textContent = 'Edit SIM Plan Upgrade: ' + u.ref;
+  const sel = document.getElementById('simupg-svcnum');
+  sel.innerHTML = `<option value="${u.svcnum}" selected>${u.svcnum}</option>`;
+  sel.disabled = true;
+  document.getElementById('simupg-custname').value = u.custname;
+  document.getElementById('simupg-empname').value = u.empname;
+  document.getElementById('simupg-branch').value = u.branch;
+  document.getElementById('simupg-curplan').value = u.curPlan;
+  document.getElementById('simupg-curaddon').value = u.curAddon;
+  document.getElementById('simupg-newplan').value = u.newPlan;
+  document.getElementById('simupg-newaddon').value = u.newAddon;
+  document.getElementById('simupg-date').value = u.upgDate;
+  document.getElementById('simupg-status').value = u.status;
+  document.getElementById('simupg-remarks').value = u.remarks;
+  oM('m-simplanupgrade');
+}
+async function saveSimPlanUpgrade() {
+  const svcnum = document.getElementById('simupg-svcnum').value.trim();
+  const newPlan = document.getElementById('simupg-newplan').value.trim();
+  if (!svcnum) return toast('Service number is required', 'error');
+  if (!newPlan) return toast('New plan is required', 'error');
+  const sim = (db.simCards || []).find(x => x.svcnum === svcnum);
+  const payload = {
+    service_number: svcnum,
+    customer_name: document.getElementById('simupg-custname').value.trim() || (sim ? sim.custname : null),
+    employee_name: document.getElementById('simupg-empname').value.trim() || (sim ? sim.empname : null),
+    employee_id: sim ? sim.empid : null,
+    branch: document.getElementById('simupg-branch').value.trim() || (sim ? sim.branch : null),
+    department: sim ? sim.dept : null,
+    current_plan: document.getElementById('simupg-curplan').value.trim() || null,
+    current_addon_plans: document.getElementById('simupg-curaddon').value.trim() || null,
+    new_plan: newPlan,
+    new_addon_plans: document.getElementById('simupg-newaddon').value.trim() || null,
+    upgrade_date: document.getElementById('simupg-date').value || null,
+    status: document.getElementById('simupg-status').value,
+    remarks: document.getElementById('simupg-remarks').value.trim() || null,
+    created_by: cu ? cu.name : 'System'
+  };
+  try {
+    if (eSimUpgId) await api('PUT', `/api/sim-plan-upgrades/${eSimUpgId}`, payload);
+    else await api('POST', '/api/sim-plan-upgrades', payload);
+    cM('m-simplanupgrade'); await loadAll(); toast(eSimUpgId ? 'Upgrade updated' : 'Plan upgrade recorded', 'success'); render();
+  } catch (e) { toast(e.message || 'Error saving upgrade', 'error'); }
+}
+async function delSimPlanUpgrade(id) {
+  const u = db.simPlanUpgrades.find(x => x.id === id);
+  if (!u || !confirm(`Delete plan upgrade "${u.ref} — ${u.svcnum}"?`)) return;
+  try { await api('DELETE', `/api/sim-plan-upgrades/${id}`); await loadAll(); toast('Plan upgrade deleted', 'success'); render(); }
+  catch (e) { toast(e.message, 'error'); }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  initPage('telecom', 'telecom', 'simdash');startClock();
+  // re-wire nav items
+});
+</script>
+</body>
+</html>

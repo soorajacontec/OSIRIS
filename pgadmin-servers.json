@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Osiris DB",
+      "Group": "Docker",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "osiris",
+      "Username": "osiris_user",
+      "SSLMode": "prefer",
+      "PassFile": "/tmp/pgpassfile"
+    }
+  }
+}

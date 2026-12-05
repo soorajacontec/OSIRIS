@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O.S.I.R.I.S — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<script>try{if(localStorage.getItem("osiris_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+</head>
+<body>
+<div id="toasts"></div>
+
+<!-- LOGIN -->
+<div id="ls">
+  <div class="lbox">
+    <div class="lg-logo"><img id="lg-img" alt="" style="display:none;max-width:150px;max-height:90px;margin:0 auto 12px;object-fit:contain"><div class="big">O.S.I.R.I.S</div><div class="sub">OPERATIONS SUPPORT INCIDENT RESOLUTION INFORMATION SYSTEM</div></div>
+    <p style="text-align:center;font-size:.76rem;color:var(--muted);margin-bottom:14px">Sign in</p>
+    <div class="ucards" id="ucards"></div>
+    <div id="pwp" style="display:none;margin-top:14px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px">
+        <div id="pwa" style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;color:#fff;flex-shrink:0"></div>
+        <div><div id="pwn" style="font-size:.86rem;font-weight:600"></div><div style="font-size:.66rem;color:var(--muted);font-family:var(--mono)">Enter password</div></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <input type="password" id="pwi" placeholder="Password" style="flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.78rem;padding:8px 11px;border-radius:9px;outline:none" onkeydown="if(event.key==='Enter')doLogin()" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#1f2940'">
+        <button onclick="doLogin()" style="background:var(--accent);color:#fff;border:none;padding:8px 14px;border-radius:9px;font-family:var(--sans);font-size:.78rem;font-weight:500;cursor:pointer">Login</button>
+      </div>
+      <div id="pwe" style="color:var(--red);font-size:.7rem;margin-top:7px;display:none">Incorrect password.</div>
+      <button onclick="cancelLogin()" style="background:none;border:none;color:var(--muted);font-size:.7rem;cursor:pointer;margin-top:7px;font-family:var(--sans)">&#8592; Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- Force Change Password Overlay -->
+<div id="pw-change-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:4000;align-items:center;justify-content:center;padding:20px">
+  <div style="width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;box-shadow:0 32px 80px rgba(0,0,0,.6)">
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:2rem;margin-bottom:8px">&#128272;</div>
+      <div style="font-size:1.1rem;font-weight:700">Set Your New Password</div>
+      <div style="font-size:.72rem;color:var(--muted);font-family:var(--mono);margin-top:4px">First login &#8212; please change your temporary password</div>
+    </div>
+    <div id="pw-change-user-info" style="display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:18px">
+      <div id="pw-change-avatar" style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;color:#fff;flex-shrink:0"></div>
+      <div><div id="pw-change-name" style="font-size:.85rem;font-weight:600"></div><div id="pw-change-role" style="font-size:.65rem;color:var(--muted);font-family:var(--mono)"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <label style="font-size:.74rem;color:var(--muted);display:block;margin-bottom:5px">New Password *</label>
+        <input type="password" id="pw-new1" placeholder="Enter new password" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.82rem;padding:9px 12px;border-radius:8px;outline:none" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#1f2940'" oninput="checkPwStrength()">
+        <div id="pw-strength-bar" style="height:3px;border-radius:2px;margin-top:5px;background:var(--border);overflow:hidden"><div id="pw-strength-fill" style="height:100%;width:0%;transition:all .3s;border-radius:2px"></div></div>
+        <div id="pw-strength-label" style="font-size:.63rem;color:var(--muted);margin-top:3px"></div>
+      </div>
+      <div>
+        <label style="font-size:.74rem;color:var(--muted);display:block;margin-bottom:5px">Confirm Password *</label>
+        <input type="password" id="pw-new2" placeholder="Confirm new password" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.82rem;padding:9px 12px;border-radius:8px;outline:none" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#1f2940'" onkeydown="if(event.key==='Enter')saveNewPassword()">
+      </div>
+      <div id="pw-change-err" style="color:var(--red);font-size:.72rem;display:none"></div>
+      <button onclick="saveNewPassword()" style="width:100%;background:var(--accent);color:#fff;border:none;padding:10px;border-radius:8px;font-family:var(--sans);font-size:.84rem;font-weight:600;cursor:pointer;margin-top:4px">Save New Password &amp; Continue &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="about.js"></script>
+<script src="sidebar.js"></script>
+<script src="theme.js"></script>
+<script>
+
+// Username + password login (the account list is no longer exposed to visitors)
+function renderLogin(){
+  const c=document.getElementById('ucards'); if(!c) return;
+  c.style.display='block';
+  const st='width:100%;box-sizing:border-box;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.82rem;padding:10px 12px;border-radius:9px;margin-bottom:10px';
+  c.innerHTML=`<input id="lui" placeholder="Username" autocomplete="username" style="${st}"><input id="lpw" type="password" placeholder="Password" autocomplete="current-password" style="${st}"><div id="lerr" style="color:var(--red);font-size:.72rem;margin-bottom:8px;display:none"></div><button id="lbtn" style="width:100%;background:var(--accent);color:#fff;border:none;padding:10px;border-radius:9px;font-family:var(--sans);font-size:.84rem;font-weight:600;cursor:pointer">Sign in</button>`;
+  document.getElementById('lbtn').onclick=doLoginForm;
+  ['lui','lpw'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')doLoginForm();}));
+  document.getElementById('lui').focus();
+}
+async function doLoginForm(){
+  const un=document.getElementById('lui').value.trim(), pw=document.getElementById('lpw').value, err=document.getElementById('lerr');
+  err.style.display='none';
+  if(!un||!pw){err.textContent='Enter username and password';err.style.display='block';return;}
+  try{
+    const res=await api('POST','/api/login',{user_id:un,password:pw});
+    sessionStorage.setItem('osiris_token',res.token);
+    pid=res.user_id;
+    await loadUsers();
+    const u=USERS.find(x=>x.id===pid);
+    if(!u) throw new Error('Account not found');
+    u.mustChangePw=res.must_change_password;
+    if(u.mustChangePw){showPwChangeOverlay(u);}else{login(pid);}
+  }catch(e){
+    err.textContent=e.message||'Login failed';err.style.display='block';
+    document.getElementById('lpw').value='';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderLogin(); });
+(function(){
+  const show=s=>{const im=document.getElementById('lg-img'); if(im&&s){im.src=s;im.style.display='block';}};
+  document.addEventListener('DOMContentLoaded',()=>{
+    show(localStorage.getItem('ffc_app_logo')||'');
+    fetch('/api/login-logo').then(r=>r.json()).then(d=>{ if(d.logo){show(d.logo);localStorage.setItem('ffc_app_logo',d.logo);}else{localStorage.removeItem('ffc_app_logo');const im=document.getElementById('lg-img');if(im)im.style.display='none';} }).catch(()=>{});
+  });
+})();
+</script>
+</body>
+</html>
