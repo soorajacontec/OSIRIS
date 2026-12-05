@@ -78,7 +78,7 @@ Full walkthroughs: [`USER_GUIDE.md`](USER_GUIDE.md) or the in-app **Documentatio
 ## 🚀 Quick start
 
 ```bash
-git clone <your-repo-url> osiris && cd osiris
+git clone https://github.com/soorajacontec/OSIRIS && cd osiris
 
 cp .env.example .env          # then set DB_PASSWORD, PGADMIN_PASSWORD, SESSION_SECRET
 docker compose up -d --build
