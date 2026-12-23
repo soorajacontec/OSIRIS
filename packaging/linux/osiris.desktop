@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=O.S.I.R.I.S
+Comment=IT Management Platform
+Exec=xdg-open http://localhost:8338
+Icon=web-browser
+Categories=Office;Network;
+Terminal=false

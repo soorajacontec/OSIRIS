@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>O.S.I.R.I.S for Windows - Installation, Configuration and Maintenance Guide</title>
+<style>
+@page{size:A4;margin:20mm 18mm 20mm 18mm}
+@page :first{margin:0}
+body{margin:0;font:10.5pt/1.5 "Segoe UI","Helvetica Neue",Arial,sans-serif;color:#1d2433}
+.cover{height:296mm;overflow:hidden;background:#0f2742;color:#fff;padding:90mm 24mm 0;box-sizing:border-box;page-break-after:always}
+.cover h1{font-size:34pt;margin:0 0 6mm;border:0;color:#fff}
+.cover p{font-size:14pt;color:#b9cdea;margin:2mm 0}
+.cover .meta{margin-top:70mm;font-size:10pt;color:#8fa8c9}
+h1{font-size:19pt;color:#0f2742;border-bottom:2px solid #2f6fb5;padding-bottom:2mm;margin:0 0 5mm;page-break-before:always}
+h2{font-size:13pt;color:#2f6fb5;margin:7mm 0 2mm}
+h3{font-size:11pt;margin:5mm 0 1mm}
+code,pre{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:9pt}
+code{background:#eef2f7;padding:0 3px;border-radius:3px}
+pre{background:#101b2d;color:#e6edf7;padding:3mm 4mm;border-radius:4px;white-space:pre-wrap;page-break-inside:avoid}
+table{border-collapse:collapse;width:100%;margin:3mm 0;page-break-inside:avoid}
+th,td{border:1px solid #cdd6e3;padding:1.6mm 2.5mm;text-align:left;vertical-align:top;font-size:9.5pt}
+th{background:#e8eef7}
+.note,.warn{padding:2.5mm 4mm;margin:3mm 0;border-left:4px solid #2f6fb5;background:#eef4fb;page-break-inside:avoid}
+.warn{border-color:#c0392b;background:#fdeeee}
+ol,ul{margin:1mm 0 2mm;padding-left:6mm}
+.toc li{margin:1mm 0}
+</style></head><body>
+
+<div class="cover"><h1>O.S.I.R.I.S</h1>
+<p>IT Management Platform &mdash; Windows Edition</p>
+<p><b>Installation, Configuration &amp; Maintenance Guide</b></p>
+<p class="meta">Docker-based &middot; runs in your web browser<br>Windows 10 (2004+) / Windows 11, x64</p></div>
+
+<div style="page-break-after:always"><h2 style="margin-top:0">Contents</h2><ol class="toc">
+<li>Overview</li><li>Requirements</li><li>Installation</li><li>First start &amp; signing in</li>
+<li>Configuration</li><li>Daily operation (command reference)</li><li>Backup &amp; restore</li>
+<li>Updating</li><li>Maintenance</li><li>Troubleshooting</li><li>Uninstalling</li><li>Appendix: files &amp; ports</li></ol></div>
+
+<h1 style="page-break-before:avoid">1. Overview</h1>
+<p>The Windows edition packages O.S.I.R.I.S as three Docker containers managed by a single launcher, <code>OSIRIS.exe</code>. Users work entirely in a web browser; nothing else is installed on their PCs.</p>
+<table><tr><th>Container</th><th>Purpose</th></tr>
+<tr><td><code>osiris-app</code></td><td>Node.js web application and API (port 8338 on the host)</td></tr>
+<tr><td><code>osiris-db</code></td><td>PostgreSQL 16 database; data kept in the Docker volume <code>osiris_postgres_data</code></td></tr>
+<tr><td><code>osiris-backup</code></td><td>Nightly database dump to the <code>backups</code> folder (14 days kept)</td></tr></table>
+<p>The launcher unpacks the application to <code>%LOCALAPPDATA%\OSIRIS</code>, starts Docker Desktop when needed, builds and starts the containers, and opens the browser.</p>
+
+<h1>2. Requirements</h1>
+<table><tr><th>Item</th><th>Requirement</th></tr>
+<tr><td>Operating system</td><td>Windows 10 version 2004 (build 19041) or newer, or Windows 11; 64-bit</td></tr>
+<tr><td>Docker</td><td>Docker Desktop with the WSL 2 backend (installed automatically by <code>install.ps1</code> if winget is available)</td></tr>
+<tr><td>Memory</td><td>8 GB RAM recommended (the stack itself is limited to about 1.6 GB)</td></tr>
+<tr><td>Disk</td><td>5 GB free for images, plus space for data and backups</td></tr>
+<tr><td>Network</td><td>Internet access on first run only (to download base images, about 300 MB)</td></tr>
+<tr><td>Rights</td><td>Administrator rights only to install Docker Desktop (and to open a firewall port for LAN access)</td></tr></table>
+<div class="note">Virtualisation must be enabled in the BIOS/UEFI, and Windows features <i>Virtual Machine Platform</i> and <i>Windows Subsystem for Linux</i> must be available. Docker Desktop's installer enables them; a restart may be required.</div>
+
+<h1>3. Installation</h1>
+<h2>3.1 One-step installation (recommended)</h2>
+<ol><li>Copy the <code>windows</code> folder (containing <code>install.ps1</code> and <code>dist\OSIRIS.exe</code>) to the PC.</li>
+<li>Open PowerShell in that folder and run:</li></ol>
+<pre>powershell -ExecutionPolicy Bypass -File .\install.ps1</pre>
+<p>The script checks Windows, installs Docker Desktop if missing (an administrator prompt appears), copies <code>OSIRIS.exe</code> to <code>%LOCALAPPDATA%\OSIRIS</code> and starts the application.</p>
+<table><tr><th>Option</th><th>Effect</th></tr>
+<tr><td><code>-Lan</code></td><td>Enable access from other PCs and add a firewall rule (run after a normal install)</td></tr>
+<tr><td><code>-Url &lt;link&gt;</code></td><td>Download <code>OSIRIS.exe</code> from an intranet/web location if not found locally</td></tr>
+<tr><td><code>-ExePath &lt;file&gt;</code></td><td>Use a specific <code>OSIRIS.exe</code></td></tr>
+<tr><td><code>-SkipDocker</code></td><td>Do not attempt to install Docker Desktop</td></tr></table>
+<div class="note">If Windows asks for a restart after Docker Desktop is installed, restart and run the script again; it continues where it stopped.</div>
+
+<h2>3.2 Manual installation</h2>
+<ol><li>Install Docker Desktop from docker.com, choose the WSL 2 backend, restart if prompted, and start it once to accept the licence.</li>
+<li>Double-click <code>OSIRIS.exe</code>.</li></ol>
+
+<h2>3.3 What happens on first run</h2>
+<ul><li>Files are unpacked to <code>%LOCALAPPDATA%\OSIRIS</code>.</li>
+<li><code>.env</code> is created with a random database password and session secret.</li>
+<li>Docker images are built (several minutes the first time; seconds afterwards).</li>
+<li>A desktop shortcut named <b>OSIRIS</b> is created, and the browser opens at <code>http://localhost:8338</code>.</li></ul>
+
+<h1>4. First start &amp; signing in</h1>
+<ol><li>Open <code>http://localhost:8338</code> (the desktop shortcut does this).</li>
+<li>Sign in with the default Super Admin account:<table><tr><th>User</th><th>Password</th></tr><tr><td><code>u0</code></td><td><code>admin@123</code></td></tr></table>The application forces a password change at first sign-in. The built-in User Guide (<code>Documentation</code> button) describes the rest of the interface.</li>
+<li>Choose a strong new password, then create user accounts under <i>Administration</i>.</li></ol>
+<div class="warn">Do not skip the password change. Anyone who can reach the URL can attempt to sign in.</div>
+
+<h1>5. Configuration</h1>
+<h2>5.1 The <code>.env</code> file</h2>
+<p>Located at <code>%LOCALAPPDATA%\OSIRIS\.env</code> (<code>OSIRIS.exe folder</code> opens the directory). Edit with Notepad, then apply with <code>OSIRIS.exe restart</code>.</p>
+<table><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr>
+<tr><td><code>DB_PASSWORD</code></td><td>random</td><td>Database password. Tied to the data volume: do not change it after first run.</td></tr>
+<tr><td><code>SESSION_SECRET</code></td><td>random</td><td>Signs login tokens. Changing it logs everyone out.</td></tr>
+<tr><td><code>OSIRIS_PORT</code></td><td>8338</td><td>Port on the host. Change if 8338 is already in use.</td></tr>
+<tr><td><code>OSIRIS_BIND</code></td><td>127.0.0.1</td><td><code>127.0.0.1</code> = this PC only; <code>0.0.0.0</code> = whole network. Prefer <code>OSIRIS.exe lan on|off</code>.</td></tr>
+<tr><td><code>CORS_ORIGIN</code></td><td>(empty)</td><td>Empty = same-origin only. Normally leave empty.</td></tr>
+<tr><td><code>TZ</code></td><td>UTC</td><td>Container time zone, as an IANA name, e.g. <code>Asia/Dubai</code>.</td></tr></table>
+<div class="warn"><b>Keep a copy of <code>.env</code>.</b> If it is lost while the database volume still exists, the database password is unknown and the data cannot be opened. Store a copy with your backups.</div>
+
+<h2>5.2 Sharing with other PCs</h2>
+<ol><li>Run <code>OSIRIS.exe lan on</code>. The launcher prints the addresses, e.g. <code>http://192.168.1.20:8338</code>.</li>
+<li>If other PCs cannot connect, allow the port once in an <b>administrator</b> prompt:
+<pre>netsh advfirewall firewall add rule name="OSIRIS" dir=in action=allow protocol=TCP localport=8338</pre></li>
+<li>Give the host PC a fixed IP address (or a DHCP reservation) and keep it powered on and signed in.</li></ol>
+<p>Disable again with <code>OSIRIS.exe lan off</code>. The connection is plain HTTP; use it only on trusted networks, or put a reverse proxy with HTTPS in front.</p>
+
+<h2>5.3 Start with Windows</h2>
+<p>Containers use the restart policy <code>unless-stopped</code>, so they return automatically whenever Docker Desktop starts. In Docker Desktop &rarr; <i>Settings &rarr; General</i>, enable <b>Start Docker Desktop when you sign in</b>. For an unattended server PC, also configure Windows automatic sign-in.</p>
+
+<h2>5.4 Resource limits</h2>
+<p>Defaults (postgres 1 GB, app 512 MB, backup 64 MB) are set in <code>docker-compose.yml</code>. Overall Docker memory is set in Docker Desktop &rarr; <i>Settings &rarr; Resources</i>, or in <code>%UserProfile%\.wslconfig</code> (<code>[wsl2] memory=4GB</code>).</p>
+
+<h1>6. Daily operation</h1>
+<p>Run these from a terminal in <code>%LOCALAPPDATA%\OSIRIS</code>, or call the executable by path.</p>
+<table><tr><th>Command</th><th>Action</th></tr>
+<tr><td><code>OSIRIS.exe</code> / <code>start</code></td><td>Start everything and open the browser</td></tr>
+<tr><td><code>OSIRIS.exe stop</code></td><td>Stop the containers (data is kept)</td></tr>
+<tr><td><code>OSIRIS.exe restart</code></td><td>Stop and start again (applies <code>.env</code> changes)</td></tr>
+<tr><td><code>OSIRIS.exe status</code></td><td>Container state and access URLs</td></tr>
+<tr><td><code>OSIRIS.exe logs</code></td><td>Follow the application log (Ctrl+C to exit)</td></tr>
+<tr><td><code>OSIRIS.exe backup</code></td><td>Dump the database to <code>backups\osiris-manual-&lt;date&gt;.dump</code></td></tr>
+<tr><td><code>OSIRIS.exe lan on|off</code></td><td>Allow / forbid access from other PCs</td></tr>
+<tr><td><code>OSIRIS.exe open</code></td><td>Open the browser only</td></tr>
+<tr><td><code>OSIRIS.exe folder</code></td><td>Open the install folder</td></tr>
+<tr><td><code>OSIRIS.exe uninstall [--purge]</code></td><td>See section 11</td></tr></table>
+
+<h1>7. Backup &amp; restore</h1>
+<h2>7.1 Backup layers</h2>
+<table><tr><th>Layer</th><th>Where</th><th>How</th></tr>
+<tr><td>Nightly dump</td><td><code>%LOCALAPPDATA%\OSIRIS\backups</code></td><td>Automatic (<code>osiris-backup</code> container), 14 days kept</td></tr>
+<tr><td>Manual dump</td><td>same folder</td><td><code>OSIRIS.exe backup</code></td></tr>
+<tr><td>In-app backup</td><td>Docker volume <code>osiris_auto_backups</code> / download</td><td><i>Administration &rarr; Backup &amp; Restore</i>: full download, periodic schedule, verification</td></tr></table>
+<div class="warn">All of these live on the same PC. Copy the <code>backups</code> folder and <code>.env</code> to another disk or a network share regularly (for example with a scheduled Robocopy task).</div>
+
+<h2>7.2 Restore from the application</h2>
+<p>Sign in as administrator, open <i>Administration &rarr; Backup &amp; Restore</i>, use <b>Verify a backup file</b> first, then <b>Restore from Backup</b>. This replaces all current data.</p>
+
+<h2>7.3 Restore a <code>.dump</code> file from the command line</h2>
+<p>Use this on a rebuilt PC or when the application cannot start. Put the file in the <code>backups</code> folder, make sure the stack is running, then run (Command Prompt syntax, which also works from PowerShell as shown):</p>
+<pre>cd /d %LOCALAPPDATA%\OSIRIS
+cmd /c "docker exec -i osiris-db pg_restore --clean --if-exists -U osiris_user -d osiris &lt; backups\FILE.dump"</pre>
+<p>Afterwards run <code>OSIRIS.exe restart</code>.</p>
+
+<h2>7.4 Moving to a new PC</h2>
+<ol><li>On the old PC: <code>OSIRIS.exe backup</code>; copy the newest dump from <code>backups</code>.</li>
+<li>On the new PC: install (section 3) and let it start once. It generates its own <code>.env</code>; keep it.</li>
+<li>Restore the dump as in 7.3, or through <i>Administration &rarr; Backup &amp; Restore</i>.</li></ol>
+<p>Users, permissions and data come across with the dump. Everyone simply signs in again.</p>
+
+<h1>8. Updating</h1>
+<ol><li>Run <code>OSIRIS.exe backup</code>.</li>
+<li>Replace <code>OSIRIS.exe</code> in <code>%LOCALAPPDATA%\OSIRIS</code> with the new version (or run the new <code>install.ps1</code>).</li>
+<li>Run <code>OSIRIS.exe</code>. It detects the changed application files, rebuilds the images and recreates the containers. The database volume and <code>.env</code> are untouched.</li></ol>
+<p>To roll back, stop the application, restore the previous <code>OSIRIS.exe</code> and run it again; restore the pre-update backup if data was changed.</p>
+<p>Docker Desktop itself can be updated from its own notification; run <code>OSIRIS.exe</code> afterwards to confirm everything started.</p>
+
+<h1>9. Maintenance</h1>
+<table><tr><th>Frequency</th><th>Task</th></tr>
+<tr><td>Daily</td><td>Check that the nightly backup file for today exists in <code>backups</code></td></tr>
+<tr><td>Weekly</td><td>Copy <code>backups</code> and <code>.env</code> off the PC; check <code>OSIRIS.exe status</code> shows all containers <i>healthy</i></td></tr>
+<tr><td>Monthly</td><td>Run <b>Verify</b> on a backup in the application; test a restore on a spare PC; install Windows and Docker Desktop updates and restart</td></tr>
+<tr><td>Quarterly</td><td>Review user accounts; reclaim disk space with <code>docker image prune</code> (do <b>not</b> run <code>docker volume prune</code> or <code>docker system prune --volumes</code> while the stack is stopped: it can delete the database)</td></tr></table>
+<h2>Useful checks</h2>
+<pre>docker ps                                  # containers and health
+docker stats --no-stream                   # memory / CPU
+docker system df                           # Docker disk use
+docker logs --tail 200 osiris-db           # database log
+curl http://localhost:8338/api/health      # application health</pre>
+<p>To rotate the application log or free space, <code>docker image prune</code> removes unused old images after updates.</p>
+
+<h1>10. Troubleshooting</h1>
+<table><tr><th>Symptom</th><th>Cause / fix</th></tr>
+<tr><td>"Docker Desktop is not installed"</td><td>Install it (section 3) and re-run.</td></tr>
+<tr><td>Launcher waits a long time at "Starting Docker Desktop"</td><td>Open Docker Desktop manually and accept the licence/WSL prompts. Waits up to 5 minutes.</td></tr>
+<tr><td>Docker Desktop reports "WSL 2 installation is incomplete" or "virtualization disabled"</td><td>Run <code>wsl --update</code> in an admin PowerShell, restart; enable virtualisation in BIOS/UEFI.</td></tr>
+<tr><td><code>docker compose failed</code> / "port is already allocated"</td><td>Another program uses 8338. Set <code>OSIRIS_PORT</code> in <code>.env</code> (e.g. 8350) and run again.</td></tr>
+<tr><td>"The app did not become healthy"</td><td>Run <code>OSIRIS.exe logs</code>. Typical causes: low memory (raise the WSL limit), wrong <code>DB_PASSWORD</code> after <code>.env</code> was replaced.</td></tr>
+<tr><td>"password authentication failed" in logs</td><td><code>.env</code> does not match the existing database volume. Restore the original <code>.env</code>, or purge and restore from backup (section 11).</td></tr>
+<tr><td>Other PCs cannot connect</td><td><code>OSIRIS.exe lan on</code>, add the firewall rule (5.2), verify the host IP and that both PCs are on the same network/VLAN.</td></tr>
+<tr><td>Application is down after a reboot</td><td>Docker Desktop is not running. Enable start at sign-in (5.3) or run <code>OSIRIS.exe</code>.</td></tr>
+<tr><td>Docker is in "Windows containers" mode</td><td>The launcher switches automatically; otherwise right-click the Docker tray icon &rarr; <i>Switch to Linux containers</i>.</td></tr>
+<tr><td>Antivirus / SmartScreen blocks <code>OSIRIS.exe</code></td><td>The file is unsigned. Choose <i>More info &rarr; Run anyway</i>, or have IT code-sign it or whitelist it.</td></tr>
+<tr><td>Build fails while downloading images</td><td>Check internet access, proxy settings in Docker Desktop (<i>Settings &rarr; Resources &rarr; Proxies</i>), then re-run.</td></tr>
+<tr><td>Disk full</td><td>Check <code>docker system df</code>; prune images; move old backups elsewhere. Docker's virtual disk can be relocated in <i>Settings &rarr; Resources &rarr; Advanced</i>.</td></tr></table>
+
+<h1>11. Uninstalling</h1>
+<table><tr><th>Command</th><th>Result</th></tr>
+<tr><td><code>OSIRIS.exe uninstall</code></td><td>Removes containers and the desktop shortcut. The database volume and files are kept, so a reinstall with the same <code>.env</code> brings the data back.</td></tr>
+<tr><td><code>OSIRIS.exe uninstall --purge</code></td><td>Also <b>permanently deletes</b> the database and in-app backup volumes after you type <code>YES</code>.</td></tr></table>
+<p>Finally delete <code>%LOCALAPPDATA%\OSIRIS</code> (take a backup copy first) and, if no longer needed, uninstall Docker Desktop from <i>Settings &rarr; Apps</i>. Remove the firewall rule with <code>netsh advfirewall firewall delete rule name="OSIRIS"</code>.</p>
+
+<h1>12. Appendix</h1>
+<h2>Files in <code>%LOCALAPPDATA%\OSIRIS</code></h2>
+<table><tr><th>Item</th><th>Description</th></tr>
+<tr><td><code>OSIRIS.exe</code></td><td>Launcher copy used by the shortcut</td></tr>
+<tr><td><code>.env</code></td><td>Settings and secrets (back up!)</td></tr>
+<tr><td><code>docker-compose.yml</code>, <code>Dockerfile</code>, <code>Dockerfile.db</code></td><td>Stack definition (overwritten on update; do not edit)</td></tr>
+<tr><td><code>server.js</code>, <code>public\</code>, <code>schema.sql</code>, <code>package*.json</code></td><td>Application source used to build the images</td></tr>
+<tr><td><code>backups\</code></td><td>Nightly and manual database dumps</td></tr></table>
+<h2>Ports and volumes</h2>
+<table><tr><th>Name</th><th>Details</th></tr>
+<tr><td>Host port 8338</td><td>Web application (HTTP); bound to 127.0.0.1 unless LAN access is on</td></tr>
+<tr><td>Volume <code>osiris_postgres_data</code></td><td>Database files</td></tr>
+<tr><td>Volume <code>osiris_auto_backups</code></td><td>Backups made by the in-app scheduler</td></tr></table>
+<p>The database port is not published to Windows; use <code>docker exec -it osiris-db psql -U osiris_user -d osiris</code> for direct access.</p>
+</body></html>

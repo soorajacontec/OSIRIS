@@ -1,0 +1,100 @@
+# O.S.I.R.I.S — Windows (Docker Desktop / WSL2) stack.
+# Differences from the repo-root compose file (which targets a 1 GB AWS Linux host):
+#   * Postgres data lives in a named volume (native WSL2 ext4) — bind-mounting
+#     the data dir from NTFS is several times slower and risks corruption.
+#   * schema.sql is baked into a small DB image instead of a single-file bind mount
+#     (single-file mounts from Windows paths are unreliable).
+#   * Ports bind to 127.0.0.1 by default; `OSIRIS.exe lan on` opens it to the network.
+#   * Memory limits raised for a desktop/laptop-class host.
+# Settings come from .env (created by OSIRIS.exe on first run).
+
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: Dockerfile.db
+    image: osiris-db:windows
+    container_name: osiris-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       osiris
+      POSTGRES_USER:     osiris_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      TZ: ${TZ:-UTC}
+    command: >
+      postgres
+      -c shared_buffers=256MB
+      -c effective_cache_size=768MB
+      -c maintenance_work_mem=64MB
+      -c work_mem=8MB
+      -c max_connections=40
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U osiris_user -d osiris"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    image: osiris-app:windows
+    container_name: osiris-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST:     postgres
+      DB_PORT:     5432
+      DB_NAME:     osiris
+      DB_USER:     osiris_user
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_POOL_MAX: 10
+      PORT:        3000
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      PUBLIC_PORT: ${OSIRIS_PORT:-8338}
+      BACKUP_DIR:  /data/backups
+      NODE_OPTIONS: --max-old-space-size=384
+      TZ: ${TZ:-UTC}
+    volumes:
+      - auto_backups:/data/backups
+    ports:
+      - "${OSIRIS_BIND:-127.0.0.1}:${OSIRIS_PORT:-8338}:3000"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+
+  # Nightly dump -> <install folder>\backups (visible in Explorer), 14 days kept.
+  backup:
+    image: postgres:16-alpine
+    container_name: osiris-backup
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - ./backups:/backups
+    mem_limit: 64m
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          pg_dump -h postgres -U osiris_user -d osiris -Fc -f /backups/osiris-$$(date +%F).dump && echo "backup ok $$(date)"
+          find /backups -name 'osiris-*.dump' -mtime +14 -delete
+          sleep 86400
+        done
+
+volumes:
+  auto_backups:
+    name: osiris_auto_backups
+  postgres_data:
+    name: osiris_postgres_data

@@ -10,6 +10,7 @@
 ![Express](https://img.shields.io/badge/Express-4-000000?logo=express)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
 ![No build step](https://img.shields.io/badge/Frontend-vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)
 
 <br>
@@ -101,6 +102,41 @@ cp .env.example .env           # set DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASSWORD
 npm run dev
 ```
 
+## 🪟 Windows (one-click, runs in your browser)
+
+A self-contained launcher packages the whole stack for **Windows 10 (2004+) / 11** using Docker Desktop (WSL 2). Users only need a web browser.
+
+```powershell
+# from the windows\ folder, with OSIRIS.exe next to install.ps1 (or in dist\)
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+`install.ps1` installs Docker Desktop via winget if missing, copies `OSIRIS.exe` to `%LOCALAPPDATA%\OSIRIS`, builds and starts the containers, creates a desktop shortcut and opens <http://localhost:8338>. Secrets are generated on first run.
+
+| Command | Action |
+|---|---|
+| `OSIRIS.exe` | start and open the browser |
+| `OSIRIS.exe stop` / `restart` / `status` / `logs` | manage the stack |
+| `OSIRIS.exe backup` | database dump to `%LOCALAPPDATA%\OSIRIS\backups` |
+| `OSIRIS.exe lan on\|off` | allow / forbid access from other PCs |
+| `OSIRIS.exe uninstall [--purge]` | remove containers (and optionally data) |
+
+- **Build the exe yourself** (needs only Docker, on Linux/macOS/WSL): `./windows/build.sh` → `windows/dist/OSIRIS.exe`. The binary is not committed; attach it to a GitHub Release.
+- **Full guide (installation, configuration, maintenance, troubleshooting):** [`windows/docs/OSIRIS_Windows_Guide.pdf`](windows/docs/OSIRIS_Windows_Guide.pdf)
+- The exe is unsigned, so Windows SmartScreen will warn on first launch.
+
+## 🐧🍎 Linux packages (.deb / .rpm) and macOS (.dmg)
+
+Built by `./packaging/build.sh [deb] [rpm] [dmg]` into `packaging/dist/` (needs `dpkg-deb`, `rpmbuild`, `genisoimage`). Binaries are not committed; attach them to a GitHub Release. All three run the same Docker stack and need Docker with the Compose v2 plugin.
+
+| Platform | Install | Start |
+|---|---|---|
+| Debian / Ubuntu | `sudo apt install ./osiris_3.2.0_all.deb` | `sudo osiris start` |
+| Fedora / RHEL / openSUSE | `sudo dnf install ./osiris-3.2.0-1.noarch.rpm` | `sudo osiris start` |
+| macOS 11+ | open `OSIRIS-3.2.0.dmg`, drag **OSIRIS.app** to Applications, right-click → Open (unsigned) | launching the app starts Docker, the stack and the browser |
+
+Linux installs to `/opt/osiris`, keeps secrets and backups in `/var/lib/osiris`, and enables an `osiris.service` systemd unit so the stack returns at boot. `osiris help` lists `stop`, `status`, `logs`, `backup`, `lan on|off`, `purge`. On macOS, data lives in `~/Library/Application Support/OSIRIS`.
+
 ## 🏗️ Architecture
 
 ```
@@ -112,6 +148,8 @@ Browser (vanilla JS, no build) ──REST + WebSocket──▶ Express (server.j
 - **Frontend:** one HTML page per module plus `shared.js` / `shared.css`; small extension scripts (`attachments.js`, `banner.js`, `sidebar.js`, `theme.js`, `about.js`)
 - **Data integrity:** transactions and row-level locking for stock movements and service records
 - **Backups:** `pg_dump` snapshots in a Docker volume; nightly + configurable periodic backups with verification
+
+- **Windows packaging:** `windows/` holds the Go launcher source, a desktop-tuned compose file, `install.ps1` and the PDF guide
 
 See [`CLAUDE.md`](CLAUDE.md) for developer notes and [`AWS_ALMALINUX_DEPLOYMENT.md`](AWS_ALMALINUX_DEPLOYMENT.md) for cloud deployment.
 

@@ -1,0 +1,7 @@
+# Linux build of the "dmg" converter (ISO/HFS+ image -> compressed UDIF .dmg)
+FROM debian:12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git cmake make gcc g++ zlib1g-dev libbz2-dev \
+ && git clone --depth 1 https://github.com/fanquake/libdmg-hfsplus.git /src \
+ && cmake -S /src -B /src/build -DCMAKE_BUILD_TYPE=Release && make -C /src/build -j4 dmg \
+ && cp /src/build/dmg/dmg /usr/local/bin/dmg \
+ && apt-get purge -y git cmake make gcc g++ && rm -rf /var/lib/apt/lists/* /src

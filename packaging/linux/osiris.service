@@ -1,0 +1,14 @@
+[Unit]
+Description=O.S.I.R.I.S IT Management Platform (Docker Compose)
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=900
+ExecStart=/usr/bin/osiris up
+ExecStop=/usr/bin/osiris stop
+
+[Install]
+WantedBy=multi-user.target
