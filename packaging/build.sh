@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Builds dist/osiris_3.2.0_all.deb, dist/osiris-3.2.0-1.noarch.rpm and dist/OSIRIS-3.2.0.dmg
+# Builds dist/osiris_3.3.0_all.deb, dist/osiris-3.3.0-1.noarch.rpm and dist/OSIRIS-3.3.0.dmg
 # Host needs: dpkg-deb, rpmbuild, genisoimage (deb/rpm/dmg-image) and Docker (dmg conversion).
 # Usage: ./packaging/build.sh [deb] [rpm] [dmg]     (default: all)
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; repo="$(dirname "$here")"
-V=3.2.0
+V=3.3.0
 out="$here/dist"; mkdir -p "$out"
 work="$(mktemp -d)"                       # lives in /tmp; cleaned by the OS
 targets=("$@"); [ ${#targets[@]} -gt 0 ] || targets=(deb rpm dmg)

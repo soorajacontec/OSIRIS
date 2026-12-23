@@ -131,9 +131,9 @@ Built by `./packaging/build.sh [deb] [rpm] [dmg]` into `packaging/dist/` (needs 
 
 | Platform | Install | Start |
 |---|---|---|
-| Debian / Ubuntu | `sudo apt install ./osiris_3.2.0_all.deb` | `sudo osiris start` |
-| Fedora / RHEL / openSUSE | `sudo dnf install ./osiris-3.2.0-1.noarch.rpm` | `sudo osiris start` |
-| macOS 11+ | open `OSIRIS-3.2.0.dmg`, drag **OSIRIS.app** to Applications, right-click → Open (unsigned) | launching the app starts Docker, the stack and the browser |
+| Debian / Ubuntu | `sudo apt install ./osiris_3.3.0_all.deb` | `sudo osiris start` |
+| Fedora / RHEL / openSUSE | `sudo dnf install ./osiris-3.3.0-1.noarch.rpm` | `sudo osiris start` |
+| macOS 11+ | open `OSIRIS-3.3.0.dmg`, drag **OSIRIS.app** to Applications, right-click → Open (unsigned) | launching the app starts Docker, the stack and the browser |
 
 Linux installs to `/opt/osiris`, keeps secrets and backups in `/var/lib/osiris`, and enables an `osiris.service` systemd unit so the stack returns at boot. `osiris help` lists `stop`, `status`, `logs`, `backup`, `lan on|off`, `purge`. On macOS, data lives in `~/Library/Application Support/OSIRIS`.
 

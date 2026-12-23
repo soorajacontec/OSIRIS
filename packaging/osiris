@@ -3,7 +3,7 @@
 # Runs the Docker Compose stack: osiris-app, osiris-db, osiris-backup.
 set -eu
 
-VERSION=3.2.0
+VERSION=3.3.0
 OS=$(uname -s)
 
 if [ "$OS" = Darwin ]; then
